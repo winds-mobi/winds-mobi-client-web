@@ -210,6 +210,8 @@ nearby:
 station:
   lastPickup: Last pickup
   showOnMap: Show on map
+  actions:
+    label: Station actions
   favorite:
     add: Add to favourites
     remove: Remove from favourites

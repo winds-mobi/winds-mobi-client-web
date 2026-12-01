@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Changed
+
+- A wind station's actions (favourite, hide) are now inside a menu (⋮), to prevent mis-clicks — for example hiding a station by accident while pulling the station panel down on a phone. ([#208](https://github.com/winds-mobi/winds-mobi-client-web/issues/208))
+
 ## v0.30.0 - 2026-12-01
 
 ### Changed

@@ -161,7 +161,8 @@ module('Acceptance | hidden stations', function (hooks) {
 
     await visit('/hidden');
 
-    await click(`${HIDDEN_CARD_SELECTOR} [data-test-station-hide]`);
+    await click(`${HIDDEN_CARD_SELECTOR} [data-test-station-actions]`);
+    await click('[data-test-station-hide]');
 
     assert.deepEqual(hiddenStations.stationIds, []);
   });

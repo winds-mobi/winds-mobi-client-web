@@ -5,9 +5,9 @@ import { Type } from '@warp-drive/core/types/symbols';
 import { setupApplicationTest } from 'winds-mobi-client-web/tests/helpers';
 import type { Station } from 'winds-mobi-client-web/services/store';
 
-// Favourites are always available: the nav link and the heart show for every
-// visitor, with no setting or beta toggle. Their behaviour is covered by
-// favorites-route-test.ts and station-favorite-test.ts.
+// Favourites are always available: the nav link and the panel's favourite
+// action show for every visitor, with no setting or beta toggle. Their
+// behaviour is covered by favorites-route-test.ts and station-favorite-test.ts.
 
 type FakeStoreRequest = {
   url?: string;
@@ -58,10 +58,11 @@ module('Acceptance | favourites availability', function (hooks) {
     this.owner.register('service:store', FakeStoreService);
   });
 
-  test('the favourites nav link and heart always show', async function (assert) {
+  test('the favourites nav link and favourite action always show', async function (assert) {
     await visit('/map/holfuy-1804');
 
     assert.dom('[data-test-navbar-link="favorites"]').exists();
+    await click('[data-test-station-actions]');
     assert.dom('[data-test-station-favorite]').exists();
 
     await click('[data-test-navbar-mobile-menu-button]');

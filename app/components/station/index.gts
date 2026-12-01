@@ -5,8 +5,7 @@ import { hash } from '@ember/helper';
 import type RouterService from '@ember/routing/router-service';
 import { Drawer } from 'frontile/overlays';
 import { Skeleton } from 'frontile/utilities';
-import StationFavoriteButton from './favorite-button';
-import StationHideButton from './hide-button';
+import StationActionsMenu from './actions-menu';
 import StationHeader from './header';
 import StationMeta from './meta';
 import StationSummary from './summary';
@@ -80,11 +79,11 @@ export default class StationIndex extends Component<StationIndexSignature> {
     :actions block and a closeButton rendered out of flow beside it, rather
     than the position: absolute floating button earlier versions had) — no
     custom header row needed anymore. StationHeader's title link goes inside
-    h.Title as ordinary block content; StationHideButton and
-    StationFavoriteButton go in :actions, beside the close button, per Drawer's
-    own documented pattern for header controls — each decides for itself
-    whether to render anything (see their own comments), so this component
-    doesn't need to know about the hiding feature gate at all. The close button (left at its own default --
+    h.Title as ordinary block content; StationActionsMenu goes in :actions,
+    beside the close button, per Drawer's own documented pattern for header
+    controls. It decides for itself which actions to offer (see its own
+    comment), so this component doesn't need to know about the hiding feature
+    gate at all. The close button (left at its own default --
     @allowCloseButton is on unless set otherwise) sits in its own reserved
     lane regardless and never competes with either for width.
 
@@ -115,7 +114,7 @@ export default class StationIndex extends Component<StationIndexSignature> {
       {{! d.Header's block params live on <:default as |h|>, not on the
       outer tag -- once any explicit named block is used (:actions here),
       the outer <d.Header as |h|> form is invalid. @station is passed
-      through unguarded -- StationHeader and StationFavoriteButton each
+      through unguarded -- StationHeader and StationActionsMenu each
       take an optional station and render nothing until it's present, so
       this component doesn't need to know about their internals. }}
       <d.Header>
@@ -129,8 +128,7 @@ export default class StationIndex extends Component<StationIndexSignature> {
           </h.Title>
         </:default>
         <:actions>
-          <StationHideButton @station={{@station}} />
-          <StationFavoriteButton @station={{@station}} />
+          <StationActionsMenu @station={{@station}} />
         </:actions>
       </d.Header>
 

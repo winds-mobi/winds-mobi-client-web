@@ -6,7 +6,7 @@ import { Request } from '@warp-drive/ember';
 import { t } from 'ember-intl';
 import { Alert } from 'frontile/status';
 import { byIdsQuery } from 'winds-mobi-client-web/builders/station';
-import StationHideButton from 'winds-mobi-client-web/components/station/hide-button';
+import StationActionsMenu from 'winds-mobi-client-web/components/station/actions-menu';
 import StationSectionCard from 'winds-mobi-client-web/components/station/section-card';
 import type HiddenStationsService from 'winds-mobi-client-web/services/hidden-stations';
 import type {
@@ -56,7 +56,7 @@ export default class SettingsHiddenStations extends Component<SettingsHiddenStat
                     <span class="min-w-0 truncate text-sm text-slate-950">
                       {{station.name}}
                     </span>
-                    <StationHideButton @station={{station}} />
+                    <StationActionsMenu @station={{station}} />
                   </li>
                 {{/each}}
               </ul>
