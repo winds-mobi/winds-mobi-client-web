@@ -85,7 +85,9 @@ export default class TimeSeries extends Component<TimeSeriesSignature> {
       },
       spacingBottom: 6,
       spacingTop: 6,
-      zoomType: 'x',
+      zooming: {
+        type: 'x',
+      },
       // `plotOptions.series.animation` below only covers per-point/series
       // animation. Chart-level animation still applies to everything else
       // (e.g. axis extremes) on every background refresh. Data here always
@@ -172,6 +174,10 @@ export default class TimeSeries extends Component<TimeSeriesSignature> {
     },
     scrollbar: {
       enabled: true,
+      // Highcharts only redraws the chart while the scrollbar is dragged on
+      // desktop; on touch devices it waits for the finger to lift, leaving
+      // nothing to aim by. A few hundred points redraw fine on a phone.
+      liveRedraw: true,
     },
     plotOptions: {
       series: {
@@ -197,6 +203,10 @@ export default class TimeSeries extends Component<TimeSeriesSignature> {
       },
       outside: true,
       valueDecimals: 0,
+      // Hands one-finger drags to `chart.panning`, so swiping sideways scrolls
+      // the timeline. A tap still shows the tooltip for that point in time,
+      // and a vertical swipe still scrolls the page.
+      followTouchMove: false,
     },
     responsive: {
       rules: [
