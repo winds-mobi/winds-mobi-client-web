@@ -226,16 +226,20 @@ module('Acceptance | app walkthrough', function (hooks) {
 
     const favorites = this.owner.lookup('service:favorites');
 
+    await click('[data-test-station-actions]');
+
     assert
       .dom('[data-test-station-favorite]')
-      .hasAria('pressed', 'false', 'not yet a favourite');
+      .hasText('Add to favourites', 'not yet a favourite');
 
-    // Star the open station.
+    // Favourite the open station from its actions menu.
     await click('[data-test-station-favorite]');
+    await click('[data-test-station-actions]');
 
     assert
       .dom('[data-test-station-favorite]')
-      .hasAria('pressed', 'true', 'the star reflects the new favourite');
+      .hasText('Remove from favourites', 'the menu reflects the new favourite');
+    await click('[data-test-station-actions]');
     assert.deepEqual(favorites.stationIds, ['holfuy-1804']);
 
     // Jump to the favourites view from the nav menu.
@@ -250,11 +254,16 @@ module('Acceptance | app walkthrough', function (hooks) {
     // correctly reflects the now-favourited state.
     await click('[data-test-nearby-station-card] [data-test-station-title]');
 
+    await click('[data-test-station-actions]');
+
     assert
       .dom('[data-test-station-favorite]')
-      .hasAria('pressed', 'true', 'the fresh mount picks up the favourite');
+      .hasText(
+        'Remove from favourites',
+        'the fresh mount picks up the favourite'
+      );
 
-    // Unstar it.
+    // Unfavourite it.
     await click('[data-test-station-favorite]');
 
     assert.deepEqual(favorites.stationIds, []);

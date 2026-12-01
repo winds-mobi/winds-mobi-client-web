@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Changed
+
+- The station panel's favourite and hide actions now live in a menu (⋮) next to the close button, so pulling the panel down on a phone no longer hides or favourites a station by accident. ([#208](https://github.com/winds-mobi/winds-mobi-client-web/issues/208))
+
 ## v0.30.0 - 2026-12-01
 
 ### Changed

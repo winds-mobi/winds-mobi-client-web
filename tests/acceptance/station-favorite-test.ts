@@ -66,18 +66,21 @@ module('Acceptance | station favorite toggle', function (hooks) {
 
   test('starring a station saves it to the local favourites list', async function (assert) {
     await visit('/map/holfuy-1804');
+    await click('[data-test-station-actions]');
 
-    assert
-      .dom('[data-test-station-favorite]')
-      .hasAria('label', 'Add to favourites')
-      .hasAria('pressed', 'false');
+    assert.dom('[data-test-station-favorite]').hasText('Add to favourites');
 
     await click('[data-test-station-favorite]');
 
     assert
       .dom('[data-test-station-favorite]')
-      .hasAria('label', 'Remove from favourites')
-      .hasAria('pressed', 'true');
+      .doesNotExist('choosing an action closes the menu');
+
+    await click('[data-test-station-actions]');
+
+    assert
+      .dom('[data-test-station-favorite]')
+      .hasText('Remove from favourites');
 
     const favorites = this.owner.lookup('service:favorites');
 
@@ -90,18 +93,16 @@ module('Acceptance | station favorite toggle', function (hooks) {
     favorites.add('holfuy-1804');
 
     await visit('/map/holfuy-1804');
+    await click('[data-test-station-actions]');
 
     assert
       .dom('[data-test-station-favorite]')
-      .hasAria('label', 'Remove from favourites')
-      .hasAria('pressed', 'true');
+      .hasText('Remove from favourites');
 
     await click('[data-test-station-favorite]');
+    await click('[data-test-station-actions]');
 
-    assert
-      .dom('[data-test-station-favorite]')
-      .hasAria('label', 'Add to favourites')
-      .hasAria('pressed', 'false');
+    assert.dom('[data-test-station-favorite]').hasText('Add to favourites');
 
     assert.deepEqual(favorites.stationIds, []);
   });

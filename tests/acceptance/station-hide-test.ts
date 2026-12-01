@@ -1,6 +1,6 @@
 import Service from '@ember/service';
 import { module, test } from 'qunit';
-import { click, findAll, visit } from '@ember/test-helpers';
+import { click, visit } from '@ember/test-helpers';
 import { setupApplicationTest } from 'winds-mobi-client-web/tests/helpers';
 import { Type } from '@warp-drive/core/types/symbols';
 import type { History, Station } from 'winds-mobi-client-web/services/store';
@@ -79,32 +79,28 @@ module('Acceptance | station hide toggle', function (hooks) {
     await visit('/map/holfuy-1804');
 
     assert.dom('[data-test-station-title]').exists();
+
+    await click('[data-test-station-actions]');
+
+    assert.dom('[data-test-station-favorite]').exists();
     assert.dom('[data-test-station-hide]').doesNotExist();
   });
 
   test('hiding a station saves it to the local hidden-stations list', async function (assert) {
     await visit('/map/holfuy-1804');
 
-    const panelButtons = findAll(
-      '[data-test-station-panel] [data-test-station-hide], [data-test-station-panel] [data-test-station-favorite]'
-    );
-
-    assert.true(
-      panelButtons[0]?.hasAttribute('data-test-station-hide'),
-      'the hide button sits before the favourite button'
-    );
-
     assert
-      .dom('[data-test-station-hide]')
-      .hasAria('label', 'Hide station')
-      .hasAria('pressed', 'false');
+      .dom('[data-test-station-panel] [data-test-station-hide]')
+      .doesNotExist('hiding is not a bare button in the panel header');
+
+    await click('[data-test-station-actions]');
+
+    assert.dom('[data-test-station-hide]').hasText('Hide station');
 
     await click('[data-test-station-hide]');
+    await click('[data-test-station-actions]');
 
-    assert
-      .dom('[data-test-station-hide]')
-      .hasAria('label', 'Unhide station')
-      .hasAria('pressed', 'true');
+    assert.dom('[data-test-station-hide]').hasText('Unhide station');
 
     const hiddenStations = this.owner.lookup('service:hidden-stations');
 
@@ -117,18 +113,14 @@ module('Acceptance | station hide toggle', function (hooks) {
     hiddenStations.add('holfuy-1804');
 
     await visit('/map/holfuy-1804');
+    await click('[data-test-station-actions]');
 
-    assert
-      .dom('[data-test-station-hide]')
-      .hasAria('label', 'Unhide station')
-      .hasAria('pressed', 'true');
+    assert.dom('[data-test-station-hide]').hasText('Unhide station');
 
     await click('[data-test-station-hide]');
+    await click('[data-test-station-actions]');
 
-    assert
-      .dom('[data-test-station-hide]')
-      .hasAria('label', 'Hide station')
-      .hasAria('pressed', 'false');
+    assert.dom('[data-test-station-hide]').hasText('Hide station');
 
     assert.deepEqual(hiddenStations.stationIds, []);
   });
