@@ -4,6 +4,7 @@
 
 ### Changed
 
+- On a touch screen, the station's wind and air charts now scroll back and forth in time when you swipe sideways across them, and the chart follows along while you drag its scrollbar. A tap still shows the readings for that moment. ([#209](https://github.com/winds-mobi/winds-mobi-client-web/issues/209))
 - Upgraded the underlying framework (Ember) to 7.4 following Ember's official application blueprint, along with the map library (MapLibre GL JS), the charts (Highcharts), the UI component library (Frontile), translations (ember-intl) and the offline/install support (vite-plugin-pwa).
   - _aka: another round of fresh oil under the bonnet. Nothing should look or behave differently — if anything does, that's a bug, not a feature._
 
