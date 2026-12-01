@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+### Changed
+
+- Upgraded the underlying framework (Ember) to 7.4 following Ember's official application blueprint, along with the map library (MapLibre GL JS), the charts (Highcharts), the UI component library (Frontile), translations (ember-intl) and the offline/install support (vite-plugin-pwa).
+  - _aka: another round of fresh oil under the bonnet. Nothing should look or behave differently — if anything does, that's a bug, not a feature._
+
 ## v0.29.0 - 2026-10-13
 
 ### Changed
