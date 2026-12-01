@@ -14,9 +14,9 @@ export interface StationHeaderSignature {
 }
 
 // Just the station's clickable title link. Callers that also want the
-// favourite toggle beside it render <StationFavoriteButton> themselves
+// station's actions beside it render <StationActionsMenu> themselves
 // (see station/nearby-card.gts) — this component has no opinion on
-// favourites at all.
+// them at all.
 const StationHeader: TOC<StationHeaderSignature> = <template>
   {{#if @station}}
     <StationLink @station={{@station}} />

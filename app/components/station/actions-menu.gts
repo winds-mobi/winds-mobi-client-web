@@ -15,16 +15,17 @@ import type { Station } from 'winds-mobi-client-web/services/store.js';
 export interface StationActionsMenuSignature {
   Args: {
     // Optional so callers can render this unconditionally while a station is
-    // still loading, same as StationFavoriteButton.
+    // still loading -- rendering nothing then is this component's own call,
+    // not something the caller should have to guard against first.
     station?: Station;
   };
   Element: null;
 }
 
-// The station panel's actions behind one menu button. A bare icon in the
-// bottom sheet's header sits right under its drag handle, where a thumb
-// reaching to pull the sheet down lands on it instead (#208); a menu item
-// needs a second, deliberate tap.
+// Every per-station action (favourite, hide) behind one menu button, wherever a
+// station is shown. A bare icon in the bottom sheet's header sits right under
+// its drag handle, where a thumb reaching to pull the sheet down lands on it
+// instead (#208); a menu item needs a second, deliberate tap.
 export default class StationActionsMenu extends Component<StationActionsMenuSignature> {
   @service declare favorites: FavoritesService;
   @service('hidden-stations') declare hiddenStations: HiddenStationsService;
@@ -73,8 +74,11 @@ export default class StationActionsMenu extends Component<StationActionsMenuSign
           @variant="plain"
           @size="xs"
         >
-          {{! size-5! forces the icon past Frontile's own Button base class,
-          matching StationFavoriteButton's heart icon -- see its comment. }}
+          {{! size-5! forces the icon past Frontile's own Button base class
+          (its [&_svg]:size-[1em] rule scales icons to the button's own
+          font-size), which otherwise silently overrides @size entirely --
+          CSS width/height always beats an SVG's own presentation
+          attributes, regardless of specificity. }}
           <DotsThreeVertical @size={{20}} class="size-5! text-slate-500" />
         </d.Trigger>
 

@@ -68,7 +68,7 @@ export default class SettingsService extends Service {
   })
   windDirectionHistoryEnabled!: boolean;
 
-  // Beta feature: hiding a station (app/components/station/hide-button.gts)
+  // Beta feature: hiding a station (app/components/station/actions-menu.gts)
   // removes it from the map and the nearby list (#167), so a less useful
   // station overlapping a better one doesn't have to be seen at all. Hidden
   // stations are listed at the bottom of Settings and on the Hidden page
