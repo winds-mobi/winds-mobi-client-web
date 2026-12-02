@@ -27,7 +27,7 @@ const SAMPLE_HISTORY: History[] = [0, 10, 20, 30, 40].map((speed, index) => ({
 // StationWindContent#windDirectionEnabled, with no @enabled prop needed.
 const SettingsShowcaseWindDirection: TOC<SettingsShowcaseWindDirectionSignature> =
   <template>
-    <Card @variant="soft" @density="compact" class="p-2" ...attributes>
+    <Card @variant="soft" @density="compact" ...attributes>
       <StationWindContent
         @history={{SAMPLE_HISTORY}}
         @stationId="settings-preview"

@@ -17,7 +17,7 @@ const SettingsShowcaseGusts: TOC<SettingsShowcaseGustsSignature> = <template>
   <Card
     @variant="soft"
     @density="compact"
-    class="flex items-center justify-center p-4"
+    class="flex items-center justify-center"
     ...attributes
   >
     <SettingsWindArrow

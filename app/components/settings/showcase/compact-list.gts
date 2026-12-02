@@ -19,7 +19,7 @@ const SettingsShowcaseCompactList: TOC<SettingsShowcaseCompactListSignature> =
     <Card
       @variant="soft"
       @density="compact"
-      class="flex items-center justify-center gap-3 p-4"
+      class="flex items-center justify-center gap-3"
       ...attributes
     >
       <div

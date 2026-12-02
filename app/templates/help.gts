@@ -144,7 +144,7 @@ export default class HelpTemplate extends Component<HelpTemplateSignature> {
               <Card
                 @variant="soft"
                 @density="compact"
-                class="relative min-h-32 p-4"
+                class="relative min-h-32"
               >
                 <MapLegend
                   class="relative"
@@ -163,7 +163,7 @@ export default class HelpTemplate extends Component<HelpTemplateSignature> {
               <Card
                 @variant="soft"
                 @density="compact"
-                class="relative min-h-32 p-4"
+                class="relative min-h-32"
                 data-test-help-freshness-legend
               >
                 <p
@@ -197,7 +197,6 @@ export default class HelpTemplate extends Component<HelpTemplateSignature> {
                   <li><Card
                       @variant="soft"
                       @density="compact"
-                      class="px-3 py-2"
                     >{{provider}}</Card></li>
                 {{/each}}
               </ul>

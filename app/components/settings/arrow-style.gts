@@ -81,7 +81,7 @@ export default class SettingsArrowStyle extends Component<SettingsArrowStyleSign
       <Card
         @variant="soft"
         @density="compact"
-        class="grid grid-cols-3 place-items-center gap-1 p-2"
+        class="grid grid-cols-3 place-items-center gap-1"
         aria-hidden="true"
         data-test-arrow-style-preview
       >
