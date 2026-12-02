@@ -1,4 +1,5 @@
 import type { TOC } from '@ember/component/template-only';
+import { Card } from 'frontile/utilities';
 export interface StationSectionCardSignature {
   Args: {
     title: string;
@@ -7,14 +8,11 @@ export interface StationSectionCardSignature {
   Blocks: {
     default: [];
   };
-  Element: HTMLElement;
+  Element: HTMLDivElement;
 }
 
 const StationSectionCard: TOC<StationSectionCardSignature> = <template>
-  <section
-    class="flex h-full flex-col rounded-lg border border-slate-200 bg-white p-2.5 md:rounded-2xl md:p-3.5"
-    ...attributes
-  >
+  <Card @density="compact" class="flex h-full flex-col" ...attributes>
     <p
       class="text-[11px] font-semibold uppercase tracking-[0.1em] text-slate-500 md:text-xs md:tracking-[0.14em]
         {{@titleClass}}"
@@ -25,7 +23,7 @@ const StationSectionCard: TOC<StationSectionCardSignature> = <template>
     <div class="mt-2 flex-1 md:mt-3">
       {{yield}}
     </div>
-  </section>
+  </Card>
 </template>;
 
 export default StationSectionCard;

@@ -15,8 +15,8 @@ module('Integration | Component | station/section-card', function (hooks) {
       </template>
     );
 
-    assert.dom('section > div p').hasText('Section content');
-    assert.dom('section > p').hasText('Wind');
+    assert.dom('[data-component="card"] > div p').hasText('Section content');
+    assert.dom('[data-component="card"] > p').hasText('Wind');
   });
 
   test('it applies an extra title class when given', async function (assert) {
@@ -28,6 +28,6 @@ module('Integration | Component | station/section-card', function (hooks) {
       </template>
     );
 
-    assert.dom('section > p').hasClass('text-rose-600');
+    assert.dom('[data-component="card"] > p').hasClass('text-rose-600');
   });
 });
