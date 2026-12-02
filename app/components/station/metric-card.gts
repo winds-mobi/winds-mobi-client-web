@@ -95,7 +95,7 @@ export default class StationMetricCard extends Component<StationMetricCardSignat
       <Card
         @variant="soft"
         @density="compact"
-        class="flex items-center justify-between gap-2 px-2 py-1.5 text-base font-semibold md:px-3 md:py-2.5 md:text-lg"
+        class="flex items-center justify-between gap-2"
         ...attributes
       >
         {{#if @icon}}
@@ -109,7 +109,10 @@ export default class StationMetricCard extends Component<StationMetricCardSignat
             {{@label}}
           </dt>
         {{/if}}
-        <dd class="text-right leading-tight {{@valueClass}}">
+        <dd
+          class="text-right text-base font-semibold leading-tight md:text-lg
+            {{@valueClass}}"
+        >
           {{this.formattedValue}}
         </dd>
       </Card>
