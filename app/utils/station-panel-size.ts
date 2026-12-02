@@ -26,9 +26,8 @@ const DRAWER_SIZE_PX: Record<Exclude<StationPanelSize, 'full'>, number> = {
 };
 
 // The station panel's height as a bottom sheet: a share of the screen height,
-// kept between a minimum and a maximum (px at 16px root font size). Mirrors
-// the `.drawer--vertical-*` override in app/styles/app.css, which applies
-// josemarluedke/frontile#692's scale until Frontile ships it (#217).
+// kept between a minimum and a maximum (px at 16px root font size): Frontile's
+// own `--drawer-vertical-<size>` values (@frontile/theme's index.css).
 const VERTICAL_SIZES: Record<
   Exclude<StationPanelSize, 'full'>,
   { min: number; share: number; max: number }
@@ -55,8 +54,8 @@ export function isStationPanelSize(value: unknown): value is StationPanelSize {
 // panel's CSS does, so the map's padding matches the panel actually on screen
 // without measuring it:
 // - side panel: Frontile's `min(var(--drawer-<size>), calc(100vw - 2rem))`;
-// - bottom sheet: app.css's `min(clamp(min, share * 100svh, max), calc(100svh -
-//   2rem))`. `viewportExtent` stands in for `100svh`: the window's height is
+// - bottom sheet: Frontile's `min(var(--drawer-vertical-<size>), calc(100svh -
+//   2rem))`, where each size is `clamp(min, share * 100svh, max)`. `viewportExtent` stands in for `100svh`: the window's height is
 //   the same while mobile browser toolbars show, and only a few px more while
 //   they're hidden, which is harmless for map padding.
 export function stationPanelExtent(
