@@ -8,6 +8,24 @@
 @source '../../node_modules/@frontile';
 @source '../../node_modules/frontile';
 
+/* The fill that makes a wind-direction chart marker look hollow (see
+   app/utils/wind-direction-marker.ts): the colour of the card behind the
+   chart, as a solid colour, so it hides the connecting line underneath. In
+   dark mode a Card is a translucent white tint (surface-card), so this is that
+   tint already composited over the station panel's own surface (the Drawer's
+   surface-modal). */
+:root {
+  --wind-marker-hollow: var(--color-surface-card);
+}
+
+.dark {
+  --wind-marker-hollow: color-mix(
+    in srgb,
+    white 7%,
+    var(--color-surface-modal)
+  );
+}
+
 /* Markers are siblings of the map canvas itself, so a negative z-index on the
    selected marker would sink it below the canvas too (hiding the arrow), not
    just below other markers. Instead, lift every *other* marker above it: the

@@ -4,7 +4,13 @@
 
 ### Added
 
-- **Dark mode:** a new **Appearance** setting at the top of Settings offers **Auto** (follows your device's light or dark setting, and switches when it does), **Light** and **Dark**. Pages, the station panel, cards and the wind and air charts all switch, and in dark mode the wind speed colours are brighter so they stay readable on a dark background. The map itself stays light. ([#223](https://github.com/winds-mobi/winds-mobi-client-web/issues/223))
+- **🌙 Dark mode:** winds.mobi now comes in dark. A new **Appearance** setting at the top of Settings offers **Auto** (the default: it follows your phone or computer, and switches along with it), **Light** and **Dark**. Everything around the map goes dark: pages, the station panel, cards, menus, and the wind and air charts. Wind speed colours are brighter in dark mode so they stay easy to read at a glance, while the map itself stays light, so terrain and arrows look just as you know them. ([#223](https://github.com/winds-mobi/winds-mobi-client-web/issues/223))
+
+### Changed
+
+- A cleaner, more consistent look across the app: cards, tiles, tooltips, warnings and links now share one design, in light and dark mode alike. ([#227](https://github.com/winds-mobi/winds-mobi-client-web/issues/227), [#229](https://github.com/winds-mobi/winds-mobi-client-web/issues/229), [#233](https://github.com/winds-mobi/winds-mobi-client-web/issues/233), [#238](https://github.com/winds-mobi/winds-mobi-client-web/issues/238), [#242](https://github.com/winds-mobi/winds-mobi-client-web/issues/242))
+
+- The **Help** page's questions now fold open and closed, so the whole FAQ fits on a screen and the answer you want is one tap away. ([#240](https://github.com/winds-mobi/winds-mobi-client-web/issues/240))
 
 ## v0.34.0 - 2026-12-02
 

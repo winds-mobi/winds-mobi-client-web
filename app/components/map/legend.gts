@@ -17,7 +17,7 @@ export interface MapLegendSignature {
 
 const MapLegend: TOC<MapLegendSignature> = <template>
   <aside
-    class="inline-flex max-w-[min(22rem,calc(100vw-1.25rem))] flex-wrap items-center gap-1 rounded-xl border border-neutral-subtle bg-surface-card/92 px-1 py-1 shadow-lg shadow-slate-900/10 backdrop-blur"
+    class="inline-flex max-w-[min(22rem,calc(100vw-1.25rem))] flex-wrap items-center gap-1 rounded-xl border border-neutral-subtle bg-surface-modal/92 px-1 py-1 shadow-lg shadow-slate-900/10 backdrop-blur"
     data-test-map-wind-legend
     ...attributes
   >

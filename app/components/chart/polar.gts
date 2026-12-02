@@ -58,6 +58,9 @@ export default class Polar extends Component<PolarSignature> {
     },
     chart: {
       polar: true,
+      // Let the card behind the chart show through, in light and dark mode
+      // alike, instead of Highcharts' own palette background.
+      backgroundColor: 'transparent',
       reflow: true,
       type: 'line',
       spacing: [0, 0, 0, 0],

@@ -72,6 +72,9 @@ export default class TimeSeries extends Component<TimeSeriesSignature> {
     },
     chart: {
       height: 272,
+      // Let the card behind the chart show through, in light and dark mode
+      // alike, instead of Highcharts' own palette background.
+      backgroundColor: 'transparent',
       reflow: true,
       spacingLeft: 0,
       spacingRight: 0,
