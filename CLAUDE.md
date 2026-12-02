@@ -101,8 +101,16 @@ pinned in `engines`.
 
 Do **not** run lint or tests while iterating unless the user asks. Verify only as the final pre-push step:
 run `pnpm lint` (or targeted `pnpm lint:format`) plus the relevant `test:ember:dev` tests for what changed.
-When lint fails, run `pnpm lint:fix` first and hand-fix only what the fixers can't reach (some rules, e.g.
-`no-useless-escape` and most type-aware ones, have no autofix).
+
+- "Iterating" means anything before the user asks for a PR, commit or release. A change the user is still
+  reviewing — design feedback, screenshots, "what about…" rounds — is still iterating, however finished the
+  code looks: it will likely change again, and every lint/test run before then is wasted time.
+- Finishing a round of fixes is not the final stage either; report the change (with a screenshot if visual)
+  and stop. Run lint and tests once, when the user asks to ship.
+- A throwaway debug test used to _investigate_ (e.g. logging computed styles, per the screenshot section
+  below) is diagnosis, not verification, and is fine at any point; delete it afterwards.
+  When lint fails, run `pnpm lint:fix` first and hand-fix only what the fixers can't reach (some rules, e.g.
+  `no-useless-escape` and most type-aware ones, have no autofix).
 
 Screenshots for visual verification (e.g. attaching a preview to a PR) are fine to take with the dev
 container's existing system Chromium (`/usr/bin/chromium` — the same binary Testem already launches for

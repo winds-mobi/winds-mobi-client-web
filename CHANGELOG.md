@@ -6,6 +6,14 @@
 
 - Choose how big the station panel is: a new **Station detail size** slider in Settings goes from more map (XS) to more detail (Full), with a preview of how much of your screen the panel will cover. It sets the side panel's width or the bottom sheet's height, never grows past your screen, and stays at today's size unless you change it. ([#213](https://github.com/winds-mobi/winds-mobi-client-web/issues/213))
 
+### Fixed
+
+- Favourite and Hide in a station's ⋮ menu now work when tapped or clicked: in the station panel, the tap went through the menu to the map underneath. Menu items also highlight on hover again. ([#208](https://github.com/winds-mobi/winds-mobi-client-web/issues/208))
+
+### Changed
+
+- The station's ⋮ menu is easier to spot and read: a bolder menu icon, a menu with a firmer border and shadow, and shorter labels (Favourite / Unfavourite, Hide / Unhide). A favourite station's heart is filled red in the menu. ([#208](https://github.com/winds-mobi/winds-mobi-client-web/issues/208))
+
 ## v0.31.0 - 2026-12-01
 
 ### Changed

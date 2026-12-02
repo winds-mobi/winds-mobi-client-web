@@ -5,6 +5,7 @@ import Resolver from 'ember-resolver';
 import loadInitializers from 'ember-load-initializers';
 import config from 'winds-mobi-client-web/config/environment';
 import './styles/app.css';
+import './theme';
 import '@glint/ember-tsc/types';
 import { setBuildURLConfig } from '@warp-drive/utilities/json-api';
 
