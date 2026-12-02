@@ -1,4 +1,5 @@
 import type { TOC } from '@ember/component/template-only';
+import { Card } from 'frontile/utilities';
 import StationActionsMenu from './actions-menu';
 import StationHeader from './header';
 import StationMeta from './meta';
@@ -16,10 +17,7 @@ export interface StationNearbyCardSignature {
 }
 
 const StationNearbyCard: TOC<StationNearbyCardSignature> = <template>
-  <article
-    data-test-nearby-station-card
-    class="overflow-hidden rounded-2xl border border-slate-200 bg-white p-4 shadow-md shadow-slate-900/12 sm:p-5"
-  >
+  <Card data-test-nearby-station-card class="overflow-hidden">
     <div class="mb-4">
       <div class="flex min-w-0 items-start justify-between gap-2">
         <h2 class="min-w-0 font-bold text-slate-950">
@@ -33,7 +31,7 @@ const StationNearbyCard: TOC<StationNearbyCardSignature> = <template>
     </div>
 
     <StationSummary @station={{@station}} />
-  </article>
+  </Card>
 </template>;
 
 export default StationNearbyCard;

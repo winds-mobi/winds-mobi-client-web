@@ -4,6 +4,7 @@ import { service } from '@ember/service';
 import { Request } from '@warp-drive/ember';
 import { t } from 'ember-intl';
 import { Alert } from 'frontile/status';
+import { Card } from 'frontile/utilities';
 import { findRecord } from 'winds-mobi-client-web/builders/station';
 import type {
   Station,
@@ -40,9 +41,7 @@ export default class HelpLiveStation extends Component<HelpLiveStationSignature>
     <Request @request={{this.stationRequest}}>
       <:content as |result|>
         <div class="grid gap-4">
-          <div
-            class="rounded-xl border border-slate-200 bg-white p-4 shadow-sm"
-          >
+          <Card @density="compact">
             <div class="flex min-w-0 items-start justify-between gap-2">
               <StationHeader @station={{result.data}} />
               <div class="shrink-0">
@@ -50,7 +49,7 @@ export default class HelpLiveStation extends Component<HelpLiveStationSignature>
               </div>
             </div>
             <StationMeta @station={{result.data}} class="mt-1.5" />
-          </div>
+          </Card>
 
           <div class="rounded-xl border border-slate-200 bg-slate-100 p-3">
             <div class="grid gap-4">

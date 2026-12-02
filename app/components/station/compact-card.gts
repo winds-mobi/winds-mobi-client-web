@@ -2,6 +2,7 @@ import Component from '@glimmer/component';
 import { service } from '@ember/service';
 import { formatNumber } from 'ember-intl';
 import { t } from 'ember-intl';
+import { Card } from 'frontile/utilities';
 import Mountains from 'ember-phosphor-icons/components/ph-mountains';
 import { windToTextClass } from 'winds-mobi-client-web/helpers/wind-to-colour';
 import SettingsWindArrow from 'winds-mobi-client-web/components/settings/wind-arrow';
@@ -19,16 +20,17 @@ export interface StationCompactCardSignature {
   Blocks: {
     default: [];
   };
-  Element: HTMLElement;
+  Element: HTMLDivElement;
 }
 
 export default class StationCompactCard extends Component<StationCompactCardSignature> {
   @service declare settings: SettingsService;
 
   <template>
-    <article
+    <Card
+      @density="compact"
       ...attributes
-      class="flex aspect-[3/2] min-h-0 flex-col gap-1 overflow-hidden rounded-xl border border-slate-200 bg-white p-3 shadow-md shadow-slate-900/12"
+      class="flex aspect-[3/2] min-h-0 flex-col gap-1 overflow-hidden"
       data-test-nearby-station-card-compact={{@station.id}}
     >
       <div class="flex min-w-0 items-center justify-between gap-2">
@@ -99,6 +101,6 @@ export default class StationCompactCard extends Component<StationCompactCardSign
           />
         </div>
       </div>
-    </article>
+    </Card>
   </template>
 }
