@@ -4,7 +4,7 @@
 
 ### Changed
 
-- On a phone, every step of the **Station detail size** setting now gives a different station panel height, from about a quarter of the screen (XS) to nearly all of it (Full). Before, the three largest steps all filled the screen. The default (S) now covers about 40% of a phone screen instead of about half. ([#217](https://github.com/winds-mobi/winds-mobi-client-web/issues/217))
+- On a phone, every step of the **Station detail size** setting now gives a different station panel height, from about a quarter of the screen (XS) to nearly all of it (Full). Before, the three largest steps all filled the screen. The default (S) now covers about 40% of a phone screen instead of about half. The setting itself is also tidier, with less text and a much smaller preview of your screen. ([#217](https://github.com/winds-mobi/winds-mobi-client-web/issues/217))
 
 ## v0.32.0 - 2026-12-02
 

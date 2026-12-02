@@ -18,7 +18,7 @@ export interface SettingsStationPanelSizeSignature {
 }
 
 // The station panel's size (#213): one slider step per Frontile Drawer size,
-// from more map to more detail, with a sketch of this screen showing how much
+// smallest to largest, with a sketch of this screen showing how much
 // of it the panel covers at the chosen size. Frontile has no slider component,
 // so this is the native range input.
 export default class SettingsStationPanelSize extends Component<SettingsStationPanelSizeSignature> {
@@ -47,9 +47,10 @@ export default class SettingsStationPanelSize extends Component<SettingsStationP
     }
   };
 
-  // The sketch keeps this window's proportions and shades the share of it the
-  // panel would cover, along the axis it grows on: the same clamped size the
-  // panel itself gets (see utils/station-panel-size.ts).
+  // The sketch keeps this window's proportions at a small fixed height (its
+  // width follows from the aspect ratio) and shades the share of it the panel
+  // would cover, along the axis it grows on: the same size the panel itself
+  // gets (see utils/station-panel-size.ts).
   get previewStyle(): SafeString {
     return htmlSafe(
       `aspect-ratio: ${window.innerWidth} / ${window.innerHeight};`
@@ -123,16 +124,13 @@ export default class SettingsStationPanelSize extends Component<SettingsStationP
               >{{t (concat "settings.stationPanelSize.sizes." size)}}</span>
             {{/each}}
           </div>
-          <div class="mt-1 flex justify-between text-xs text-slate-500">
-            <span>{{t "settings.stationPanelSize.moreMap"}}</span>
-            <span>{{t "settings.stationPanelSize.moreDetail"}}</span>
-          </div>
         </div>
       </div>
 
-      <figure class="flex flex-col items-center gap-1">
+      {{! A visual aid only: the slider and its labels carry the setting. }}
+      <div class="flex justify-center" aria-hidden="true">
         <div
-          class="relative w-full max-w-56 overflow-hidden rounded-md border border-slate-300 bg-sky-100"
+          class="relative h-28 max-w-full overflow-hidden rounded-md border border-slate-300 bg-sky-100"
           style={{this.previewStyle}}
           data-test-station-panel-size-preview
         >
@@ -141,10 +139,7 @@ export default class SettingsStationPanelSize extends Component<SettingsStationP
             style={{this.panelStyle}}
           ></div>
         </div>
-        <figcaption class="text-[10px] text-slate-500">
-          {{t "settings.stationPanelSize.preview"}}
-        </figcaption>
-      </figure>
+      </div>
     </div>
   </template>
 }
