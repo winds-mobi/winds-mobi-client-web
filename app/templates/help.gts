@@ -1,6 +1,7 @@
 import Component from '@glimmer/component';
 import { pageTitle } from 'ember-page-title';
 import { t } from 'ember-intl';
+import { Accordion } from 'frontile/disclosure';
 import { ExternalLink } from 'frontile/navigation';
 import HelpChangelog from 'winds-mobi-client-web/components/help/changelog';
 import HelpLiveStation from 'winds-mobi-client-web/components/help/live-station';
@@ -219,48 +220,34 @@ export default class HelpTemplate extends Component<HelpTemplateSignature> {
         </div>
 
         <StationSectionCard @title={{t "help.faq.title"}}>
-          <div class="grid gap-3 text-sm leading-6 text-slate-600">
-            <dl class="grid gap-3 text-sm text-slate-700">
-              <Card @variant="soft" @density="compact">
-                <dt class="font-semibold text-slate-950">{{t
-                    "help.faq.items.whyQuestion"
-                  }}</dt>
-                <dd class="mt-1">{{t "help.faq.items.whyAnswer"}}</dd>
-              </Card>
-              <Card @variant="soft" @density="compact">
-                <dt class="font-semibold text-slate-950">{{t
-                    "help.faq.items.feelQuestion"
-                  }}</dt>
-                <dd class="mt-1">{{t "help.faq.items.feelAnswer"}}</dd>
-              </Card>
-              <Card @variant="soft" @density="compact">
-                <dt class="font-semibold text-slate-950">{{t
-                    "help.faq.items.costQuestion"
-                  }}</dt>
-                <dd class="mt-1">{{t "help.faq.items.costAnswer"}}</dd>
-              </Card>
-              <Card @variant="soft" @density="compact" data-test-help-faq-sosm>
-                <dt class="font-semibold text-slate-950">{{t
-                    "help.faq.items.fixQuestion"
-                  }}</dt>
-                <dd class="mt-1">
-                  <p>{{t "help.faq.items.fixAnswer"}}</p>
-                  <ExternalLink
-                    class="mt-1 inline-block decoration-slate-300 underline-offset-3 hover:text-slate-900 hover:decoration-slate-500"
-                    @href="https://sosm.ch/"
-                  >
-                    sosm.ch
-                  </ExternalLink>
-                </dd>
-              </Card>
-              <Card @variant="soft" @density="compact">
-                <dt class="font-semibold text-slate-950">{{t
-                    "help.faq.items.futureQuestion"
-                  }}</dt>
-                <dd class="mt-1">{{t "help.faq.items.futureAnswer"}}</dd>
-              </Card>
-            </dl>
-          </div>
+          {{! Several answers can be open at once; the first starts open so the
+          section never reads as an empty list of headings. }}
+          <Accordion @selectionMode="multiple" @headingLevel={{3}} as |faq|>
+            <faq.Item
+              @title={{t "help.faq.items.whyQuestion"}}
+              @isDefaultOpen={{true}}
+            >
+              {{t "help.faq.items.whyAnswer"}}
+            </faq.Item>
+            <faq.Item @title={{t "help.faq.items.feelQuestion"}}>
+              {{t "help.faq.items.feelAnswer"}}
+            </faq.Item>
+            <faq.Item @title={{t "help.faq.items.costQuestion"}}>
+              {{t "help.faq.items.costAnswer"}}
+            </faq.Item>
+            <faq.Item
+              @title={{t "help.faq.items.fixQuestion"}}
+              data-test-help-faq-sosm
+            >
+              <p>{{t "help.faq.items.fixAnswer"}}</p>
+              <ExternalLink class="mt-1 inline-block" @href="https://sosm.ch/">
+                sosm.ch
+              </ExternalLink>
+            </faq.Item>
+            <faq.Item @title={{t "help.faq.items.futureQuestion"}}>
+              {{t "help.faq.items.futureAnswer"}}
+            </faq.Item>
+          </Accordion>
         </StationSectionCard>
 
         <StationSectionCard @title={{t "help.about.title"}}>

@@ -110,4 +110,29 @@ module('Acceptance | help route', function (hooks) {
     assert.dom('[data-test-navbar-mobile-menu]').doesNotExist();
     assert.dom('[data-test-help-changelog]').exists();
   });
+
+  test('the FAQ opens each answer on demand', async function (assert) {
+    await visit('/help');
+
+    assert
+      .dom('[data-test-help-faq-sosm] button[aria-expanded]')
+      .hasAttribute(
+        'aria-expanded',
+        'false',
+        'only the first answer starts open'
+      );
+
+    await click('[data-test-help-faq-sosm] button[aria-expanded]');
+
+    assert
+      .dom('[data-test-help-faq-sosm] button[aria-expanded]')
+      .hasAttribute(
+        'aria-expanded',
+        'true',
+        'pressing a question opens its answer'
+      );
+    assert
+      .dom('[data-test-help-faq-sosm] a[href="https://sosm.ch/"]')
+      .exists('the answer keeps its link');
+  });
 });
