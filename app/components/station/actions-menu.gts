@@ -91,12 +91,10 @@ export default class StationActionsMenu extends Component<StationActionsMenuSign
         pointer-events-none so the map stays clickable around the panel.
         Without pointer-events-auto a real tap on an item falls through to
         the map underneath, and hovering never highlights an item (synthetic
-        test clicks don't hit-test, so they still reach the item). It goes
-        on as a plain class: Menu forwards its attributes to the Listbox, but
-        not its @class arg (josemarluedke/frontile#685). }}
+        test clicks don't hit-test, so they still reach the item). }}
         <d.Menu
           @onAction={{this.handleAction}}
-          class="pointer-events-auto"
+          @class="pointer-events-auto"
           as |Item|
         >
           <Item @key="favorite" data-test-station-favorite>
