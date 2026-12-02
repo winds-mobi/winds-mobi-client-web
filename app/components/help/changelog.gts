@@ -26,11 +26,7 @@ export default class HelpChangelog extends Component<HelpChangelogSignature> {
         "help.changelog.versionLabel"
       }}</dt>
     <dd>
-      <ExternalLink
-        data-test-help-changelog-link
-        class="decoration-slate-300 underline-offset-3 hover:text-slate-900 hover:decoration-slate-500"
-        @href={{this.changelogUrl}}
-      >
+      <ExternalLink data-test-help-changelog-link @href={{this.changelogUrl}}>
         <span data-test-help-changelog-version>{{this.version}}</span>
       </ExternalLink>
     </dd>

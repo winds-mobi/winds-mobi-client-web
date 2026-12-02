@@ -274,7 +274,7 @@ export default class HelpTemplate extends Component<HelpTemplateSignature> {
                     {{t "help.about.communityDescription"}}
                     <ExternalLink
                       data-test-help-discord-link
-                      class="block decoration-slate-300 underline-offset-3 hover:text-slate-900 hover:decoration-slate-500"
+                      class="block"
                       @href="https://discord.gg/6VU23xDv5v"
                     >
                       discord.gg/6VU23xDv5v
@@ -295,7 +295,6 @@ export default class HelpTemplate extends Component<HelpTemplateSignature> {
                       }}</dt>
                     <dd>
                       <ExternalLink
-                        class="decoration-slate-300 underline-offset-3 hover:text-slate-900 hover:decoration-slate-500"
                         @href="https://github.com/winds-mobi/winds-mobi-client-web"
                       >
                         winds-mobi/winds-mobi-client-web
