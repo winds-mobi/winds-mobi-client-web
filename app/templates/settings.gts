@@ -2,7 +2,8 @@ import Component from '@glimmer/component';
 import { service } from '@ember/service';
 import { pageTitle } from 'ember-page-title';
 import { t } from 'ember-intl';
-import Warning from 'ember-phosphor-icons/components/ph-warning';
+import { Alert } from 'frontile/status';
+import { Divider } from 'frontile/utilities';
 import StationSectionCard from 'winds-mobi-client-web/components/station/section-card';
 import SettingsRow from 'winds-mobi-client-web/components/settings/row';
 import SettingsShowcaseFavicon from 'winds-mobi-client-web/components/settings/showcase/favicon';
@@ -157,8 +158,8 @@ export default class SettingsTemplate extends Component<SettingsTemplateSignatur
             </SettingsRow>
           </StationSectionCard>
 
-          {{! Every beta feature lives in this one visually distinguished
-            (amber) container: the master toggle always sits above the
+          {{! Every beta feature lives in this one card, marked as beta by
+            the master toggle's warning Alert: the master toggle always sits above the
             individual beta features it reveals, so the toggle that causes
             them to appear is never below its own effects. Add a new beta
             feature's own toggle here, inside this same card, rather than as
@@ -166,29 +167,26 @@ export default class SettingsTemplate extends Component<SettingsTemplateSignatur
           <StationSectionCard
             @title={{t "settings.betaFeaturesEnabled.groupLabel"}}
             @titleClass="sr-only"
-            class="border-amber-300 bg-amber-50"
           >
             <div class="flex flex-col gap-3">
               <SettingsRow
                 @settings={{this.settings}}
                 @name="betaFeaturesEnabled"
               >
-                <p
-                  class="flex items-start gap-1.5 text-sm font-bold text-amber-800"
-                >
-                  <Warning @size={{18}} class="mt-0.5 shrink-0" />
-                  {{t "settings.betaFeaturesEnabled.warning"}}
-                </p>
+                <Alert
+                  @status="warning"
+                  @title={{t "settings.betaFeaturesEnabled.warning"}}
+                />
               </SettingsRow>
 
               {{! One row per entry in BETA_FEATURE_KEYS; once that list is
                 empty, the note says nothing is in beta instead. }}
               {{#if this.settings.betaFeaturesEnabled}}
+                <Divider />
                 {{#if this.hasBetaFeatures}}
                   <SettingsRow
                     @settings={{this.settings}}
                     @name="hiddenStationsFeatureEnabled"
-                    class="border-t border-amber-200 pt-3"
                   >
                     <SettingsShowcaseHidden
                       @enabled={{this.settings.hiddenStationsFeatureEnabled}}
@@ -196,7 +194,7 @@ export default class SettingsTemplate extends Component<SettingsTemplateSignatur
                   </SettingsRow>
                 {{else}}
                   <p
-                    class="border-t border-amber-200 pt-3 text-sm text-amber-800"
+                    class="text-sm text-slate-600"
                     data-test-beta-features-empty
                   >
                     {{t "settings.betaFeaturesEnabled.empty"}}
