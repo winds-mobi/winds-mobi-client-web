@@ -2,6 +2,7 @@ import type { TOC } from '@ember/component/template-only';
 import Thermometer from 'ember-phosphor-icons/components/ph-thermometer';
 import Drop from 'ember-phosphor-icons/components/ph-drop';
 import StationMetricCard from 'winds-mobi-client-web/components/station/metric-card';
+import { Card } from 'frontile/utilities';
 
 export interface SettingsShowcaseIconLabelsSignature {
   Args: {
@@ -15,8 +16,10 @@ export interface SettingsShowcaseIconLabelsSignature {
 // text label and stretch to fill the row as they do today.
 const SettingsShowcaseIconLabels: TOC<SettingsShowcaseIconLabelsSignature> =
   <template>
-    <div
-      class="flex flex-wrap items-center gap-1.5 rounded-lg bg-slate-100 p-3"
+    <Card
+      @variant="soft"
+      @density="compact"
+      class="flex flex-wrap items-center gap-1.5"
       ...attributes
     >
       <StationMetricCard
@@ -31,7 +34,7 @@ const SettingsShowcaseIconLabels: TOC<SettingsShowcaseIconLabelsSignature> =
         @value={{56}}
         @icon={{if @enabled Drop}}
       />
-    </div>
+    </Card>
   </template>;
 
 export default SettingsShowcaseIconLabels;

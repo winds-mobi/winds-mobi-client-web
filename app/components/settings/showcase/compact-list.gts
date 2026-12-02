@@ -1,5 +1,6 @@
 import type { TOC } from '@ember/component/template-only';
 import { array } from '@ember/helper';
+import { Card } from 'frontile/utilities';
 
 export interface SettingsShowcaseCompactListSignature {
   Args: {
@@ -15,8 +16,10 @@ export interface SettingsShowcaseCompactListSignature {
 // size matches the current preference is highlighted; the other stays dim.
 const SettingsShowcaseCompactList: TOC<SettingsShowcaseCompactListSignature> =
   <template>
-    <div
-      class="flex items-center justify-center gap-3 rounded-lg bg-slate-100 p-4"
+    <Card
+      @variant="soft"
+      @density="compact"
+      class="flex items-center justify-center gap-3"
       ...attributes
     >
       <div
@@ -55,7 +58,7 @@ const SettingsShowcaseCompactList: TOC<SettingsShowcaseCompactListSignature> =
           </div>
         {{/each}}
       </div>
-    </div>
+    </Card>
   </template>;
 
 export default SettingsShowcaseCompactList;

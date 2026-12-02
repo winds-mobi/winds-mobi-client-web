@@ -1,6 +1,7 @@
 import Component from '@glimmer/component';
 import { scaleForReadingAge } from 'winds-mobi-client-web/utils/station-arrow';
 import SettingsWindArrow from 'winds-mobi-client-web/components/settings/wind-arrow';
+import { Card } from 'frontile/utilities';
 
 export interface SettingsShowcaseShrinkSignature {
   Args: {
@@ -31,7 +32,12 @@ export default class SettingsShowcaseShrink extends Component<SettingsShowcaseSh
   }
 
   <template>
-    <div class="grid grid-cols-4 rounded-lg bg-slate-100 p-3" ...attributes>
+    <Card
+      @variant="soft"
+      @density="compact"
+      class="grid grid-cols-4"
+      ...attributes
+    >
       {{#each this.samples as |sample|}}
         <div class="flex flex-col items-center gap-1">
           <SettingsWindArrow
@@ -45,6 +51,6 @@ export default class SettingsShowcaseShrink extends Component<SettingsShowcaseSh
           <span class="text-[10px] text-slate-500">{{sample.label}}</span>
         </div>
       {{/each}}
-    </div>
+    </Card>
   </template>
 }

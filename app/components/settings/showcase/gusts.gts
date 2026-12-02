@@ -1,5 +1,6 @@
 import type { TOC } from '@ember/component/template-only';
 import SettingsWindArrow from 'winds-mobi-client-web/components/settings/wind-arrow';
+import { Card } from 'frontile/utilities';
 
 export interface SettingsShowcaseGustsSignature {
   Args: {
@@ -13,8 +14,10 @@ export interface SettingsShowcaseGustsSignature {
 // marker does. The sample's gusts (38) sit in a higher wind band than its
 // average (18), so the centre lights up when enabled.
 const SettingsShowcaseGusts: TOC<SettingsShowcaseGustsSignature> = <template>
-  <div
-    class="flex items-center justify-center rounded-lg bg-slate-100 p-4"
+  <Card
+    @variant="soft"
+    @density="compact"
+    class="flex items-center justify-center"
     ...attributes
   >
     <SettingsWindArrow
@@ -24,7 +27,7 @@ const SettingsShowcaseGusts: TOC<SettingsShowcaseGustsSignature> = <template>
       @gusts={{40}}
       @showGusts={{@enabled}}
     />
-  </div>
+  </Card>
 </template>;
 
 export default SettingsShowcaseGusts;

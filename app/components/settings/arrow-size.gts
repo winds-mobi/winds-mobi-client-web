@@ -19,6 +19,7 @@ import {
   scaleForZoom,
 } from 'winds-mobi-client-web/utils/station-arrow';
 import { DEFAULT_MAP_ZOOM } from 'winds-mobi-client-web/utils/map-view';
+import { Card } from 'frontile/utilities';
 
 export interface SettingsArrowSizeSignature {
   Element: HTMLDivElement;
@@ -86,8 +87,10 @@ export default class SettingsArrowSize extends Component<SettingsArrowSizeSignat
 
       {{! A visual aid only: the control carries the setting. Tall
       enough for the largest step, so the card doesn't jump as it changes. }}
-      <div
-        class="flex h-28 items-center justify-center rounded-lg bg-slate-100"
+      <Card
+        @variant="soft"
+        @density="compact"
+        class="flex h-28 items-center justify-center"
         aria-hidden="true"
         data-test-arrow-size-preview
       >
@@ -98,7 +101,7 @@ export default class SettingsArrowSize extends Component<SettingsArrowSizeSignat
           @gusts={{40}}
           @showGusts={{this.settings.showGustsOutline}}
         />
-      </div>
+      </Card>
     </div>
   </template>
 }
