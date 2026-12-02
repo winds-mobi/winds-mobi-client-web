@@ -21,8 +21,8 @@ export const NO_MAP_PADDING: MapPadding = {
 // chosen Frontile size (the Drawer's `@size` in
 // `app/components/station/index.gts`, from the `stationPanelSize` setting)
 // rather than measured from its rendered geometry: `stationPanelExtent` does
-// the same clamping to the viewport Frontile's CSS does, so this is the size the
-// Drawer actually renders at. `viewport` is the window's size, which is what
+// the same arithmetic as the panel's CSS, so this is the size the Drawer
+// actually renders at. `viewport` is the window's size, which is what
 // that CSS clamps against.
 export function mapPaddingForPlacement(
   isSidePanel: boolean,
@@ -30,8 +30,14 @@ export function mapPaddingForPlacement(
   viewport: { width: number; height: number }
 ): MapPadding {
   return isSidePanel
-    ? { ...NO_MAP_PADDING, left: stationPanelExtent(size, viewport.width) }
-    : { ...NO_MAP_PADDING, bottom: stationPanelExtent(size, viewport.height) };
+    ? {
+        ...NO_MAP_PADDING,
+        left: stationPanelExtent(size, viewport.width, true),
+      }
+    : {
+        ...NO_MAP_PADDING,
+        bottom: stationPanelExtent(size, viewport.height, false),
+      };
 }
 
 function mapPaddingsEqual(

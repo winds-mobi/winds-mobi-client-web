@@ -20,6 +20,35 @@
   z-index: 1;
 }
 
+/* Bottom/top drawer sizes (the station panel as a bottom sheet on phones),
+   until Frontile ships its own fix (josemarluedke/frontile#691, proposed in
+   #692; winds #217). Frontile sizes them with the side-panel widths (up to
+   80rem), so on a phone lg, xl and full all fill the screen. These are #692's
+   values exactly: a share of the screen height, between a minimum and a
+   maximum, in svh (the height with mobile browser toolbars shown, so an open
+   panel doesn't resize as they hide/show). Plain CSS outside any layer, so it
+   beats the theme's components-layer rules. Delete once Frontile ships it, and
+   update VERTICAL_SIZES in app/utils/station-panel-size.ts to match. */
+.drawer--vertical-xs {
+  max-height: min(clamp(12rem, 25svh, 22rem), calc(100svh - 2rem));
+}
+
+.drawer--vertical-sm {
+  max-height: min(clamp(16rem, 40svh, 30rem), calc(100svh - 2rem));
+}
+
+.drawer--vertical-md {
+  max-height: min(clamp(20rem, 55svh, 48rem), calc(100svh - 2rem));
+}
+
+.drawer--vertical-lg {
+  max-height: min(clamp(24rem, 70svh, 64rem), calc(100svh - 2rem));
+}
+
+.drawer--vertical-xl {
+  max-height: min(clamp(28rem, 85svh, 80rem), calc(100svh - 2rem));
+}
+
 @theme {
   --color-wind-05: rgb(9 179 0);
   --color-wind-10: rgb(0 179 71);
