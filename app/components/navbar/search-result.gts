@@ -47,7 +47,7 @@ export default class NavbarSearchResult extends Component<NavbarSearchResultSign
             as |distanceLabel|
           }}
             {{#if distanceLabel}}
-              <span class="mt-0.5 block truncate text-xs text-slate-500">
+              <span class="mt-0.5 block truncate text-xs text-neutral-firm">
                 {{distanceLabel}}
               </span>
             {{/if}}

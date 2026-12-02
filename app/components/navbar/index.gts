@@ -19,7 +19,7 @@ export default class Navbar extends Component<NavbarSignature> {
 
   <template>
     <nav
-      class="border-b border-slate-200 bg-white shadow-md shadow-slate-900/12"
+      class="border-b border-neutral-subtle bg-surface-card shadow-md shadow-slate-900/12"
       {{activateRefresh this.refresh}}
     >
       <div class="px-2.5">

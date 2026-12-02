@@ -48,7 +48,7 @@ export default class SettingsShowcaseShrink extends Component<SettingsShowcaseSh
             @showGusts={{true}}
             @scale={{sample.scale}}
           />
-          <span class="text-[10px] text-slate-500">{{sample.label}}</span>
+          <span class="text-[10px] text-neutral-firm">{{sample.label}}</span>
         </div>
       {{/each}}
     </Card>

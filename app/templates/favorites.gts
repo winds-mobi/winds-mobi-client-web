@@ -105,7 +105,7 @@ export default class FavoritesTemplate extends Component<FavoritesTemplateSignat
     {{pageTitle (t "favorites.title")}}
 
     <section
-      class="min-h-0 flex-1 overflow-y-auto bg-slate-200"
+      class="min-h-0 flex-1 overflow-y-auto bg-neutral-muted dark:bg-surface-canvas"
       {{commitResolvedStations this.requestState this.commitStations}}
       {{registerLoadingProbe this.refresh this.loadingProbe}}
     >

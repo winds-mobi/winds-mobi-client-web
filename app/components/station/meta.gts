@@ -33,7 +33,7 @@ export default class StationMeta extends Component<StationMetaSignature> {
 
   <template>
     <dl
-      class="flex flex-wrap items-center gap-x-3 gap-y-1 text-[13px] font-medium text-slate-500"
+      class="flex flex-wrap items-center gap-x-3 gap-y-1 text-[13px] font-medium text-neutral-firm"
       ...attributes
     >
       {{! Peaks (free-flight take-off sites) get the mountain glyph; other }}

@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Added
+
+- **Dark mode:** a new **Appearance** setting at the top of Settings offers **Auto** (follows your device's light or dark setting, and switches when it does), **Light** and **Dark**. Pages, the station panel, cards and the wind and air charts all switch, and in dark mode the wind speed colours are brighter so they stay readable on a dark background. The map itself stays light. ([#223](https://github.com/winds-mobi/winds-mobi-client-web/issues/223))
+
 ## v0.34.0 - 2026-12-02
 
 ### Added

@@ -2,13 +2,11 @@
 @import 'tailwindcss' source('../../');
 @import 'maplibre-gl/dist/maplibre-gl.css';
 
-@plugin "@frontile/theme/plugin/default";
+@plugin "../../frontile.config.mjs";
 @import '@frontile/theme';
 
 @source '../../node_modules/@frontile';
 @source '../../node_modules/frontile';
-
-@custom-variant dark (&:is(.dark *));
 
 /* Markers are siblings of the map canvas itself, so a negative z-index on the
    selected marker would sink it below the canvas too (hiding the arrow), not
@@ -21,17 +19,6 @@
 }
 
 @theme {
-  --color-wind-05: rgb(9 179 0);
-  --color-wind-10: rgb(0 179 71);
-  --color-wind-15: rgb(0 179 152);
-  --color-wind-20: rgb(0 125 179);
-  --color-wind-25: rgb(0 45 179);
-  --color-wind-30: rgb(36 0 179);
-  --color-wind-35: rgb(116 0 179);
-  --color-wind-40: rgb(179 0 161);
-  --color-wind-45: rgb(179 0 80);
-  --color-wind-50: rgb(179 0 0);
-
   /* Fades a reading's "updated" text through three anchors: glowing amber-400
      (just in) through dark amber-800 (still fresh-ish, around the 5-minute
      mark) to slate-400, the same grey used for stale map markers (see

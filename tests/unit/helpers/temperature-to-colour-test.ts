@@ -9,7 +9,10 @@ module('Unit | Helper | temperature-to-colour', function () {
   test('it picks the band whose max the value is strictly below', function (assert) {
     assert.strictEqual(temperatureBandFor(-20).textClass, 'text-violet-300');
     assert.strictEqual(temperatureBandFor(-5).textClass, 'text-sky-300');
-    assert.strictEqual(temperatureBandFor(5).textClass, 'text-blue-700');
+    assert.strictEqual(
+      temperatureBandFor(5).textClass,
+      'text-blue-700 dark:text-blue-400'
+    );
     assert.strictEqual(temperatureBandFor(15).textClass, 'text-green-600');
     assert.strictEqual(temperatureBandFor(25).textClass, 'text-yellow-500');
     assert.strictEqual(temperatureBandFor(35).textClass, 'text-orange-500');
@@ -17,7 +20,10 @@ module('Unit | Helper | temperature-to-colour', function () {
   });
 
   test('band boundaries fall into the next (higher) band', function (assert) {
-    assert.strictEqual(temperatureBandFor(0).textClass, 'text-blue-700');
+    assert.strictEqual(
+      temperatureBandFor(0).textClass,
+      'text-blue-700 dark:text-blue-400'
+    );
     assert.strictEqual(temperatureBandFor(10).textClass, 'text-green-600');
     assert.strictEqual(temperatureBandFor(40).textClass, 'text-red-600');
   });

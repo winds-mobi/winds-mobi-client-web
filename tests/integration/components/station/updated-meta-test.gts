@@ -49,6 +49,6 @@ module('Integration | Component | station/updated-meta', function (hooks) {
       </template>
     );
 
-    assert.dom('dd').hasClass('text-[11px]').hasClass('text-slate-500');
+    assert.dom('dd').hasClass('text-[11px]').hasClass('text-neutral-firm');
   });
 });

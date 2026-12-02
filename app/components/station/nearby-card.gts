@@ -20,7 +20,7 @@ const StationNearbyCard: TOC<StationNearbyCardSignature> = <template>
   <Card data-test-nearby-station-card class="overflow-hidden">
     <div class="mb-4">
       <div class="flex min-w-0 items-start justify-between gap-2">
-        <h2 class="min-w-0 font-bold text-slate-950">
+        <h2 class="min-w-0 font-bold text-neutral-bolder">
           <StationHeader @station={{@station}} />
         </h2>
         <div class="shrink-0">

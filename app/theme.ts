@@ -11,6 +11,6 @@ registerCustomStyles({
   // and a shadow that lifts them off the page.
   popover: tv({
     extend: components.popover,
-    base: 'border-slate-300 shadow-lg',
+    base: 'border-neutral-soft shadow-lg',
   }),
 });

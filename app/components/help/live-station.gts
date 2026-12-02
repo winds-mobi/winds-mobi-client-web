@@ -51,7 +51,9 @@ export default class HelpLiveStation extends Component<HelpLiveStationSignature>
             <StationMeta @station={{result.data}} class="mt-1.5" />
           </Card>
 
-          <div class="rounded-xl border border-slate-200 bg-slate-100 p-3">
+          <div
+            class="rounded-xl border border-neutral-subtle bg-neutral-subtle p-3"
+          >
             <div class="grid gap-4">
               <StationSummary @station={{result.data}} />
               <StationWind @stationId={{result.data.id}} />

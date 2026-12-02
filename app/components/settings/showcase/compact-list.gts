@@ -23,19 +23,19 @@ const SettingsShowcaseCompactList: TOC<SettingsShowcaseCompactListSignature> =
       ...attributes
     >
       <div
-        class="flex aspect-[3/2] w-28 flex-col justify-between rounded-md bg-white p-2 ring-1 ring-slate-200 transition
+        class="flex aspect-[3/2] w-28 flex-col justify-between rounded-md bg-surface-card p-2 ring-1 ring-neutral-subtle transition
           {{if @enabled 'opacity-40' 'opacity-100'}}"
       >
         <div class="flex items-start justify-between gap-1">
-          <div class="h-2 w-2/3 rounded-full bg-slate-300"></div>
-          <div class="h-1.5 w-3 rounded-full bg-slate-300"></div>
+          <div class="h-2 w-2/3 rounded-full bg-neutral-soft"></div>
+          <div class="h-1.5 w-3 rounded-full bg-neutral-soft"></div>
         </div>
         <div class="flex items-end justify-between gap-1">
           <div class="flex flex-col gap-1">
-            <div class="h-1.5 w-6 rounded-full bg-slate-300"></div>
-            <div class="h-1.5 w-6 rounded-full bg-slate-300"></div>
+            <div class="h-1.5 w-6 rounded-full bg-neutral-soft"></div>
+            <div class="h-1.5 w-6 rounded-full bg-neutral-soft"></div>
           </div>
-          <div class="size-5 rounded-full bg-slate-300"></div>
+          <div class="size-5 rounded-full bg-neutral-soft"></div>
         </div>
       </div>
 
@@ -45,15 +45,15 @@ const SettingsShowcaseCompactList: TOC<SettingsShowcaseCompactListSignature> =
       >
         {{#each (array 1 2 3 4)}}
           <div
-            class="flex aspect-[3/2] w-13 flex-col justify-between rounded bg-white p-1 ring-1 ring-slate-200"
+            class="flex aspect-[3/2] w-13 flex-col justify-between rounded bg-surface-card p-1 ring-1 ring-neutral-subtle"
           >
             <div class="flex items-start justify-between gap-0.5">
-              <div class="h-1 w-2/3 rounded-full bg-slate-300"></div>
-              <div class="h-1 w-1.5 rounded-full bg-slate-300"></div>
+              <div class="h-1 w-2/3 rounded-full bg-neutral-soft"></div>
+              <div class="h-1 w-1.5 rounded-full bg-neutral-soft"></div>
             </div>
             <div class="flex items-end justify-between gap-0.5">
-              <div class="h-1 w-3 rounded-full bg-slate-300"></div>
-              <div class="size-2.5 rounded-full bg-slate-300"></div>
+              <div class="h-1 w-3 rounded-full bg-neutral-soft"></div>
+              <div class="size-2.5 rounded-full bg-neutral-soft"></div>
             </div>
           </div>
         {{/each}}

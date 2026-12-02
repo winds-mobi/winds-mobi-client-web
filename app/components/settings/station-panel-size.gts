@@ -100,12 +100,12 @@ export default class SettingsStationPanelSize extends Component<SettingsStationP
       {{! A visual aid only: the control carries the setting. }}
       <div class="flex justify-center" aria-hidden="true">
         <div
-          class="relative h-28 max-w-full overflow-hidden rounded-md border border-slate-300 bg-sky-100"
+          class="relative h-28 max-w-full overflow-hidden rounded-md border border-neutral-soft bg-sky-100"
           style={{this.previewStyle}}
           data-test-station-panel-size-preview
         >
           <div
-            class="absolute rounded-sm border border-slate-300 bg-white"
+            class="absolute rounded-sm border border-neutral-soft bg-surface-card"
             style={{this.panelStyle}}
           ></div>
         </div>

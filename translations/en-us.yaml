@@ -33,6 +33,14 @@ settings:
   intro: >-
     Personalise how winds.mobi looks and behaves. These preferences are stored
     in this browser only and take effect right away.
+  colorScheme:
+    label: Appearance
+    description: >-
+      Light or dark colours. Auto follows your device's setting.
+    schemes:
+      auto: Auto
+      light: Light
+      dark: Dark
   stationPanelSize:
     label: Station detail size
     description: >-

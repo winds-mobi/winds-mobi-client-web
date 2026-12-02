@@ -1,5 +1,5 @@
 import { module, test } from 'qunit';
-import { render, type RenderingTestContext } from '@ember/test-helpers';
+import { find, render, type RenderingTestContext } from '@ember/test-helpers';
 import { Type } from '@warp-drive/core/types/symbols';
 import { setupRenderingTest } from 'winds-mobi-client-web/tests/helpers';
 import type { History } from 'winds-mobi-client-web/services/store';
@@ -37,15 +37,10 @@ module(
       assert.dom('.highcharts-container').exists();
     });
 
-    // Highcharts 13 auto-follows the OS/browser's prefers-color-scheme by
-    // default (`palette.colorScheme` defaults to `'light dark'`), which would
-    // otherwise silently switch this chart to a dark palette on a device set
-    // to dark mode. `chart/polar.gts`'s `defaultChartOptions` pins
-    // `palette.colorScheme` to `'light'`, which Highcharts reflects as an
-    // inline `color-scheme: light` style on its own wrapper
-    // (`.highcharts-container`) -- reading that confirms our option actually
-    // reached and took effect on the real chart, not just that we passed it.
-    test('it pins the chart to light mode regardless of the OS/browser color scheme preference', async function (this: WindDirectionGraphTestContext, assert) {
+    // The chart takes its light or dark palette from the page (the
+    // Appearance setting's Frontile theme class), not only from the device
+    // preference.
+    test('it follows the colour scheme of the page around it', async function (this: WindDirectionGraphTestContext, assert) {
       const data: WindDirectionGraphTestContext['data'] = [
         {
           id: 'reading',
@@ -61,12 +56,15 @@ module(
       ];
 
       await render(
-        <template><StationWindDirectionGraph @data={{data}} /></template>
+        <template>
+          <div class="dark"><StationWindDirectionGraph @data={{data}} /></div>
+        </template>
       );
 
-      assert
-        .dom('.highcharts-container')
-        .hasAttribute('style', /color-scheme:\s*light/);
+      assert.strictEqual(
+        getComputedStyle(find('.highcharts-container')!).colorScheme,
+        'dark'
+      );
     });
 
     test('it renders the chart for recent history', async function (this: WindDirectionGraphTestContext, assert) {

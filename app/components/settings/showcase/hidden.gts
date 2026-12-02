@@ -19,9 +19,9 @@ const SettingsShowcaseHidden: TOC<SettingsShowcaseHiddenSignature> = <template>
     class="flex items-center justify-between gap-2"
     ...attributes
   >
-    <span class="text-sm font-semibold text-slate-950">SLF-PMA2</span>
+    <span class="text-sm font-semibold text-neutral-bolder">SLF-PMA2</span>
     {{#if @enabled}}
-      <Eye @size={{20}} @weight="regular" class="text-slate-400" />
+      <Eye @size={{20}} @weight="regular" class="text-neutral-firm" />
     {{/if}}
   </Card>
 </template>;

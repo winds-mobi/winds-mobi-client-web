@@ -82,7 +82,7 @@ export default class StationActionsMenu extends Component<StationActionsMenuSign
           <DotsThreeOutlineVertical
             @size={{20}}
             @weight="fill"
-            class="size-5! text-slate-700"
+            class="size-5! text-neutral-strong"
           />
         </d.Trigger>
 

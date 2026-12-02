@@ -115,6 +115,44 @@ module('Acceptance | settings route', function (hooks) {
     );
   });
 
+  test('the appearance starts at Auto, follows the device, and applies a chosen scheme', async function (assert) {
+    const settings = this.owner.lookup('service:settings');
+    const html = document.documentElement;
+    const deviceScheme = window.matchMedia('(prefers-color-scheme: dark)')
+      .matches
+      ? 'dark'
+      : 'light';
+
+    await visit('/settings');
+
+    assert
+      .dom('[data-test-color-scheme="auto"]')
+      .hasAttribute('aria-checked', 'true', 'Auto, the default');
+    assert
+      .dom(html)
+      .hasClass(deviceScheme, 'Auto uses the device colour scheme');
+
+    await click('[data-test-color-scheme="dark"]');
+
+    assert.strictEqual(settings.colorScheme, 'dark');
+    assert.dom(html).hasClass('dark');
+    assert.dom(html).doesNotHaveClass('light');
+
+    await click('[data-test-color-scheme="light"]');
+
+    assert.dom(html).hasClass('light');
+    assert.dom(html).doesNotHaveClass('dark');
+
+    await click('[data-test-color-scheme="auto"]');
+
+    assert.strictEqual(
+      window.localStorage.getItem('settings.colorScheme'),
+      null,
+      'back to the default clears the stored override'
+    );
+    assert.dom(html).hasClass(deviceScheme);
+  });
+
   test('the arrow style starts at Modern and persists a new style', async function (assert) {
     const settings = this.owner.lookup('service:settings');
 

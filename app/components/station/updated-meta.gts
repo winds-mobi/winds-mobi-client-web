@@ -28,7 +28,7 @@ export default class StationUpdatedMeta extends Component<StationUpdatedMetaSign
   // callers pass alongside `@isCompact` -- the two would otherwise have to be
   // kept in sync by hand at every call site.
   get sizeClass() {
-    return this.args.isCompact ? 'text-[11px] text-slate-500' : undefined;
+    return this.args.isCompact ? 'text-[11px] text-neutral-firm' : undefined;
   }
 
   get relativeSeconds() {
