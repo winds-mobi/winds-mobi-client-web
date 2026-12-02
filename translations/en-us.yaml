@@ -230,11 +230,11 @@ station:
   actions:
     label: Station actions
   favorite:
-    add: Add to favourites
-    remove: Remove from favourites
+    add: Favourite
+    remove: Unfavourite
   hide:
-    add: Hide station
-    remove: Unhide station
+    add: Hide
+    remove: Unhide
   meta:
     altitude: Altitude
     updated: Updated

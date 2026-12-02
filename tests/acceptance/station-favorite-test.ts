@@ -68,7 +68,16 @@ module('Acceptance | station favorite toggle', function (hooks) {
     await visit('/map/holfuy-1804');
     await click('[data-test-station-actions]');
 
-    assert.dom('[data-test-station-favorite]').hasText('Add to favourites');
+    assert.dom('[data-test-station-favorite]').hasText('Favourite');
+    // The menu renders inside the map's pointer-events-none overlay slot.
+    // click() dispatches straight to the element without hit-testing, so it
+    // would pass even if a real tap fell through the menu to the map.
+    assert
+      .dom('[data-test-station-favorite]')
+      .hasStyle(
+        { pointerEvents: 'auto' },
+        'a real tap reaches the menu item, not the map beneath it'
+      );
 
     await click('[data-test-station-favorite]');
 
@@ -78,9 +87,7 @@ module('Acceptance | station favorite toggle', function (hooks) {
 
     await click('[data-test-station-actions]');
 
-    assert
-      .dom('[data-test-station-favorite]')
-      .hasText('Remove from favourites');
+    assert.dom('[data-test-station-favorite]').hasText('Unfavourite');
 
     const favorites = this.owner.lookup('service:favorites');
 
@@ -95,14 +102,12 @@ module('Acceptance | station favorite toggle', function (hooks) {
     await visit('/map/holfuy-1804');
     await click('[data-test-station-actions]');
 
-    assert
-      .dom('[data-test-station-favorite]')
-      .hasText('Remove from favourites');
+    assert.dom('[data-test-station-favorite]').hasText('Unfavourite');
 
     await click('[data-test-station-favorite]');
     await click('[data-test-station-actions]');
 
-    assert.dom('[data-test-station-favorite]').hasText('Add to favourites');
+    assert.dom('[data-test-station-favorite]').hasText('Favourite');
 
     assert.deepEqual(favorites.stationIds, []);
   });

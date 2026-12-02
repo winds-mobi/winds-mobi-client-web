@@ -95,12 +95,12 @@ module('Acceptance | station hide toggle', function (hooks) {
 
     await click('[data-test-station-actions]');
 
-    assert.dom('[data-test-station-hide]').hasText('Hide station');
+    assert.dom('[data-test-station-hide]').hasText('Hide');
 
     await click('[data-test-station-hide]');
     await click('[data-test-station-actions]');
 
-    assert.dom('[data-test-station-hide]').hasText('Unhide station');
+    assert.dom('[data-test-station-hide]').hasText('Unhide');
 
     const hiddenStations = this.owner.lookup('service:hidden-stations');
 
@@ -115,12 +115,12 @@ module('Acceptance | station hide toggle', function (hooks) {
     await visit('/map/holfuy-1804');
     await click('[data-test-station-actions]');
 
-    assert.dom('[data-test-station-hide]').hasText('Unhide station');
+    assert.dom('[data-test-station-hide]').hasText('Unhide');
 
     await click('[data-test-station-hide]');
     await click('[data-test-station-actions]');
 
-    assert.dom('[data-test-station-hide]').hasText('Hide station');
+    assert.dom('[data-test-station-hide]').hasText('Hide');
 
     assert.deepEqual(hiddenStations.stationIds, []);
   });

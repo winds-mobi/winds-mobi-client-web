@@ -230,7 +230,7 @@ module('Acceptance | app walkthrough', function (hooks) {
 
     assert
       .dom('[data-test-station-favorite]')
-      .hasText('Add to favourites', 'not yet a favourite');
+      .hasText('Favourite', 'not yet a favourite');
 
     // Favourite the open station from its actions menu.
     await click('[data-test-station-favorite]');
@@ -238,7 +238,7 @@ module('Acceptance | app walkthrough', function (hooks) {
 
     assert
       .dom('[data-test-station-favorite]')
-      .hasText('Remove from favourites', 'the menu reflects the new favourite');
+      .hasText('Unfavourite', 'the menu reflects the new favourite');
     await click('[data-test-station-actions]');
     assert.deepEqual(favorites.stationIds, ['holfuy-1804']);
 
@@ -258,10 +258,7 @@ module('Acceptance | app walkthrough', function (hooks) {
 
     assert
       .dom('[data-test-station-favorite]')
-      .hasText(
-        'Remove from favourites',
-        'the fresh mount picks up the favourite'
-      );
+      .hasText('Unfavourite', 'the fresh mount picks up the favourite');
 
     // Unfavourite it.
     await click('[data-test-station-favorite]');

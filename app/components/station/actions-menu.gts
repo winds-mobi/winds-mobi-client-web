@@ -3,7 +3,7 @@ import { action } from '@ember/object';
 import { service } from '@ember/service';
 import { Dropdown } from 'frontile/collections';
 import { t } from 'ember-intl';
-import DotsThreeVertical from 'ember-phosphor-icons/components/ph-dots-three-vertical';
+import DotsThreeOutlineVertical from 'ember-phosphor-icons/components/ph-dots-three-outline-vertical';
 import Eye from 'ember-phosphor-icons/components/ph-eye';
 import EyeSlash from 'ember-phosphor-icons/components/ph-eye-slash';
 import Heart from 'ember-phosphor-icons/components/ph-heart';
@@ -79,11 +79,30 @@ export default class StationActionsMenu extends Component<StationActionsMenuSign
           font-size), which otherwise silently overrides @size entirely --
           CSS width/height always beats an SVG's own presentation
           attributes, regardless of specificity. }}
-          <DotsThreeVertical @size={{20}} class="size-5! text-slate-500" />
+          <DotsThreeOutlineVertical
+            @size={{20}}
+            @weight="fill"
+            class="size-5! text-slate-700"
+          />
         </d.Trigger>
 
-        <d.Menu @onAction={{this.handleAction}} as |Item|>
+        {{! The menu portals into the closest parent portal -- inside the
+        station panel that is the map's overlay slot, which is
+        pointer-events-none so the map stays clickable around the panel.
+        Without pointer-events-auto a real tap on an item falls through to
+        the map underneath, and hovering never highlights an item (synthetic
+        test clicks don't hit-test, so they still reach the item). It goes
+        on as a plain class: Menu forwards its attributes to the Listbox, but
+        not its @class arg (josemarluedke/frontile#685). }}
+        <d.Menu
+          @onAction={{this.handleAction}}
+          class="pointer-events-auto"
+          as |Item|
+        >
           <Item @key="favorite" data-test-station-favorite>
+            {{! The label names the action a tap takes; the heart is filled
+            red once the station is a favourite, the app's usual favourite
+            marker. }}
             <:start>
               <Heart
                 @weight={{if this.isFavorite "fill" "regular"}}
