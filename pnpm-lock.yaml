@@ -88,11 +88,11 @@ importers:
         specifier: ^9.39.5
         version: 9.39.5
       '@frontile/notifications':
-        specifier: 0.18.14
-        version: 0.18.14(@babel/core@7.29.16)(@babel/runtime@7.29.16)(@ember/test-helpers@5.8.1(@babel/core@7.29.16))(@glimmer/component@2.2.1)(ember-source@7.4.2(@glimmer/component@2.2.1))(tailwindcss@4.3.5)(webpack@5.94.0(postcss@8.5.28))
+        specifier: 0.18.15
+        version: 0.18.15(@babel/core@7.29.16)(@babel/runtime@7.29.16)(@ember/test-helpers@5.8.1(@babel/core@7.29.16))(@glimmer/component@2.2.1)(ember-source@7.4.2(@glimmer/component@2.2.1))(tailwindcss@4.3.5)(webpack@5.94.0(postcss@8.5.28))
       '@frontile/theme':
-        specifier: 0.18.14
-        version: 0.18.14(@babel/runtime@7.29.16)(ember-source@7.4.2(@glimmer/component@2.2.1))(tailwindcss@4.3.5)
+        specifier: 0.18.15
+        version: 0.18.15(@babel/runtime@7.29.16)(ember-source@7.4.2(@glimmer/component@2.2.1))(tailwindcss@4.3.5)
       '@glimmer/component':
         specifier: ^2.2.1
         version: 2.2.1
@@ -193,8 +193,8 @@ importers:
         specifier: ^8.2.6
         version: 8.2.6(eslint@9.39.5(jiti@2.7.0))
       frontile:
-        specifier: 0.18.14
-        version: 0.18.14(@babel/core@7.29.16)(@babel/runtime@7.29.16)(@ember/test-helpers@5.8.1(@babel/core@7.29.16))(@glimmer/component@2.2.1)(ember-source@7.4.2(@glimmer/component@2.2.1))(tailwindcss@4.3.5)(webpack@5.94.0(postcss@8.5.28))
+        specifier: 0.18.15
+        version: 0.18.15(@babel/core@7.29.16)(@babel/runtime@7.29.16)(@ember/test-helpers@5.8.1(@babel/core@7.29.16))(@glimmer/component@2.2.1)(ember-source@7.4.2(@glimmer/component@2.2.1))(tailwindcss@4.3.5)(webpack@5.94.0(postcss@8.5.28))
       globals:
         specifier: ^16.5.0
         version: 16.5.0
@@ -1285,15 +1285,15 @@ packages:
   '@formatjs/intl@6.2.1':
     resolution: {integrity: sha512-ONOk8qLnUD0NOlWj6uSNEjeq/Ta9rJ6Z4LytoZMh2ILqXeCtlWGExgc5pYiLZ37kCBKkm3Pr365nz9Lmnhq7AQ==}
 
-  '@frontile/notifications@0.18.14':
-    resolution: {integrity: sha512-WU4JKEQAJ+d8gEekf5H2kvjBCyPs2JmahPHS3l92mNFsasxRSbr9CcrnvT5lFmbmNScla00hegZzP73JH0cnWA==}
+  '@frontile/notifications@0.18.15':
+    resolution: {integrity: sha512-9il4m1wPlC8eoOAHcdGaIPwGGH5uWAj362FbzxDsVeNc5q+mKHO4m7rMoAr/zmp845DAeadHe/qxVE3dgqFznw==}
     engines: {node: 10.* || >= 12}
     peerDependencies:
       '@babel/runtime': '>= 7'
       ember-source: '>= 4.12.0'
 
-  '@frontile/theme@0.18.14':
-    resolution: {integrity: sha512-SSM3/TTtGJqM9A+qEKBekBFHeEH++KlTH57k/BzD8G8OrqQnPKnHVRljzNrtKtKDZjxfjBKMJBQBg6hAVkAAdw==}
+  '@frontile/theme@0.18.15':
+    resolution: {integrity: sha512-yAIxBTJu4Mw7jIZZApdDrRbNMttvfD+68UFlWIEBN05Z6Q9baQLkwu/9LHcBCb1k3Yw5bZtofSzlbYFqfWGInQ==}
     engines: {node: 10.* || >= 12}
     peerDependencies:
       '@babel/runtime': '>= 7'
@@ -2614,14 +2614,6 @@ packages:
     resolution: {integrity: sha512-MnA+YT8fwfJPgBx3m60MNqakm30XOkyIoH1y6huTQvC0PwZG7ki8NacLBcrPbNoo8vEZy7Jpuk7+jMO+CUovTQ==}
     engines: {node: '>= 14'}
 
-  ajv-formats@2.1.1:
-    resolution: {integrity: sha512-Wx0Kx52hxE7C18hkMEggYlEifqWZtYaRgouJor+WMdPnQyEK13vgEWyVNup7SoeeoLMsr4kf5h6dOW11I15MUA==}
-    peerDependencies:
-      ajv: ^8.0.0
-    peerDependenciesMeta:
-      ajv:
-        optional: true
-
   ajv-formats@3.0.1:
     resolution: {integrity: sha512-8iUql50EUR+uUcdRQ3HDqa6EVyo3docL8g5WJ3FNcWmu62IbkGUue/pEyLBW8VGKKucTPgqeks4fIU1DA4yowQ==}
     peerDependencies:
@@ -3863,15 +3855,6 @@ packages:
   ember-resolver@13.2.0:
     resolution: {integrity: sha512-A+BffoSKC0ngiczbgaz/IOY66ovZVRRHHIDDi+d7so5i0By8xuB4nXgZZ6Dv3u/3WwoUyixgUvb0xTUO+MtupA==}
 
-  ember-resources@7.0.7:
-    resolution: {integrity: sha512-0tEfLTi9hHNwZaBsTjLf+by+YXHL4Zj2VITLfFkcqJiwHIIsBnOddxtTSrjRmYLJd6L3JXfaMcVdUwT+B050Ww==}
-    peerDependencies:
-      '@glimmer/component': '>= 1.1.2 || >= 2.0.0'
-      '@glint/template': '>= 1.0.0'
-    peerDependenciesMeta:
-      '@glimmer/component':
-        optional: true
-
   ember-resources@7.1.0:
     resolution: {integrity: sha512-3Pt/bhXeG6ACHgsDi03R00BH29Tso4j08yFNnQB/h/SZr06zjByQdatlB1YmCI0ebRDU1Z0wZA6c3EtiSQKkkA==}
     peerDependencies:
@@ -4391,8 +4374,8 @@ packages:
     resolution: {integrity: sha512-Rx/WycZ60HOaqLKAi6cHRKKI7zxWbJ31MhntmtwMoaTeF7XFH9hhBp8vITaMidfljRQ6eYWCKkaTK+ykVJHP2A==}
     engines: {node: '>= 0.8'}
 
-  frontile@0.18.14:
-    resolution: {integrity: sha512-26Z6Y2ux0WAG/Yc6AlWVb8CmTGMgZMkACrLq8kyUyqekvjBT6ec1LNy0Ao9/axJHJQY6mPZj7suA6vCrZ1nZlA==}
+  frontile@0.18.15:
+    resolution: {integrity: sha512-JsWuu43g826Wd6G1Lj+YfWxYi4pHeKW1RYX9ZVGD5P3dS+d2gRyTbzDuLOcIYqoBz7Z9D+RhywX+TdSxwS3xIQ==}
     engines: {node: '>= 10.*'}
     peerDependencies:
       '@babel/runtime': '>= 7'
@@ -6330,10 +6313,6 @@ packages:
     resolution: {integrity: sha512-pN/yOAvcC+5rQ5nERGuwrjLlYvLTbCibnZ1I7B1LaiAz9BRBlE9GMgE/eqV30P7aJQUf7Ddimy/RsbYO/GrVGg==}
     engines: {node: '>= 10.13.0'}
 
-  schema-utils@4.3.3:
-    resolution: {integrity: sha512-eflK8wEtyOE6+hsaRVPxvUKYCpRgzLqDTb8krvAsRIwOGlHoSgYLgBXoubGgLd2fT41/OUYdb48v4k4WWHQurA==}
-    engines: {node: '>= 10.13.0'}
-
   schema-utils@4.8.5:
     resolution: {integrity: sha512-K1RRP7aTUAY2lGXNzPwjMK6AMMzbETdpF3pTPMEnH/RrpmPx6K1X47/gSebrV+1I9pRcgpwZwqpYBlyZAsliiw==}
     engines: {node: '>= 10.13.0'}
@@ -6584,10 +6563,6 @@ packages:
   string-width@8.2.2:
     resolution: {integrity: sha512-GaPUh5gfdrYzqeVNZvUfT23vYYxXzKYidUcnMtJg/3rxRV63EFZy3k6xfKlmfeJD0176lnUV/Usr3XcwSvFzpg==}
     engines: {node: '>=20'}
-
-  string.prototype.matchall@4.0.12:
-    resolution: {integrity: sha512-6CC9uyBL+/48dYizRf7H7VAYCMCNTBeM78x/VTUe9bFEaxBepPJDa1Ow99LqI/1yF7kuy7Q3cQsYMrcjGUcskA==}
-    engines: {node: '>= 0.4'}
 
   string.prototype.matchall@4.1.0:
     resolution: {integrity: sha512-tHNHTxInrYLCga9O9YGxWA3G9/nnzQw8UGAyqGx3Ar1pSTTzIuM4woFSq4SowkXCjJIwq5sIiQvEfRI9tCH1qQ==}
@@ -9062,12 +9037,12 @@ snapshots:
       '@formatjs/icu-messageformat-parser': 3.5.23
       intl-messageformat: 12.2.1
 
-  '@frontile/notifications@0.18.14(@babel/core@7.29.16)(@babel/runtime@7.29.16)(@ember/test-helpers@5.8.1(@babel/core@7.29.16))(@glimmer/component@2.2.1)(ember-source@7.4.2(@glimmer/component@2.2.1))(tailwindcss@4.3.5)(webpack@5.94.0(postcss@8.5.28))':
+  '@frontile/notifications@0.18.15(@babel/core@7.29.16)(@babel/runtime@7.29.16)(@ember/test-helpers@5.8.1(@babel/core@7.29.16))(@glimmer/component@2.2.1)(ember-source@7.4.2(@glimmer/component@2.2.1))(tailwindcss@4.3.5)(webpack@5.94.0(postcss@8.5.28))':
     dependencies:
       '@babel/runtime': 7.29.16
       '@embroider/addon-shim': 1.11.0
       ember-source: 7.4.2(@glimmer/component@2.2.1)
-      frontile: 0.18.14(@babel/core@7.29.16)(@babel/runtime@7.29.16)(@ember/test-helpers@5.8.1(@babel/core@7.29.16))(@glimmer/component@2.2.1)(ember-source@7.4.2(@glimmer/component@2.2.1))(tailwindcss@4.3.5)(webpack@5.94.0(postcss@8.5.28))
+      frontile: 0.18.15(@babel/core@7.29.16)(@babel/runtime@7.29.16)(@ember/test-helpers@5.8.1(@babel/core@7.29.16))(@glimmer/component@2.2.1)(ember-source@7.4.2(@glimmer/component@2.2.1))(tailwindcss@4.3.5)(webpack@5.94.0(postcss@8.5.28))
     transitivePeerDependencies:
       - '@babel/core'
       - '@ember/test-helpers'
@@ -9076,7 +9051,7 @@ snapshots:
       - tailwindcss
       - webpack
 
-  '@frontile/theme@0.18.14(@babel/runtime@7.29.16)(ember-source@7.4.2(@glimmer/component@2.2.1))(tailwindcss@4.3.5)':
+  '@frontile/theme@0.18.15(@babel/runtime@7.29.16)(ember-source@7.4.2(@glimmer/component@2.2.1))(tailwindcss@4.3.5)':
     dependencies:
       '@babel/runtime': 7.29.16
       '@embroider/addon-shim': 1.11.0
@@ -9927,14 +9902,14 @@ snapshots:
 
   '@types/fs-extra@5.1.0':
     dependencies:
-      '@types/node': 26.0.0
+      '@types/node': 26.6.11
 
   '@types/geojson@7946.0.16': {}
 
   '@types/glob@8.1.0':
     dependencies:
       '@types/minimatch': 5.1.2
-      '@types/node': 26.0.0
+      '@types/node': 26.6.11
 
   '@types/json-schema@7.0.15': {}
 
@@ -9957,7 +9932,7 @@ snapshots:
   '@types/rimraf@2.0.5':
     dependencies:
       '@types/glob': 8.1.0
-      '@types/node': 26.0.0
+      '@types/node': 26.6.11
 
   '@types/rsvp@4.0.9': {}
 
@@ -10313,10 +10288,6 @@ snapshots:
 
   agent-base@7.1.4: {}
 
-  ajv-formats@2.1.1(ajv@8.20.0):
-    optionalDependencies:
-      ajv: 8.20.0
-
   ajv-formats@3.0.1(ajv@8.20.0):
     optionalDependencies:
       ajv: 8.20.0
@@ -10518,7 +10489,7 @@ snapshots:
       line-column: 1.0.2
       magic-string: 0.25.9
       parse-static-imports: 1.1.0
-      string.prototype.matchall: 4.0.12
+      string.prototype.matchall: 4.1.0
 
   babel-plugin-module-resolver@3.2.0:
     dependencies:
@@ -11455,8 +11426,8 @@ snapshots:
       '@babel/plugin-proposal-class-properties': 7.18.6(@babel/core@7.29.16)
       '@babel/plugin-proposal-decorators': 7.29.7(@babel/core@7.29.16)
       '@babel/plugin-proposal-private-methods': 7.18.6(@babel/core@7.29.16)
-      '@babel/plugin-transform-class-static-block': 7.29.7(@babel/core@7.29.16)
-      '@babel/preset-env': 7.29.7(@babel/core@7.29.16)
+      '@babel/plugin-transform-class-static-block': 7.29.14(@babel/core@7.29.16)
+      '@babel/preset-env': 7.29.14(@babel/core@7.29.16)
       '@embroider/macros': 1.21.4(@babel/core@7.29.16)(@glint/template@1.11.1)
       '@embroider/reverse-exports': 0.2.0
       '@embroider/shared-internals': 2.6.2
@@ -11503,11 +11474,11 @@ snapshots:
       '@babel/plugin-proposal-decorators': 7.29.7(@babel/core@7.29.16)
       '@babel/plugin-proposal-private-methods': 7.18.6(@babel/core@7.29.16)
       '@babel/plugin-proposal-private-property-in-object': 7.21.11(@babel/core@7.29.16)
-      '@babel/plugin-transform-modules-amd': 7.29.7(@babel/core@7.29.16)
+      '@babel/plugin-transform-modules-amd': 7.29.16(@babel/core@7.29.16)
       '@babel/plugin-transform-runtime': 7.29.7(@babel/core@7.29.16)
       '@babel/plugin-transform-typescript': 7.29.16(@babel/core@7.29.16)
       '@babel/polyfill': 7.12.1
-      '@babel/preset-env': 7.29.7(@babel/core@7.29.16)
+      '@babel/preset-env': 7.29.14(@babel/core@7.29.16)
       '@babel/runtime': 7.12.18
       amd-name-resolver: 1.3.1
       babel-plugin-debug-macros: 0.3.4(@babel/core@7.29.16)
@@ -11618,7 +11589,7 @@ snapshots:
   ember-cli-version-checker@4.1.1:
     dependencies:
       resolve-package-path: 2.0.0
-      semver: 6.3.1
+      semver: 6.3.2
       silent-error: 1.1.1
     transitivePeerDependencies:
       - supports-color
@@ -11910,17 +11881,6 @@ snapshots:
       - supports-color
 
   ember-resolver@13.2.0: {}
-
-  ember-resources@7.0.7(@babel/core@7.29.16)(@glimmer/component@2.2.1)(@glint/template@1.11.1):
-    dependencies:
-      '@embroider/addon-shim': 1.10.3
-      '@embroider/macros': 1.21.4(@babel/core@7.29.16)(@glint/template@1.11.1)
-      '@glint/template': 1.11.1
-    optionalDependencies:
-      '@glimmer/component': 2.2.1
-    transitivePeerDependencies:
-      - '@babel/core'
-      - supports-color
 
   ember-resources@7.1.0(@glimmer/component@2.2.1)(@glint/template@1.11.1):
     dependencies:
@@ -12637,14 +12597,14 @@ snapshots:
 
   fresh@2.0.0: {}
 
-  frontile@0.18.14(@babel/core@7.29.16)(@babel/runtime@7.29.16)(@ember/test-helpers@5.8.1(@babel/core@7.29.16))(@glimmer/component@2.2.1)(ember-source@7.4.2(@glimmer/component@2.2.1))(tailwindcss@4.3.5)(webpack@5.94.0(postcss@8.5.28)):
+  frontile@0.18.15(@babel/core@7.29.16)(@babel/runtime@7.29.16)(@ember/test-helpers@5.8.1(@babel/core@7.29.16))(@glimmer/component@2.2.1)(ember-source@7.4.2(@glimmer/component@2.2.1))(tailwindcss@4.3.5)(webpack@5.94.0(postcss@8.5.28)):
     dependencies:
       '@babel/runtime': 7.29.16
       '@ember/test-waiters': 4.1.2
       '@embroider/addon-shim': 1.11.0
       '@embroider/macros': 1.21.4(@babel/core@7.29.16)(@glint/template@1.11.1)
       '@floating-ui/dom': 1.8.0
-      '@frontile/theme': 0.18.14(@babel/runtime@7.29.16)(ember-source@7.4.2(@glimmer/component@2.2.1))(tailwindcss@4.3.5)
+      '@frontile/theme': 0.18.15(@babel/runtime@7.29.16)(ember-source@7.4.2(@glimmer/component@2.2.1))(tailwindcss@4.3.5)
       '@glint/template': 1.11.1
       '@universal-ember/table': 4.1.1(@babel/core@7.29.16)(@ember/test-helpers@5.8.1(@babel/core@7.29.16))(@ember/test-waiters@4.1.2)(@glimmer/component@2.2.1)(@glint/template@1.11.1)(ember-source@7.4.2(@glimmer/component@2.2.1))
       date-fns: 4.4.0
@@ -12701,7 +12661,7 @@ snapshots:
 
   fs-extra@7.0.1:
     dependencies:
-      graceful-fs: 4.2.11
+      graceful-fs: 4.2.12
       jsonfile: 4.0.0
       universalify: 0.1.2
 
@@ -13714,7 +13674,7 @@ snapshots:
 
   make-dir@3.1.0:
     dependencies:
-      semver: 6.3.1
+      semver: 6.3.2
 
   makeerror@1.0.12:
     dependencies:
@@ -13842,8 +13802,8 @@ snapshots:
 
   mini-css-extract-plugin@2.9.0(webpack@5.94.0(postcss@8.5.28)):
     dependencies:
-      schema-utils: 4.3.3
-      tapable: 2.3.3
+      schema-utils: 4.8.5(webpack@5.94.0(postcss@8.5.28))
+      tapable: 2.3.4
       webpack: 5.94.0(postcss@8.5.28)
 
   mini-svg-data-uri@1.4.4: {}
@@ -14375,12 +14335,11 @@ snapshots:
       '@ember/test-waiters': 4.1.2
       '@embroider/addon-shim': 1.11.0
       decorator-transforms: 2.4.0(@babel/core@7.29.16)
-      ember-resources: 7.0.7(@babel/core@7.29.16)(@glimmer/component@2.2.1)(@glint/template@1.11.1)
+      ember-resources: 7.1.0(@glimmer/component@2.2.1)(@glint/template@1.11.1)
     transitivePeerDependencies:
       - '@babel/core'
       - '@glimmer/component'
       - '@glint/template'
-      - supports-color
 
   readable-stream@1.0.34:
     dependencies:
@@ -14698,13 +14657,6 @@ snapshots:
       ajv: 6.15.0
       ajv-keywords: 3.5.2(ajv@6.15.0)
 
-  schema-utils@4.3.3:
-    dependencies:
-      '@types/json-schema': 7.0.15
-      ajv: 8.20.0
-      ajv-formats: 2.1.1(ajv@8.20.0)
-      ajv-keywords: 5.1.0(ajv@8.20.0)
-
   schema-utils@4.8.5(webpack@5.94.0(postcss@8.5.28)):
     dependencies:
       '@types/json-schema': 7.0.15
@@ -15014,22 +14966,6 @@ snapshots:
     dependencies:
       get-east-asian-width: 1.6.0
       strip-ansi: 7.2.0
-
-  string.prototype.matchall@4.0.12:
-    dependencies:
-      call-bind: 1.0.9
-      call-bound: 1.0.4
-      define-properties: 1.2.1
-      es-abstract: 1.24.2
-      es-errors: 1.3.0
-      es-object-atoms: 1.1.2
-      get-intrinsic: 1.3.0
-      gopd: 1.2.0
-      has-symbols: 1.1.0
-      internal-slot: 1.1.0
-      regexp.prototype.flags: 1.5.4
-      set-function-name: 2.0.2
-      side-channel: 1.1.1
 
   string.prototype.matchall@4.1.0:
     dependencies:
