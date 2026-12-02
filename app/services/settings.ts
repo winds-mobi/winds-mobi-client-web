@@ -1,6 +1,11 @@
 import Service from '@ember/service';
 import { trackedInLocalStorage } from 'ember-tracked-local-storage';
 import {
+  DEFAULT_ARROW_SIZE,
+  isArrowSize,
+  type ArrowSize,
+} from 'winds-mobi-client-web/utils/arrow-size';
+import {
   DEFAULT_STATION_PANEL_SIZE,
   isStationPanelSize,
   type StationPanelSize,
@@ -90,6 +95,26 @@ export default class SettingsService extends Service {
 
   setStationPanelSize(size: StationPanelSize): void {
     this.storedStationPanelSize = size;
+  }
+
+  // How big the station arrows on the map are (#219), as one more multiplier
+  // on top of reading age and map zoom (see utils/arrow-size.ts). Read through
+  // `arrowSize`, which falls back to the default for anything this app
+  // doesn't offer.
+  @trackedInLocalStorage({
+    keyName: 'settings.arrowSize',
+    defaultValue: DEFAULT_ARROW_SIZE,
+  })
+  storedArrowSize!: unknown;
+
+  get arrowSize(): ArrowSize {
+    return isArrowSize(this.storedArrowSize)
+      ? this.storedArrowSize
+      : DEFAULT_ARROW_SIZE;
+  }
+
+  setArrowSize(size: ArrowSize): void {
+    this.storedArrowSize = size;
   }
 
   // Beta feature: hiding a station (app/components/station/actions-menu.gts)

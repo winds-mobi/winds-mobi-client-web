@@ -14,6 +14,7 @@ import SettingsShowcaseWindDirection from 'winds-mobi-client-web/components/sett
 import SettingsShowcaseHidden from 'winds-mobi-client-web/components/settings/showcase/hidden';
 import SettingsHiddenStations from 'winds-mobi-client-web/components/settings/hidden-stations';
 import SettingsStationPanelSize from 'winds-mobi-client-web/components/settings/station-panel-size';
+import SettingsArrowSize from 'winds-mobi-client-web/components/settings/arrow-size';
 import {
   BETA_FEATURE_KEYS,
   type default as SettingsService,
@@ -55,6 +56,13 @@ export default class SettingsTemplate extends Component<SettingsTemplateSignatur
             @titleClass="sr-only"
           >
             <SettingsStationPanelSize />
+          </StationSectionCard>
+
+          <StationSectionCard
+            @title={{t "settings.arrowSize.label"}}
+            @titleClass="sr-only"
+          >
+            <SettingsArrowSize />
           </StationSectionCard>
 
           <StationSectionCard

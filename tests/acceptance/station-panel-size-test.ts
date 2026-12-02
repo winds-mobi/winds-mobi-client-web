@@ -1,6 +1,6 @@
 import Service from '@ember/service';
 import { module, test } from 'qunit';
-import { fillIn, visit } from '@ember/test-helpers';
+import { click, visit } from '@ember/test-helpers';
 import { setupApplicationTest } from 'winds-mobi-client-web/tests/helpers';
 import { Type } from '@warp-drive/core/types/symbols';
 import type { History, Station } from 'winds-mobi-client-web/services/store';
@@ -70,25 +70,28 @@ module('Acceptance | station panel size', function (hooks) {
     this.owner.register('service:store', FakeStoreService);
   });
 
-  test('the slider starts at the default size and persists a new one', async function (assert) {
+  test('the setting starts at the default size and persists a new one', async function (assert) {
     const settings = this.owner.lookup('service:settings');
 
     await visit('/settings');
 
     assert
-      .dom('[data-test-setting="stationPanelSize"]')
-      .hasValue('1', 'S, the default');
+      .dom('[data-test-station-panel-size="sm"]')
+      .hasAttribute('aria-checked', 'true', 'S, the default');
 
-    await fillIn('[data-test-setting="stationPanelSize"]', '3');
+    await click('[data-test-station-panel-size="lg"]');
 
     assert.strictEqual(settings.stationPanelSize, 'lg');
+    assert
+      .dom('[data-test-station-panel-size="lg"]')
+      .hasAttribute('aria-checked', 'true');
     assert.notStrictEqual(
       window.localStorage.getItem('settings.stationPanelSize'),
       null,
       'the chosen size is written to local storage'
     );
 
-    await fillIn('[data-test-setting="stationPanelSize"]', '1');
+    await click('[data-test-station-panel-size="sm"]');
 
     assert.strictEqual(settings.stationPanelSize, 'sm');
     assert.strictEqual(
