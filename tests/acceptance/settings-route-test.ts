@@ -85,6 +85,36 @@ module('Acceptance | settings route', function (hooks) {
     );
   });
 
+  test('the arrow size starts at M and persists a new size', async function (assert) {
+    const settings = this.owner.lookup('service:settings');
+
+    await visit('/settings');
+
+    assert
+      .dom('[data-test-arrow-size="md"]')
+      .hasAttribute('aria-checked', 'true', 'M, the default');
+
+    await click('[data-test-arrow-size="xl"]');
+
+    assert.strictEqual(settings.arrowSize, 'xl');
+    assert
+      .dom('[data-test-arrow-size="xl"]')
+      .hasAttribute('aria-checked', 'true');
+    assert.notStrictEqual(
+      window.localStorage.getItem('settings.arrowSize'),
+      null,
+      'the chosen size is written to local storage'
+    );
+
+    await click('[data-test-arrow-size="md"]');
+
+    assert.strictEqual(
+      window.localStorage.getItem('settings.arrowSize'),
+      null,
+      'back to the default clears the stored override'
+    );
+  });
+
   test('toggling the compact nearby list preference persists it to local storage', async function (assert) {
     await visit('/settings');
 

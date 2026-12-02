@@ -1,50 +1,37 @@
 import Component from '@glimmer/component';
 import { service } from '@ember/service';
-import { on } from '@ember/modifier';
 import { concat } from '@ember/helper';
 import { htmlSafe, type SafeString } from '@ember/template';
 import { guidFor } from '@ember/object/internals';
 import { t } from 'ember-intl';
+import { SegmentedControl } from 'frontile/buttons';
 import { FormDescription, Label } from 'frontile/forms';
 import type SettingsService from 'winds-mobi-client-web/services/settings';
 import type PanelPlacementService from 'winds-mobi-client-web/services/panel-placement';
 import {
   STATION_PANEL_SIZES,
   stationPanelExtent,
+  type StationPanelSize,
 } from 'winds-mobi-client-web/utils/station-panel-size';
 
 export interface SettingsStationPanelSizeSignature {
   Element: HTMLDivElement;
 }
 
-// The station panel's size (#213): one slider step per Frontile Drawer size,
-// smallest to largest, with a sketch of this screen showing how much
-// of it the panel covers at the chosen size. Frontile has no slider component,
-// so this is the native range input.
+// The station panel's size (#213): Frontile's SegmentedControl with one item
+// per Drawer size, smallest to largest, beside a sketch of this screen showing
+// how much of it the panel covers at the chosen size.
 export default class SettingsStationPanelSize extends Component<SettingsStationPanelSizeSignature> {
   @service declare settings: SettingsService;
   @service('panel-placement') declare panelPlacement: PanelPlacementService;
 
-  inputId = `${guidFor(this)}-input`;
+  labelId = `${guidFor(this)}-label`;
   descriptionId = `${guidFor(this)}-description`;
 
   sizes = STATION_PANEL_SIZES;
-  maxStep = STATION_PANEL_SIZES.length - 1;
 
-  get step(): number {
-    return STATION_PANEL_SIZES.indexOf(this.settings.stationPanelSize);
-  }
-
-  isCurrent = (size: string): boolean =>
-    size === this.settings.stationPanelSize;
-
-  update = (event: Event): void => {
-    const size =
-      STATION_PANEL_SIZES[Number((event.target as HTMLInputElement).value)];
-
-    if (size) {
-      this.settings.setStationPanelSize(size);
-    }
+  select = (size: StationPanelSize): void => {
+    this.settings.setStationPanelSize(size);
   };
 
   // The sketch keeps this window's proportions at a small fixed height (its
@@ -85,7 +72,7 @@ export default class SettingsStationPanelSize extends Component<SettingsStationP
         <div>
           {{! Frontile's own label and description, so this row reads like the
           switch rows below it. }}
-          <Label @for={{this.inputId}}>
+          <Label id={{this.labelId}}>
             {{t "settings.stationPanelSize.label"}}
           </Label>
           <FormDescription @id={{this.descriptionId}}>
@@ -93,41 +80,24 @@ export default class SettingsStationPanelSize extends Component<SettingsStationP
           </FormDescription>
         </div>
 
-        <div>
-          <input
-            id={{this.inputId}}
-            type="range"
-            min="0"
-            max={{this.maxStep}}
-            step="1"
-            value={{this.step}}
-            aria-describedby={{this.descriptionId}}
-            aria-valuetext={{t
-              (concat
-                "settings.stationPanelSize.sizes."
-                this.settings.stationPanelSize
-              )
-            }}
-            data-test-setting="stationPanelSize"
-            class="w-full cursor-pointer accent-slate-700"
-            {{on "input" this.update}}
-          />
-          {{! One label per step, spread like the slider's own stops. }}
-          <div
-            class="flex justify-between text-xs text-slate-500"
-            aria-hidden="true"
-          >
-            {{#each this.sizes as |size|}}
-              <span
-                class="w-8 text-center
-                  {{if (this.isCurrent size) 'font-semibold text-slate-900'}}"
-              >{{t (concat "settings.stationPanelSize.sizes." size)}}</span>
-            {{/each}}
-          </div>
-        </div>
+        <SegmentedControl
+          @value={{this.settings.stationPanelSize}}
+          @onChange={{this.select}}
+          @isFullWidth={{true}}
+          aria-labelledby={{this.labelId}}
+          aria-describedby={{this.descriptionId}}
+          data-test-setting="stationPanelSize"
+          as |Ctl|
+        >
+          {{#each this.sizes as |size|}}
+            <Ctl.Item @value={{size}} data-test-station-panel-size={{size}}>
+              {{t (concat "settings.stationPanelSize.sizes." size)}}
+            </Ctl.Item>
+          {{/each}}
+        </SegmentedControl>
       </div>
 
-      {{! A visual aid only: the slider and its labels carry the setting. }}
+      {{! A visual aid only: the control carries the setting. }}
       <div class="flex justify-center" aria-hidden="true">
         <div
           class="relative h-28 max-w-full overflow-hidden rounded-md border border-slate-300 bg-sky-100"

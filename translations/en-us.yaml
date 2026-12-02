@@ -45,6 +45,16 @@ settings:
       lg: L
       xl: XL
       full: Full
+  arrowSize:
+    label: Arrow size
+    description: >-
+      How big the wind arrows on the map are.
+    sizes:
+      xs: XS
+      sm: S
+      md: M
+      lg: L
+      xl: XL
   faviconFollowsStation:
     label: Selected station in the browser tab
     description: >-

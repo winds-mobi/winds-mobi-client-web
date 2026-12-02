@@ -3,6 +3,7 @@ import { service } from '@ember/service';
 import { htmlSafe } from '@ember/template';
 import selectMapMarker from 'winds-mobi-client-web/modifiers/select-map-marker';
 import type SettingsService from 'winds-mobi-client-web/services/settings';
+import { arrowSizeMultiplier } from 'winds-mobi-client-web/utils/arrow-size';
 import {
   ARROW_DIRECTION_OFFSET,
   ARROW_SCALE,
@@ -72,10 +73,11 @@ export default class MapStationMarker extends Component<MapStationMarkerSignatur
   }
 
   // ARROW_SCALE is a flat overall-size multiplier (see its comment in
-  // station-arrow.ts). On top of that, shrink the whole marker by reading
-  // age when the preference is on, and always by map zoom so markers don't
-  // dwarf the map when zoomed out to see a whole region. All three multiply
-  // together, so an old reading at a low zoom shrinks further still.
+  // station-arrow.ts). On top of that: the visitor's Arrow size setting
+  // (#219); a shrink by reading age when that preference is on; and always a
+  // step by map zoom so markers don't dwarf the map when zoomed out to see a
+  // whole region. All of them multiply together, so an old reading at a low
+  // zoom with a small Arrow size shrinks further still.
   // Recomputed each refresh cycle as new readings replace the record, so no
   // timer is needed — the data only changes on refresh anyway; the zoom
   // factor is recomputed whenever the routed zoom (settled after a pan/zoom
@@ -85,7 +87,12 @@ export default class MapStationMarker extends Component<MapStationMarkerSignatur
       ? scaleForReadingAge(this.args.station.last.timestamp)
       : 1;
 
-    return ARROW_SCALE * ageScale * scaleForZoom(this.args.zoom);
+    return (
+      ARROW_SCALE *
+      arrowSizeMultiplier(this.settings.arrowSize) *
+      ageScale *
+      scaleForZoom(this.args.zoom)
+    );
   }
 
   // The actual rendered box (px) for both the ring and the arrow together —
