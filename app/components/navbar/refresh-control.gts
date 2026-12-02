@@ -54,14 +54,15 @@ export default class NavbarRefreshControl extends Component<NavbarRefreshControl
     >
       {{! The pill fills up with a soft primary tint as the next automatic
       refresh approaches, so pressing the button reads as "top this up now".
-      The outer span clips the fill to the button's own rounded-full shape;
+      The outer span clips the fill to the button's own shape (it inherits the
+      button's corner radius);
       the fill grows from the left by scaleX, a transform, so it animates
       without reflowing the button. The icon wrapper below is `relative` and
       comes later, so it stays on top of the fill. }}
       {{! template-lint-disable no-inline-styles }}
       <span
         aria-hidden="true"
-        class="pointer-events-none absolute inset-0 overflow-hidden rounded-full"
+        class="pointer-events-none absolute inset-0 overflow-hidden rounded-[inherit]"
       >
         <span
           data-test-navbar-refresh-progress
