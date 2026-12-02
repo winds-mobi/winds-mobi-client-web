@@ -93,7 +93,6 @@ export default class StationMetricCard extends Component<StationMetricCardSignat
   <template>
     {{#if this.hasValue}}
       <Card
-        @variant="soft"
         @density="compact"
         class="flex items-center justify-between gap-2"
         ...attributes
