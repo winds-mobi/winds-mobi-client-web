@@ -24,6 +24,7 @@ navigation:
   favorites: Favourites
   settings: Settings
   help: Help
+  skipToContent: Skip to main content
   search:
     label: Search stations
     empty: No stations found.
