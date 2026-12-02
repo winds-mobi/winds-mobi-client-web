@@ -69,6 +69,7 @@ import {
   SIDE_PANEL_QUERY,
   type default as PanelPlacementService,
 } from 'winds-mobi-client-web/services/panel-placement';
+import type SettingsService from 'winds-mobi-client-web/services/settings';
 import { openStationId } from 'winds-mobi-client-web/utils/open-station';
 import SettledMap from 'winds-mobi-client-web/utils/settled-map';
 import {
@@ -131,6 +132,7 @@ export default class Map extends Component<MapSignature> {
   @service('nearby-location') declare nearbyLocation: NearbyLocationService;
   @service('hidden-stations') declare hiddenStations: HiddenStationsService;
   @service('panel-placement') declare panelPlacement: PanelPlacementService;
+  @service declare settings: SettingsService;
 
   // The buttons and the wind legend live in the top-right corner, the one area
   // neither shape of the station panel covers (a bottom sheet in portrait, a
@@ -196,10 +198,16 @@ export default class Map extends Component<MapSignature> {
   }
 
   // How much of the map the station panel covers, as MapLibre padding: what the
-  // map is built with and what `driveMapCamera` keeps it at.
+  // map is built with and what `driveMapCamera` keeps it at. Follows the
+  // panel's shape and its size setting; the window size is read as it stands
+  // whenever either changes, the same viewport Frontile clamps the panel to.
   get panelPadding(): MapPadding {
     return this.isStationPanelOpen
-      ? mapPaddingForPlacement(this.panelPlacement.isSidePanel)
+      ? mapPaddingForPlacement(
+          this.panelPlacement.isSidePanel,
+          this.settings.stationPanelSize,
+          { width: window.innerWidth, height: window.innerHeight }
+        )
       : NO_MAP_PADDING;
   }
 
@@ -477,8 +485,8 @@ export default class Map extends Component<MapSignature> {
       a new one, which is what made opening a station visibly heave the whole
       map around (#155). Transparent to pointer events so the covered map
       still pans and zooms while nothing is open. mapPaddingForPlacement
-      hardcodes the padding to Frontile's own --drawer-sm size — keep it in
-      sync with the Drawer's size argument if that ever changes. }}
+      derives the padding from the same size setting the Drawer's size
+      argument reads, so the two stay in step. }}
       <div
         class="pointer-events-none absolute inset-0 z-20"
         {{trackMediaQuery SIDE_PANEL_QUERY this.panelPlacement.setIsSidePanel}}
