@@ -12,6 +12,7 @@ import StationSummary from './summary';
 import StationAir from './air';
 import StationWind from './wind';
 import type PanelPlacementService from 'winds-mobi-client-web/services/panel-placement';
+import type SettingsService from 'winds-mobi-client-web/services/settings';
 import type { Station } from 'winds-mobi-client-web/services/store.js';
 
 export interface StationIndexSignature {
@@ -27,6 +28,7 @@ export interface StationIndexSignature {
 export default class StationIndex extends Component<StationIndexSignature> {
   @service declare router: RouterService;
   @service('panel-placement') declare panelPlacement: PanelPlacementService;
+  @service declare settings: SettingsService;
 
   @action
   close() {
@@ -44,6 +46,9 @@ export default class StationIndex extends Component<StationIndexSignature> {
     edges — no width/height math of our own needed. @placement follows the
     slot's own bottom-sheet/side-panel breakpoint (the panel-placement
     service) so the slide direction always matches the box actually on screen.
+    @size is the visitor's own choice from Settings (one of Frontile's Drawer
+    sizes, #213): the bottom sheet's height or the side panel's width. The map
+    derives its padding from the same setting (app/utils/map-padding.ts).
 
     No backdrop, no focus trap, and outside clicks never close it: the map
     behind the panel must stay fully interactive (see josemarluedke/frontile
@@ -99,7 +104,7 @@ export default class StationIndex extends Component<StationIndexSignature> {
       @renderInPlace={{true}}
       @placement={{this.panelPlacement.placement}}
       @variant="flat"
-      @size="sm"
+      @size={{this.settings.stationPanelSize}}
       @backdrop="none"
       @disableFocusTrap={{true}}
       @preventAutoFocus={{true}}

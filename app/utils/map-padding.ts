@@ -1,5 +1,9 @@
 import type { Map as MaplibreMap } from 'ember-maplibre-gl';
 import type { PaddingOptions } from 'maplibre-gl';
+import {
+  stationPanelExtent,
+  type StationPanelSize,
+} from 'winds-mobi-client-web/utils/station-panel-size';
 
 // MapLibre types every edge as optional (an unset one means 0); this app always
 // states all four, so its own padding values are safe to do arithmetic on.
@@ -13,18 +17,21 @@ export const NO_MAP_PADDING: MapPadding = {
 };
 
 // How much of the map the station panel covers, in MapLibre `padding` terms
-// (its own "edge insets" / vanishing-point concept). Hardcoded to Frontile's
-// own `--drawer-sm` (30rem, at the default 16px root font size) rather than
-// measured from the panel's rendered geometry — the station panel's
-// `@size="sm"` is Frontile's own size for the panel in both placements, so
-// this is the actual size the Drawer renders at, not an app-invented number.
-// Keep in sync with `@size` on the Drawer in `app/components/station/index.gts`.
-const DRAWER_SM_PX = 480;
-
-export function mapPaddingForPlacement(isSidePanel: boolean): MapPadding {
+// (its own "edge insets" / vanishing-point concept). Derived from the panel's
+// chosen Frontile size (the Drawer's `@size` in
+// `app/components/station/index.gts`, from the `stationPanelSize` setting)
+// rather than measured from its rendered geometry: `stationPanelExtent` does
+// the same clamping to the viewport Frontile's CSS does, so this is the size the
+// Drawer actually renders at. `viewport` is the window's size, which is what
+// that CSS clamps against.
+export function mapPaddingForPlacement(
+  isSidePanel: boolean,
+  size: StationPanelSize,
+  viewport: { width: number; height: number }
+): MapPadding {
   return isSidePanel
-    ? { ...NO_MAP_PADDING, left: DRAWER_SM_PX }
-    : { ...NO_MAP_PADDING, bottom: DRAWER_SM_PX };
+    ? { ...NO_MAP_PADDING, left: stationPanelExtent(size, viewport.width) }
+    : { ...NO_MAP_PADDING, bottom: stationPanelExtent(size, viewport.height) };
 }
 
 function mapPaddingsEqual(

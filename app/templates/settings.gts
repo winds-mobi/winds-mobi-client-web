@@ -13,6 +13,7 @@ import SettingsShowcaseIconLabels from 'winds-mobi-client-web/components/setting
 import SettingsShowcaseWindDirection from 'winds-mobi-client-web/components/settings/showcase/wind-direction';
 import SettingsShowcaseHidden from 'winds-mobi-client-web/components/settings/showcase/hidden';
 import SettingsHiddenStations from 'winds-mobi-client-web/components/settings/hidden-stations';
+import SettingsStationPanelSize from 'winds-mobi-client-web/components/settings/station-panel-size';
 import {
   BETA_FEATURE_KEYS,
   type default as SettingsService,
@@ -49,6 +50,13 @@ export default class SettingsTemplate extends Component<SettingsTemplateSignatur
         {{! Each preference is its own card so the box itself makes the
           grouping obvious — no separator styling needed between them. }}
         <div class="grid gap-3 sm:gap-4">
+          <StationSectionCard
+            @title={{t "settings.stationPanelSize.label"}}
+            @titleClass="sr-only"
+          >
+            <SettingsStationPanelSize />
+          </StationSectionCard>
+
           <StationSectionCard
             @title={{t "settings.faviconFollowsStation.label"}}
             @titleClass="sr-only"

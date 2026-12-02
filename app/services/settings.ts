@@ -1,5 +1,10 @@
 import Service from '@ember/service';
 import { trackedInLocalStorage } from 'ember-tracked-local-storage';
+import {
+  DEFAULT_STATION_PANEL_SIZE,
+  isStationPanelSize,
+  type StationPanelSize,
+} from 'winds-mobi-client-web/utils/station-panel-size';
 
 // User-facing display preferences, persisted in the browser so they survive
 // reloads and stay device-local. Each property is reactive (tracked) and
@@ -67,6 +72,25 @@ export default class SettingsService extends Service {
     defaultValue: false,
   })
   windDirectionHistoryEnabled!: boolean;
+
+  // How big the station panel is (#213): one of the Drawer's own sizes, from
+  // more map (`xs`) to more detail (`full`). Read through `stationPanelSize`,
+  // which falls back to the default for anything this app doesn't offer.
+  @trackedInLocalStorage({
+    keyName: 'settings.stationPanelSize',
+    defaultValue: DEFAULT_STATION_PANEL_SIZE,
+  })
+  storedStationPanelSize!: unknown;
+
+  get stationPanelSize(): StationPanelSize {
+    return isStationPanelSize(this.storedStationPanelSize)
+      ? this.storedStationPanelSize
+      : DEFAULT_STATION_PANEL_SIZE;
+  }
+
+  setStationPanelSize(size: StationPanelSize): void {
+    this.storedStationPanelSize = size;
+  }
 
   // Beta feature: hiding a station (app/components/station/actions-menu.gts)
   // removes it from the map and the nearby list (#167), so a less useful

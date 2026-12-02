@@ -33,6 +33,23 @@ settings:
   intro: >-
     Personalise how winds.mobi looks and behaves. These preferences are stored
     in this browser only and take effect right away.
+  stationPanelSize:
+    label: Station detail size
+    description: >-
+      How much of the screen the station panel takes when you open a station.
+      Smaller leaves more of the map visible; larger gives the charts more room.
+      Sizes never grow past your screen, so on a phone the largest steps all
+      look nearly full-screen.
+    moreMap: More map
+    moreDetail: More detail
+    preview: How the panel covers this screen
+    sizes:
+      xs: XS
+      sm: S
+      md: M
+      lg: L
+      xl: XL
+      full: Full
   faviconFollowsStation:
     label: Selected station in the browser tab
     description: >-

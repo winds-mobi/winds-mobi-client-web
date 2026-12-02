@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Added
+
+- Choose how big the station panel is: a new **Station detail size** slider in Settings goes from more map (XS) to more detail (Full), with a preview of how much of your screen the panel will cover. It sets the side panel's width or the bottom sheet's height, never grows past your screen, and stays at today's size unless you change it. ([#213](https://github.com/winds-mobi/winds-mobi-client-web/issues/213))
+
 ## v0.31.0 - 2026-12-01
 
 ### Changed
