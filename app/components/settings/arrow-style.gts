@@ -11,6 +11,7 @@ import {
   ARROW_STYLES,
   type ArrowStyle,
 } from 'winds-mobi-client-web/utils/arrow-style';
+import { Card } from 'frontile/utilities';
 
 export interface SettingsArrowStyleSignature {
   Element: HTMLDivElement;
@@ -77,8 +78,10 @@ export default class SettingsArrowStyle extends Component<SettingsArrowStyleSign
       </div>
 
       {{! A visual aid only: the control carries the setting. }}
-      <div
-        class="grid grid-cols-3 place-items-center gap-1 rounded-lg bg-slate-100 p-2"
+      <Card
+        @variant="soft"
+        @density="compact"
+        class="grid grid-cols-3 place-items-center gap-1 p-2"
         aria-hidden="true"
         data-test-arrow-style-preview
       >
@@ -92,7 +95,7 @@ export default class SettingsArrowStyle extends Component<SettingsArrowStyleSign
             @showGusts={{this.settings.showGustsOutline}}
           />
         {{/each}}
-      </div>
+      </Card>
     </div>
   </template>
 }

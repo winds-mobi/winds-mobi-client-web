@@ -2,6 +2,7 @@ import type { TOC } from '@ember/component/template-only';
 import { Type } from '@warp-drive/core/types/symbols';
 import StationWindContent from 'winds-mobi-client-web/components/station/wind/presenter';
 import type { History } from 'winds-mobi-client-web/services/store.js';
+import { Card } from 'frontile/utilities';
 
 export interface SettingsShowcaseWindDirectionSignature {
   Element: HTMLDivElement;
@@ -26,12 +27,12 @@ const SAMPLE_HISTORY: History[] = [0, 10, 20, 30, 40].map((speed, index) => ({
 // StationWindContent#windDirectionEnabled, with no @enabled prop needed.
 const SettingsShowcaseWindDirection: TOC<SettingsShowcaseWindDirectionSignature> =
   <template>
-    <div class="rounded-lg bg-slate-100 p-2" ...attributes>
+    <Card @variant="soft" @density="compact" class="p-2" ...attributes>
       <StationWindContent
         @history={{SAMPLE_HISTORY}}
         @stationId="settings-preview"
       />
-    </div>
+    </Card>
   </template>;
 
 export default SettingsShowcaseWindDirection;

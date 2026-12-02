@@ -8,6 +8,7 @@ import MapLegend from 'winds-mobi-client-web/components/map/legend';
 import StationSectionCard from 'winds-mobi-client-web/components/station/section-card';
 import { readingFreshnessLegendBands } from 'winds-mobi-client-web/utils/reading-freshness';
 import { windLegendBands } from 'winds-mobi-client-web/helpers/wind-to-colour';
+import { Card } from 'frontile/utilities';
 
 interface HelpTemplateSignature {
   Args: {
@@ -48,30 +49,30 @@ export default class HelpTemplate extends Component<HelpTemplateSignature> {
               {{t "help.intro"}}
             </p>
             <dl class="grid gap-3 text-sm text-slate-700 sm:grid-cols-2">
-              <div class="rounded-lg bg-slate-50 p-3">
+              <Card @variant="soft" @density="compact">
                 <dt class="font-semibold text-slate-950">{{t
                     "navigation.map"
                   }}</dt>
                 <dd class="mt-1">{{t "help.sections.mapDescription"}}</dd>
-              </div>
-              <div class="rounded-lg bg-slate-50 p-3">
+              </Card>
+              <Card @variant="soft" @density="compact">
                 <dt class="font-semibold text-slate-950">{{t
                     "navigation.nearby"
                   }}</dt>
                 <dd class="mt-1">{{t "help.sections.nearbyDescription"}}</dd>
-              </div>
-              <div class="rounded-lg bg-slate-50 p-3">
+              </Card>
+              <Card @variant="soft" @density="compact">
                 <dt class="font-semibold text-slate-950">{{t
                     "navigation.favorites"
                   }}</dt>
                 <dd class="mt-1">{{t "help.sections.favoritesDescription"}}</dd>
-              </div>
-              <div class="rounded-lg bg-slate-50 p-3">
+              </Card>
+              <Card @variant="soft" @density="compact">
                 <dt class="font-semibold text-slate-950">{{t
                     "navigation.settings"
                   }}</dt>
                 <dd class="mt-1">{{t "help.sections.settingsDescription"}}</dd>
-              </div>
+              </Card>
             </dl>
           </div>
         </StationSectionCard>
@@ -90,46 +91,46 @@ export default class HelpTemplate extends Component<HelpTemplateSignature> {
 
           <StationSectionCard @title={{t "help.liveExample.legendTitle"}}>
             <dl class="grid gap-3 text-sm text-slate-700">
-              <div class="rounded-lg bg-slate-50 p-3">
+              <Card @variant="soft" @density="compact">
                 <dt class="font-semibold text-slate-950">
                   {{t "help.liveExample.items.headerTitle"}}
                 </dt>
                 <dd class="mt-1">{{t
                     "help.liveExample.items.headerDescription"
                   }}</dd>
-              </div>
-              <div class="rounded-lg bg-slate-50 p-3">
+              </Card>
+              <Card @variant="soft" @density="compact">
                 <dt class="font-semibold text-slate-950">
                   {{t "help.liveExample.items.nowTitle"}}
                 </dt>
                 <dd class="mt-1">{{t
                     "help.liveExample.items.nowDescription"
                   }}</dd>
-              </div>
-              <div class="rounded-lg bg-slate-50 p-3">
+              </Card>
+              <Card @variant="soft" @density="compact">
                 <dt class="font-semibold text-slate-950">
                   {{t "help.liveExample.items.lastHourTitle"}}
                 </dt>
                 <dd class="mt-1">{{t
                     "help.liveExample.items.lastHourDescription"
                   }}</dd>
-              </div>
-              <div class="rounded-lg bg-slate-50 p-3">
+              </Card>
+              <Card @variant="soft" @density="compact">
                 <dt class="font-semibold text-slate-950">
                   {{t "help.liveExample.items.windHistoryTitle"}}
                 </dt>
                 <dd class="mt-1">{{t
                     "help.liveExample.items.windHistoryDescription"
                   }}</dd>
-              </div>
-              <div class="rounded-lg bg-slate-50 p-3">
+              </Card>
+              <Card @variant="soft" @density="compact">
                 <dt class="font-semibold text-slate-950">
                   {{t "help.liveExample.items.airHistoryTitle"}}
                 </dt>
                 <dd class="mt-1">{{t
                     "help.liveExample.items.airHistoryDescription"
                   }}</dd>
-              </div>
+              </Card>
             </dl>
           </StationSectionCard>
         </div>
@@ -140,13 +141,17 @@ export default class HelpTemplate extends Component<HelpTemplateSignature> {
               <p class="text-sm leading-6 text-slate-600">
                 {{t "help.colors.description"}}
               </p>
-              <div class="relative min-h-32 rounded-lg bg-slate-50 p-4">
+              <Card
+                @variant="soft"
+                @density="compact"
+                class="relative min-h-32 p-4"
+              >
                 <MapLegend
                   class="relative"
                   @bands={{this.legendBands}}
                   @title={{t "map.legend.windSpeed"}}
                 />
-              </div>
+              </Card>
             </div>
           </StationSectionCard>
 
@@ -155,8 +160,10 @@ export default class HelpTemplate extends Component<HelpTemplateSignature> {
               <p class="text-sm leading-6 text-slate-600">
                 {{t "help.freshness.description"}}
               </p>
-              <div
-                class="relative min-h-32 rounded-lg bg-slate-50 p-4"
+              <Card
+                @variant="soft"
+                @density="compact"
+                class="relative min-h-32 p-4"
                 data-test-help-freshness-legend
               >
                 <p
@@ -176,7 +183,7 @@ export default class HelpTemplate extends Component<HelpTemplateSignature> {
                     </li>
                   {{/each}}
                 </ul>
-              </div>
+              </Card>
             </div>
           </StationSectionCard>
 
@@ -187,7 +194,11 @@ export default class HelpTemplate extends Component<HelpTemplateSignature> {
               </p>
               <ul class="grid gap-2 text-sm text-slate-700 sm:grid-cols-2">
                 {{#each this.providers as |provider|}}
-                  <li class="rounded-lg bg-slate-50 px-3 py-2">{{provider}}</li>
+                  <li><Card
+                      @variant="soft"
+                      @density="compact"
+                      class="px-3 py-2"
+                    >{{provider}}</Card></li>
                 {{/each}}
               </ul>
             </div>
@@ -211,25 +222,25 @@ export default class HelpTemplate extends Component<HelpTemplateSignature> {
         <StationSectionCard @title={{t "help.faq.title"}}>
           <div class="grid gap-3 text-sm leading-6 text-slate-600">
             <dl class="grid gap-3 text-sm text-slate-700">
-              <div class="rounded-lg bg-slate-50 p-3">
+              <Card @variant="soft" @density="compact">
                 <dt class="font-semibold text-slate-950">{{t
                     "help.faq.items.whyQuestion"
                   }}</dt>
                 <dd class="mt-1">{{t "help.faq.items.whyAnswer"}}</dd>
-              </div>
-              <div class="rounded-lg bg-slate-50 p-3">
+              </Card>
+              <Card @variant="soft" @density="compact">
                 <dt class="font-semibold text-slate-950">{{t
                     "help.faq.items.feelQuestion"
                   }}</dt>
                 <dd class="mt-1">{{t "help.faq.items.feelAnswer"}}</dd>
-              </div>
-              <div class="rounded-lg bg-slate-50 p-3">
+              </Card>
+              <Card @variant="soft" @density="compact">
                 <dt class="font-semibold text-slate-950">{{t
                     "help.faq.items.costQuestion"
                   }}</dt>
                 <dd class="mt-1">{{t "help.faq.items.costAnswer"}}</dd>
-              </div>
-              <div class="rounded-lg bg-slate-50 p-3" data-test-help-faq-sosm>
+              </Card>
+              <Card @variant="soft" @density="compact" data-test-help-faq-sosm>
                 <dt class="font-semibold text-slate-950">{{t
                     "help.faq.items.fixQuestion"
                   }}</dt>
@@ -242,13 +253,13 @@ export default class HelpTemplate extends Component<HelpTemplateSignature> {
                     sosm.ch
                   </ExternalLink>
                 </dd>
-              </div>
-              <div class="rounded-lg bg-slate-50 p-3">
+              </Card>
+              <Card @variant="soft" @density="compact">
                 <dt class="font-semibold text-slate-950">{{t
                     "help.faq.items.futureQuestion"
                   }}</dt>
                 <dd class="mt-1">{{t "help.faq.items.futureAnswer"}}</dd>
-              </div>
+              </Card>
             </dl>
           </div>
         </StationSectionCard>
@@ -257,13 +268,13 @@ export default class HelpTemplate extends Component<HelpTemplateSignature> {
           <div class="grid gap-3 text-sm leading-6 text-slate-600">
             <p>{{t "help.about.description"}}</p>
             <dl class="grid gap-2 text-sm text-slate-700 sm:grid-cols-3">
-              <div class="rounded-lg bg-slate-50 p-3">
+              <Card @variant="soft" @density="compact">
                 <dt class="font-semibold text-slate-950">{{t
                     "help.about.teamTitle"
                   }}</dt>
                 <dd class="mt-1">{{t "help.about.teamValue"}}</dd>
-              </div>
-              <div class="rounded-lg bg-slate-50 p-3" data-test-help-community>
+              </Card>
+              <Card @variant="soft" @density="compact" data-test-help-community>
                 <dt class="font-semibold text-slate-950">{{t
                     "help.about.communityTitle"
                   }}</dt>
@@ -284,8 +295,8 @@ export default class HelpTemplate extends Component<HelpTemplateSignature> {
                     </ExternalLink>
                   </span>
                 </dd>
-              </div>
-              <div class="rounded-lg bg-slate-50 p-3">
+              </Card>
+              <Card @variant="soft" @density="compact">
                 <dt class="font-semibold text-slate-950">{{t
                     "help.about.projectTitle"
                   }}</dt>
@@ -307,7 +318,7 @@ export default class HelpTemplate extends Component<HelpTemplateSignature> {
                     <HelpChangelog />
                   </dl>
                 </dd>
-              </div>
+              </Card>
             </dl>
           </div>
         </StationSectionCard>
