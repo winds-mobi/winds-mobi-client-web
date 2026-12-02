@@ -6,6 +6,8 @@
 
 - Choose how big the wind arrows on the map are: a new **Arrow size** setting goes from XS (60%) to XL (150%), with a preview of the arrow at its real size. It works on top of the existing shrinking by reading age and map zoom, and stays at today's size (M) unless you change it. ([#219](https://github.com/winds-mobi/winds-mobi-client-web/issues/219))
 
+- Choose how the wind arrows look: a new **Arrow style** setting offers **Modern** (today's arrows), **Classic** (the slimmer original winds.mobi arrows) and **Wind barbs** (the weather-map symbol, with the speed in knots). Gusts, mountain stations, colours and sizes work in every style, on the map, in the browser tab and on the compact cards. ([#221](https://github.com/winds-mobi/winds-mobi-client-web/issues/221))
+
 ### Changed
 
 - The **Station detail size** setting is now a row of buttons (XS to Full) instead of a slider, so each size is a single tap. ([#219](https://github.com/winds-mobi/winds-mobi-client-web/issues/219))

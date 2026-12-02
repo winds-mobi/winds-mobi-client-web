@@ -16,5 +16,7 @@ declare module 'virtual:station-arrows' {
   export const arrows: {
     notPeak: StationArrowGeometryData;
     peak: StationArrowGeometryData;
+    classicNotPeak: StationArrowGeometryData;
+    classicPeak: StationArrowGeometryData;
   };
 }

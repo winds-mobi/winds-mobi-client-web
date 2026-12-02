@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- The Classic station arrow, pointing up: the original winds.mobi map
+     arrow from winds-mobi-client-js (static/web/img/), flipped to point up.
+     Markers read by build/station-arrow-geometry.mjs: id="wind" (body),
+     id="gusts" (disc behind the hub hole), id="center" (rotation centre). -->
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="-90 -190 180 340">
+  <circle id="gusts" cx="0" cy="0" r="42" fill="#aa2800" />
+  <path id="wind" fill="#00ca00" stroke="#000000" stroke-width="4" stroke-linejoin="round" d="M 20,-67.1 C 48.9,-58.5 70,-31.7 70,0 C 70,31.7 48.9,58.5 20,67.1 L 20,150 L -20,150 L -20,67.1 C -48.9,58.5 -70,31.7 -70,0 C -70,-31.7 -48.9,-58.5 -20,-67.1 L -20,-115 L -70,-90 L 0,-190 L 70,-90 L 20,-115 L 20,-67.1 Z M -35,0 C -35,19.3 -19.3,35 0,35 C 19.3,35 35,19.3 35,0 C 35,-19.3 19.3,-35 0,-35 C -19.3,-35 -35,-19.3 -35,0 Z" />
+  <circle id="center" cx="0" cy="0" r="2" fill="#3d2fb9" />
+</svg>

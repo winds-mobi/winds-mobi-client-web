@@ -1,10 +1,8 @@
 import { module, test } from 'qunit';
 import { Type } from '@warp-drive/core/types/symbols';
 import { stationFaviconDataUri } from 'winds-mobi-client-web/utils/station-favicon';
-import {
-  ARROW_DIRECTION_OFFSET,
-  stationArrowGeometry,
-} from 'winds-mobi-client-web/utils/station-arrow';
+import { ARROW_DIRECTION_OFFSET } from 'winds-mobi-client-web/utils/station-arrow';
+import { stationDrawing } from 'winds-mobi-client-web/utils/arrow-style';
 import type { Station } from 'winds-mobi-client-web/services/store';
 
 const BASE_STATION: Station = {
@@ -29,6 +27,18 @@ const BASE_STATION: Station = {
   [Type]: 'station',
 };
 
+// The Modern arrow's drawing with a gusts hub, for its geometry: viewBox,
+// rotation centre and (first layer) the gusts disc.
+function modernDrawing(isPeak: boolean) {
+  return stationDrawing({
+    style: 'modern',
+    isPeak,
+    speed: 0,
+    colour: 'red',
+    gustsColour: 'blue',
+  });
+}
+
 function decode(dataUri: string): string {
   const [, payload] = dataUri.split(',');
   return decodeURIComponent(payload ?? '');
@@ -41,7 +51,7 @@ function pathCount(svg: string): number {
 
 module('Unit | Utility | station-favicon', function () {
   test('it builds an svg data uri rotated to the wind direction', function (assert) {
-    const dataUri = stationFaviconDataUri(BASE_STATION);
+    const dataUri = stationFaviconDataUri(BASE_STATION, 'modern');
 
     assert.true(
       dataUri.startsWith('data:image/svg+xml,'),
@@ -49,7 +59,7 @@ module('Unit | Utility | station-favicon', function () {
     );
 
     const svg = decode(dataUri);
-    const geometry = stationArrowGeometry(false);
+    const geometry = modernDrawing(false);
 
     assert.true(svg.includes('<svg'), 'it contains an svg root');
     assert.true(
@@ -67,10 +77,10 @@ module('Unit | Utility | station-favicon', function () {
   test('it lights the hub when gusts fall in a higher wind band', function (assert) {
     // speed 12 (wind-15 band) vs gusts 18 (wind-20 band) → a gust-coloured disc
     // is drawn behind the arrow, so the svg holds the arrow body plus the hub.
-    const svg = decode(stationFaviconDataUri(BASE_STATION));
+    const svg = decode(stationFaviconDataUri(BASE_STATION, 'modern'));
 
     assert.true(
-      svg.includes(stationArrowGeometry(false).gustsPath),
+      svg.includes(modernDrawing(false).layers[0]!.d),
       'it draws the gusts hub disc'
     );
     assert.strictEqual(
@@ -82,10 +92,13 @@ module('Unit | Utility | station-favicon', function () {
 
   test('it omits the hub when gusts share the average wind band', function (assert) {
     const svg = decode(
-      stationFaviconDataUri({
-        ...BASE_STATION,
-        last: { ...BASE_STATION.last, speed: 12, gusts: 13 },
-      })
+      stationFaviconDataUri(
+        {
+          ...BASE_STATION,
+          last: { ...BASE_STATION.last, speed: 12, gusts: 13 },
+        },
+        'modern'
+      )
     );
 
     assert.strictEqual(
@@ -97,9 +110,9 @@ module('Unit | Utility | station-favicon', function () {
 
   test('it uses the peak geometry for peak stations', function (assert) {
     const svg = decode(
-      stationFaviconDataUri({ ...BASE_STATION, isPeak: true })
+      stationFaviconDataUri({ ...BASE_STATION, isPeak: true }, 'modern')
     );
-    const peak = stationArrowGeometry(true);
+    const peak = modernDrawing(true);
 
     assert.true(
       svg.includes(
@@ -110,8 +123,19 @@ module('Unit | Utility | station-favicon', function () {
     assert.true(svg.includes(peak.viewBox), 'it uses the peak viewBox');
   });
 
+  test('it draws the chosen arrow style', function (assert) {
+    const barbs = decode(stationFaviconDataUri(BASE_STATION, 'barbs'));
+    const modern = decode(stationFaviconDataUri(BASE_STATION, 'modern'));
+
+    assert.notStrictEqual(barbs, modern, 'the two styles draw differently');
+    assert.true(
+      barbs.includes('fill="none"'),
+      'the wind barb is drawn as stroked lines'
+    );
+  });
+
   test('it resolves wind-band colours to concrete values', function (assert) {
-    const svg = decode(stationFaviconDataUri(BASE_STATION));
+    const svg = decode(stationFaviconDataUri(BASE_STATION, 'modern'));
 
     assert.false(
       svg.includes('var(--color-wind'),
@@ -121,10 +145,13 @@ module('Unit | Utility | station-favicon', function () {
 
   test('it greys out stale readings', function (assert) {
     const svg = decode(
-      stationFaviconDataUri({
-        ...BASE_STATION,
-        last: { ...BASE_STATION.last, timestamp: 0 },
-      })
+      stationFaviconDataUri(
+        {
+          ...BASE_STATION,
+          last: { ...BASE_STATION.last, timestamp: 0 },
+        },
+        'modern'
+      )
     );
 
     assert.true(

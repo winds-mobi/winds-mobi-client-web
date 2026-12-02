@@ -65,6 +65,7 @@ export default class StationCompactCard extends Component<StationCompactCardSign
             @direction={{@station.last.direction}}
             @speed={{@station.last.speed}}
             @gusts={{@station.last.gusts}}
+            @isPeak={{@station.isPeak}}
             @showGusts={{this.settings.showGustsOutline}}
           />
 

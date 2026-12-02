@@ -55,6 +55,15 @@ settings:
       md: M
       lg: L
       xl: XL
+  arrowStyle:
+    label: Arrow style
+    description: >-
+      How station arrows are drawn on the map, in the browser tab and on the
+      compact cards. Wind barbs show the speed in knots, the way weather maps do.
+    styles:
+      modern: Modern
+      classic: Classic
+      barbs: Wind barbs
   faviconFollowsStation:
     label: Selected station in the browser tab
     description: >-
