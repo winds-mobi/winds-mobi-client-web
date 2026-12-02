@@ -115,6 +115,31 @@ module('Acceptance | settings route', function (hooks) {
     );
   });
 
+  test('the arrow style starts at Modern and persists a new style', async function (assert) {
+    const settings = this.owner.lookup('service:settings');
+
+    await visit('/settings');
+
+    assert
+      .dom('[data-test-arrow-style="modern"]')
+      .hasAttribute('aria-checked', 'true', 'Modern, the default');
+
+    await click('[data-test-arrow-style="barbs"]');
+
+    assert.strictEqual(settings.arrowStyle, 'barbs');
+    assert
+      .dom('[data-test-arrow-style-preview] svg path[fill="none"]')
+      .exists('the preview draws wind barbs');
+
+    await click('[data-test-arrow-style="modern"]');
+
+    assert.strictEqual(
+      window.localStorage.getItem('settings.arrowStyle'),
+      null,
+      'back to the default clears the stored override'
+    );
+  });
+
   test('toggling the compact nearby list preference persists it to local storage', async function (assert) {
     await visit('/settings');
 

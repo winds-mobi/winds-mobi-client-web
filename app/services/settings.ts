@@ -1,6 +1,11 @@
 import Service from '@ember/service';
 import { trackedInLocalStorage } from 'ember-tracked-local-storage';
 import {
+  DEFAULT_ARROW_STYLE,
+  isArrowStyle,
+  type ArrowStyle,
+} from 'winds-mobi-client-web/utils/arrow-style';
+import {
   DEFAULT_ARROW_SIZE,
   isArrowSize,
   type ArrowSize,
@@ -115,6 +120,25 @@ export default class SettingsService extends Service {
 
   setArrowSize(size: ArrowSize): void {
     this.storedArrowSize = size;
+  }
+
+  // How station arrows are drawn everywhere (#221; see utils/arrow-style.ts).
+  // Read through `arrowStyle`, which falls back to the default for anything
+  // this app doesn't offer.
+  @trackedInLocalStorage({
+    keyName: 'settings.arrowStyle',
+    defaultValue: DEFAULT_ARROW_STYLE,
+  })
+  storedArrowStyle!: unknown;
+
+  get arrowStyle(): ArrowStyle {
+    return isArrowStyle(this.storedArrowStyle)
+      ? this.storedArrowStyle
+      : DEFAULT_ARROW_STYLE;
+  }
+
+  setArrowStyle(style: ArrowStyle): void {
+    this.storedArrowStyle = style;
   }
 
   // Beta feature: hiding a station (app/components/station/actions-menu.gts)

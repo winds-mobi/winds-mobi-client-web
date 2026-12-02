@@ -1,11 +1,12 @@
 import Component from '@glimmer/component';
+import { service } from '@ember/service';
+import type SettingsService from 'winds-mobi-client-web/services/settings';
+import { colourForWindReading } from 'winds-mobi-client-web/utils/station-arrow';
 import {
-  ARROW_DIRECTION_OFFSET,
-  colourForWindReading,
-  MARKER_OUTLINE_WIDTH,
-  MARKER_PLAIN_OUTLINE_COLOUR,
-  stationArrowGeometry,
-} from 'winds-mobi-client-web/utils/station-arrow';
+  drawingTransform,
+  stationDrawing,
+  type ArrowStyle,
+} from 'winds-mobi-client-web/utils/arrow-style';
 
 export interface SettingsWindArrowSignature {
   Args: {
@@ -17,17 +18,31 @@ export interface SettingsWindArrowSignature {
     showGusts: boolean;
     // Whole-arrow scale, mirroring the on-map age shrink. Defaults to full size.
     scale?: number;
+    // A mountain (peak) station, drawn with the style's peak shape.
+    isPeak?: boolean;
+    // Draw in this style instead of the visitor's Arrow style setting, for
+    // the style picker's own samples.
+    style?: ArrowStyle;
   };
   Element: SVGSVGElement;
 }
 
-// Presentational copy of the on-map station arrow used to give the settings
-// page a live preview. It deliberately mirrors [map/station-marker.gts]: the
-// same geometry, a plain black hairline outline, and a gusts-coloured disc
-// behind the arrow (shown through the hub hole) when the gusts band differs. The
-// reading is a fixed sample (now-dated, so colours are never the stale grey).
+// Presentational copy of the on-map station arrow, used for the Settings
+// previews and the compact cards. It mirrors [map/station-marker.gts] through
+// the same drawing (utils/arrow-style.ts) in the visitor's Arrow style. The
+// reading is never stale-greyed (colours are computed as of now).
 export default class SettingsWindArrow extends Component<SettingsWindArrowSignature> {
-  geometry = stationArrowGeometry(false);
+  @service declare settings: SettingsService;
+
+  get drawing() {
+    return stationDrawing({
+      style: this.args.style ?? this.settings.arrowStyle,
+      isPeak: this.args.isPeak ?? false,
+      speed: this.args.speed,
+      colour: this.markerColor,
+      gustsColour: this.showGustsHub ? this.gustsColor : undefined,
+    });
+  }
 
   get markerColor() {
     return colourForWindReading(this.args.speed, Date.now());
@@ -44,15 +59,13 @@ export default class SettingsWindArrow extends Component<SettingsWindArrowSignat
   // Rotate to the wind direction and, when scaled, shrink about the same hub
   // centre so the arrow gets smaller in place — mirroring the on-map marker.
   get markerTransform() {
-    const centre = this.geometry.rotationCentre;
-    const angle = this.args.direction + ARROW_DIRECTION_OFFSET;
-    const rotate = `rotate(${angle} ${centre})`;
+    const rotate = drawingTransform(this.drawing, this.args.direction);
     const scale = this.args.scale ?? 1;
     if (scale === 1) {
       return rotate;
     }
 
-    const [cx = 0, cy = 0] = centre.split(' ').map(Number);
+    const [cx = 0, cy = 0] = this.drawing.rotationCentre.split(' ').map(Number);
     return `${rotate} translate(${cx} ${cy}) scale(${scale}) translate(${-cx} ${-cy})`;
   }
 
@@ -60,22 +73,21 @@ export default class SettingsWindArrow extends Component<SettingsWindArrowSignat
     <svg
       aria-hidden="true"
       class="overflow-visible"
-      viewBox={{this.geometry.viewBox}}
+      viewBox={{this.drawing.viewBox}}
       ...attributes
     >
       <g transform={{this.markerTransform}}>
-        {{#if this.showGustsHub}}
-          <path d={{this.geometry.gustsPath}} fill={{this.gustsColor}} />
-        {{/if}}
-        <path
-          d={{this.geometry.path}}
-          fill={{this.markerColor}}
-          paint-order="stroke"
-          stroke={{MARKER_PLAIN_OUTLINE_COLOUR}}
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          stroke-width={{MARKER_OUTLINE_WIDTH}}
-        />
+        {{#each this.drawing.layers as |layer|}}
+          <path
+            d={{layer.d}}
+            fill={{layer.fill}}
+            paint-order="stroke"
+            stroke={{layer.stroke}}
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width={{layer.strokeWidth}}
+          />
+        {{/each}}
       </g>
     </svg>
   </template>

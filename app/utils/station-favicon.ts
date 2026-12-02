@@ -1,10 +1,9 @@
+import { colourForWindReading } from 'winds-mobi-client-web/utils/station-arrow';
 import {
-  ARROW_DIRECTION_OFFSET,
-  colourForWindReading,
-  MARKER_OUTLINE_WIDTH,
-  MARKER_PLAIN_OUTLINE_COLOUR,
-  stationArrowGeometry,
-} from 'winds-mobi-client-web/utils/station-arrow';
+  drawingTransform,
+  stationDrawing,
+  type ArrowStyle,
+} from 'winds-mobi-client-web/utils/arrow-style';
 import type { Station } from 'winds-mobi-client-web/services/store';
 
 // `windToColour` yields the wind-band colour as a CSS custom property reference
@@ -27,29 +26,41 @@ function resolveColour(colour: string): string {
   return value || colour;
 }
 
-// Builds an `image/svg+xml` data URI of the station's wind arrow, mirroring the
-// on-map marker (wind-speed fill, black hairline outline, and a gusts-coloured
-// disc behind the arrow shown through the hub hole when the gust band differs,
-// rotated to the wind direction) so a selected station's reading is visible in
+// Builds an `image/svg+xml` data URI of the station's wind arrow in the chosen
+// style, mirroring the on-map marker (see utils/arrow-style.ts): wind-speed
+// colour, dark outline, and the gusts colour when the gust band differs,
+// rotated to the wind direction, so a selected station's reading is visible in
 // the browser tab.
-export function stationFaviconDataUri(station: Station): string {
-  const geometry = stationArrowGeometry(station.isPeak);
+export function stationFaviconDataUri(
+  station: Station,
+  style: ArrowStyle
+): string {
   const { direction, speed, gusts, timestamp } = station.last;
   const windColour = colourForWindReading(speed, timestamp);
   const gustsColour = colourForWindReading(gusts, timestamp);
-  const fill = resolveColour(windColour);
+  const drawing = stationDrawing({
+    style,
+    isPeak: station.isPeak,
+    speed,
+    colour: resolveColour(windColour),
+    gustsColour:
+      gustsColour === windColour ? undefined : resolveColour(gustsColour),
+  });
 
-  const hub =
-    gustsColour === windColour
-      ? ''
-      : `<path d="${geometry.gustsPath}" fill="${resolveColour(gustsColour)}"/>`;
+  const paths = drawing.layers
+    .map(
+      (layer) =>
+        `<path d="${layer.d}" fill="${layer.fill}"` +
+        (layer.stroke
+          ? ` paint-order="stroke" stroke="${layer.stroke}" stroke-linecap="round" stroke-linejoin="round" stroke-width="${layer.strokeWidth}"`
+          : '') +
+        '/>'
+    )
+    .join('');
 
   const svg =
-    `<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="${geometry.viewBox}">` +
-    `<g transform="rotate(${direction + ARROW_DIRECTION_OFFSET} ${geometry.rotationCentre})">` +
-    hub +
-    `<path d="${geometry.path}" fill="${fill}" paint-order="stroke" stroke="${MARKER_PLAIN_OUTLINE_COLOUR}" stroke-linecap="round" stroke-linejoin="round" stroke-width="${MARKER_OUTLINE_WIDTH}"/>` +
-    `</g></svg>`;
+    `<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="${drawing.viewBox}">` +
+    `<g transform="${drawingTransform(drawing, direction)}">${paths}</g></svg>`;
 
   return `data:image/svg+xml,${encodeURIComponent(svg)}`;
 }

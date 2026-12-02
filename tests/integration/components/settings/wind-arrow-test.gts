@@ -7,7 +7,7 @@ import {
 } from '@ember/test-helpers';
 import { setupRenderingTest } from 'winds-mobi-client-web/tests/helpers';
 import windToColour from 'winds-mobi-client-web/helpers/wind-to-colour';
-import { stationArrowGeometry } from 'winds-mobi-client-web/utils/station-arrow';
+import { stationDrawing } from 'winds-mobi-client-web/utils/arrow-style';
 import SettingsWindArrow from 'winds-mobi-client-web/components/settings/wind-arrow';
 
 interface SettingsWindArrowTestContext extends RenderingTestContext {
@@ -104,7 +104,13 @@ module('Integration | Component | settings/wind-arrow', function (hooks) {
       </template>
     );
 
-    const geometry = stationArrowGeometry(false);
+    const geometry = stationDrawing({
+      style: 'modern',
+      isPeak: false,
+      speed,
+      colour: 'red',
+      gustsColour: undefined,
+    });
     const transform = find('g')?.getAttribute('transform');
 
     assert.true(transform?.includes(`rotate(225 ${geometry.rotationCentre})`));

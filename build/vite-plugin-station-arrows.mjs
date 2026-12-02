@@ -13,6 +13,8 @@ const RESOLVED_ID = '\0' + VIRTUAL_ID;
 const ARROW_SVGS = {
   notPeak: 'public/images/arrow-not-peak.svg',
   peak: 'public/images/arrow-peak.svg',
+  classicNotPeak: 'public/images/arrow-classic-not-peak.svg',
+  classicPeak: 'public/images/arrow-classic-peak.svg',
 };
 
 export function stationArrows() {

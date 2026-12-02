@@ -60,7 +60,9 @@ export default class MapStationTemplate extends Component<MapStationTemplateSign
   }
 
   get faviconDataUri(): string | undefined {
-    return this.station ? stationFaviconDataUri(this.station) : undefined;
+    return this.station
+      ? stationFaviconDataUri(this.station, this.settings.arrowStyle)
+      : undefined;
   }
 
   // `{{in-element}}` destination for the dynamic favicon. While a station is

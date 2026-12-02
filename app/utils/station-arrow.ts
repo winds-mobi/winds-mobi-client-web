@@ -1,34 +1,18 @@
 import windToColour from 'winds-mobi-client-web/helpers/wind-to-colour';
-import { arrows } from 'virtual:station-arrows';
 
-// Both arrow shapes are generated at build time from their SVGs under
-// public/images (arrow-not-peak.svg, arrow-peak.svg) by the `station-arrows` Vite
-// plugin, so those SVGs are the single source of truth — edit an SVG to reshape
-// its marker. The geometry is shared by the on-map marker
-// ([app/components/map/station-marker.gts]) and the dynamic browser favicon
-// ([app/utils/station-favicon.ts]). `StationArrowGeometry` re-exports the data
-// shape so consumers code against one type.
-type StationArrowGeometry = (typeof arrows)[keyof typeof arrows];
+// Sizing and colouring shared by every station arrow. How an arrow is drawn
+// (its shape per Arrow style) lives in utils/arrow-style.ts.
 
 const STALE_READING_THRESHOLD = 24 * 60 * 60 * 1000;
 export const STALE_STATION_COLOUR = 'rgb(148, 163, 184)';
 
-// Every arrow carries the same plain black hairline outline; it just separates
-// the marker from the map and never changes. `paint-order="stroke"` paints the
-// stroke first and the fill on top, so only its outer half shows — the outline
-// grows outward instead of eating into the body. The chubby look lives in the
-// path geometry itself, not in this outline.
+// Every arrow style is outlined in this colour, to separate it from the map.
 export const MARKER_PLAIN_OUTLINE_COLOUR = 'rgb(0, 0, 0)';
-export const MARKER_OUTLINE_WIDTH = '12';
 
 // The arrow artwork points north (up) at rotation 0. Wind `direction` is the
 // compass bearing the wind blows *from*, and the arrow should point where it
 // blows *to*.
 export const ARROW_DIRECTION_OFFSET = 180;
-
-export function stationArrowGeometry(isPeak: boolean): StationArrowGeometry {
-  return isPeak ? arrows.peak : arrows.notPeak;
-}
 
 // Fresh readings are drawn full size; older ones shrink toward this floor so
 // stale stations recede on the map without becoming too small to see or click.

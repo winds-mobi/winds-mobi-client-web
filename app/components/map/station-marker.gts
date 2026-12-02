@@ -5,16 +5,16 @@ import selectMapMarker from 'winds-mobi-client-web/modifiers/select-map-marker';
 import type SettingsService from 'winds-mobi-client-web/services/settings';
 import { arrowSizeMultiplier } from 'winds-mobi-client-web/utils/arrow-size';
 import {
-  ARROW_DIRECTION_OFFSET,
   ARROW_SCALE,
   BASE_MARKER_SIZE,
   colourForWindReading,
-  MARKER_OUTLINE_WIDTH,
-  MARKER_PLAIN_OUTLINE_COLOUR,
   scaleForReadingAge,
   scaleForZoom,
-  stationArrowGeometry,
 } from 'winds-mobi-client-web/utils/station-arrow';
+import {
+  drawingTransform,
+  stationDrawing,
+} from 'winds-mobi-client-web/utils/arrow-style';
 import type { Station } from 'winds-mobi-client-web/services/store';
 
 export interface MapStationMarkerSignature {
@@ -41,18 +41,6 @@ export interface MapStationMarkerSignature {
 export default class MapStationMarker extends Component<MapStationMarkerSignature> {
   @service declare settings: SettingsService;
 
-  get geometry() {
-    return stationArrowGeometry(this.args.station.isPeak);
-  }
-
-  get arrowPath() {
-    return this.geometry.path;
-  }
-
-  get viewBox() {
-    return this.geometry.viewBox;
-  }
-
   get markerColor() {
     const { speed, timestamp } = this.args.station.last;
     return colourForWindReading(speed, timestamp);
@@ -70,6 +58,19 @@ export default class MapStationMarker extends Component<MapStationMarkerSignatur
     return (
       this.settings.showGustsOutline && this.gustsColor !== this.markerColor
     );
+  }
+
+  // The marker in the chosen Arrow style (#221): its viewBox and layers, back
+  // to front (see utils/arrow-style.ts).
+  get drawing() {
+    const { station } = this.args;
+    return stationDrawing({
+      style: this.settings.arrowStyle,
+      isPeak: station.isPeak,
+      speed: station.last.speed,
+      colour: this.markerColor,
+      gustsColour: this.showGustsHub ? this.gustsColor : undefined,
+    });
   }
 
   // ARROW_SCALE is a flat overall-size multiplier (see its comment in
@@ -102,13 +103,9 @@ export default class MapStationMarker extends Component<MapStationMarkerSignatur
     return BASE_MARKER_SIZE * this.markerScale;
   }
 
-  // Rotate to the wind direction about the hub centre. `rotate(angle cx cy)`
-  // takes its centre natively, unlike scale, so this needs no recentring
-  // trick of its own.
+  // Rotate to the wind direction about the station's point.
   get markerTransform() {
-    const centre = this.geometry.rotationCentre;
-    const angle = this.args.station.last.direction + ARROW_DIRECTION_OFFSET;
-    return `rotate(${angle} ${centre})`;
+    return drawingTransform(this.drawing, this.args.station.last.direction);
   }
 
   // Sets the div's real `width`/`height` (`markerSizePx` above) rather than
@@ -155,22 +152,23 @@ export default class MapStationMarker extends Component<MapStationMarkerSignatur
       {{selectMapMarker @isSelected}}
     >
       {{! template-lint-enable no-inline-styles }}
-      <svg aria-hidden="true" class="h-full w-full" viewBox={{this.viewBox}}>
+      <svg
+        aria-hidden="true"
+        class="h-full w-full"
+        viewBox={{this.drawing.viewBox}}
+      >
         <g transform={{this.markerTransform}}>
-          {{! Gusts band differs: the gusts shape behind, shown through the hub hole. }}
-          {{#if this.showGustsHub}}
-            <path d={{this.geometry.gustsPath}} fill={{this.gustsColor}} />
-          {{/if}}
-          {{! Plain black hairline outline, grown outward via paint-order. }}
-          <path
-            d={{this.arrowPath}}
-            fill={{this.markerColor}}
-            paint-order="stroke"
-            stroke={{MARKER_PLAIN_OUTLINE_COLOUR}}
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            stroke-width={{MARKER_OUTLINE_WIDTH}}
-          />
+          {{#each this.drawing.layers as |layer|}}
+            <path
+              d={{layer.d}}
+              fill={{layer.fill}}
+              paint-order="stroke"
+              stroke={{layer.stroke}}
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width={{layer.strokeWidth}}
+            />
+          {{/each}}
         </g>
       </svg>
     </div>
