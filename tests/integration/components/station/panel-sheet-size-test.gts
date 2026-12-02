@@ -4,8 +4,8 @@ import { Drawer } from 'frontile/overlays';
 import { setupRenderingTest } from 'winds-mobi-client-web/tests/helpers';
 import { stationPanelExtent } from 'winds-mobi-client-web/utils/station-panel-size';
 
-// The station panel as a bottom sheet takes its height from app.css's
-// `.drawer--vertical-*` override (#217), and the map's padding from
+// The station panel as a bottom sheet takes its height from Frontile's
+// `--drawer-vertical-*` sizes, and the map's padding from
 // `stationPanelExtent`, which mirrors it. This renders a real bottom Drawer at
 // each size so the two can't drift apart.
 module('Integration | station panel bottom-sheet sizes', function (hooks) {
