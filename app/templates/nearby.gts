@@ -141,7 +141,7 @@ export default class NearbyTemplate extends Component<NearbyTemplateSignature> {
     {{pageTitle (t "nearby.title")}}
 
     <section
-      class="min-h-0 flex-1 overflow-y-auto bg-slate-200"
+      class="min-h-0 flex-1 overflow-y-auto bg-neutral-muted dark:bg-surface-canvas"
       {{commitResolvedStations this.requestState this.commitStations}}
       {{registerLoadingProbe this.refresh this.loadingProbe}}
     >
@@ -162,7 +162,9 @@ export default class NearbyTemplate extends Component<NearbyTemplateSignature> {
               data-test-nearby-loading
               @title={{t "nearby.title"}}
             >
-              <p class="py-10 text-center text-sm font-medium text-slate-500">
+              <p
+                class="py-10 text-center text-sm font-medium text-neutral-firm"
+              >
                 {{t "nearby.loading"}}
               </p>
             </StationSectionCard>
@@ -191,7 +193,7 @@ export default class NearbyTemplate extends Component<NearbyTemplateSignature> {
             @title={{t "nearby.title"}}
           >
             <div class="max-w-2xl">
-              <p class="text-sm leading-6 text-slate-600">
+              <p class="text-sm leading-6 text-neutral-firm">
                 {{this.locationMessage}}
               </p>
               <div class="mt-4">
@@ -211,7 +213,7 @@ export default class NearbyTemplate extends Component<NearbyTemplateSignature> {
             data-test-nearby-permission-check
             @title={{t "nearby.title"}}
           >
-            <p class="py-10 text-center text-sm font-medium text-slate-500">
+            <p class="py-10 text-center text-sm font-medium text-neutral-firm">
               {{t "nearby.location.checking"}}
             </p>
           </StationSectionCard>

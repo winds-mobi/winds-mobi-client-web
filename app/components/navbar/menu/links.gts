@@ -40,8 +40,8 @@ export default class NavbarMenuLinks extends Component<NavbarMenuLinksSignature>
   get classes(): TabNavArgs['classes'] | undefined {
     return this.isMobile
       ? {
-          list: 'gap-1.5 bg-white',
-          tab: 'justify-start py-2.5 border border-transparent data-[selected=false]:border-slate-200',
+          list: 'gap-1.5 bg-surface-card',
+          tab: 'justify-start py-2.5 border border-transparent data-[selected=false]:border-neutral-subtle',
         }
       : { tab: 'text-sm font-normal' };
   }

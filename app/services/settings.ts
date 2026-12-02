@@ -1,6 +1,11 @@
 import Service from '@ember/service';
 import { trackedInLocalStorage } from 'ember-tracked-local-storage';
 import {
+  DEFAULT_COLOR_SCHEME,
+  isColorScheme,
+  type ColorScheme,
+} from 'winds-mobi-client-web/utils/color-scheme';
+import {
   DEFAULT_ARROW_STYLE,
   isArrowStyle,
   type ArrowStyle,
@@ -139,6 +144,26 @@ export default class SettingsService extends Service {
 
   setArrowStyle(style: ArrowStyle): void {
     this.storedArrowStyle = style;
+  }
+
+  // Light, dark, or following the browser (#223; applied by the
+  // apply-color-scheme modifier on the application template). Read through
+  // `colorScheme`, which falls back to the default for anything this app
+  // doesn't offer.
+  @trackedInLocalStorage({
+    keyName: 'settings.colorScheme',
+    defaultValue: DEFAULT_COLOR_SCHEME,
+  })
+  storedColorScheme!: unknown;
+
+  get colorScheme(): ColorScheme {
+    return isColorScheme(this.storedColorScheme)
+      ? this.storedColorScheme
+      : DEFAULT_COLOR_SCHEME;
+  }
+
+  setColorScheme(scheme: ColorScheme): void {
+    this.storedColorScheme = scheme;
   }
 
   // Beta feature: hiding a station (app/components/station/actions-menu.gts)

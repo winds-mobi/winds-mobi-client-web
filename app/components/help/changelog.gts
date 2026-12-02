@@ -22,7 +22,7 @@ export default class HelpChangelog extends Component<HelpChangelogSignature> {
   }
 
   <template>
-    <dt data-test-help-changelog class="font-medium text-slate-500">{{t
+    <dt data-test-help-changelog class="font-medium text-neutral-firm">{{t
         "help.changelog.versionLabel"
       }}</dt>
     <dd>

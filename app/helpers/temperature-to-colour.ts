@@ -12,7 +12,7 @@ interface TemperatureColourZone {
 const TEMPERATURE_COLOUR_BANDS: TemperatureColourBand[] = [
   { color: '#c4b5fd', max: -10, textClass: 'text-violet-300' }, // Violet below -10°C
   { color: '#7dd3fc', max: 0, textClass: 'text-sky-300' }, // Sky blue for -10 to 0°C
-  { color: '#1d4ed8', max: 10, textClass: 'text-blue-700' }, // Blue for 0-10°C
+  { color: '#1d4ed8', max: 10, textClass: 'text-blue-700 dark:text-blue-400' }, // Blue for 0-10°C
   { color: '#16a34a', max: 20, textClass: 'text-green-600' }, // Green for 10-20°C
   { color: '#eab308', max: 30, textClass: 'text-yellow-500' }, // Yellow for 20-30°C
   { color: '#f97316', max: 40, textClass: 'text-orange-500' }, // Orange for 30-40°C

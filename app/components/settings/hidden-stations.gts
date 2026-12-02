@@ -47,13 +47,13 @@ export default class SettingsHiddenStations extends Component<SettingsHiddenStat
         {{#if this.hiddenIds.length}}
           <Request @request={{this.stationsRequest}}>
             <:content as |result|>
-              <ul class="flex flex-col divide-y divide-slate-200">
+              <ul class="flex flex-col divide-y divide-neutral-subtle">
                 {{#each result.data as |station|}}
                   <li
                     class="flex items-center justify-between gap-2 py-1.5"
                     data-test-settings-hidden-station={{station.id}}
                   >
-                    <span class="min-w-0 truncate text-sm text-slate-950">
+                    <span class="min-w-0 truncate text-sm text-neutral-bolder">
                       {{station.name}}
                     </span>
                     <StationActionsMenu @station={{station}} />
@@ -69,7 +69,7 @@ export default class SettingsHiddenStations extends Component<SettingsHiddenStat
             </:error>
           </Request>
         {{else}}
-          <p class="text-sm text-slate-500" data-test-settings-hidden-empty>
+          <p class="text-sm text-neutral-firm" data-test-settings-hidden-empty>
             {{t "hidden.emptyTitle"}}
           </p>
         {{/if}}

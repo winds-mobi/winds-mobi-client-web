@@ -15,6 +15,7 @@ import SettingsShowcaseWindDirection from 'winds-mobi-client-web/components/sett
 import SettingsShowcaseHidden from 'winds-mobi-client-web/components/settings/showcase/hidden';
 import SettingsHiddenStations from 'winds-mobi-client-web/components/settings/hidden-stations';
 import SettingsStationPanelSize from 'winds-mobi-client-web/components/settings/station-panel-size';
+import SettingsColorScheme from 'winds-mobi-client-web/components/settings/color-scheme';
 import SettingsArrowSize from 'winds-mobi-client-web/components/settings/arrow-size';
 import SettingsArrowStyle from 'winds-mobi-client-web/components/settings/arrow-style';
 import {
@@ -42,17 +43,26 @@ export default class SettingsTemplate extends Component<SettingsTemplateSignatur
   <template>
     {{pageTitle (t "settings.title")}}
 
-    <section class="min-h-0 flex-1 overflow-y-auto bg-slate-200">
+    <section
+      class="min-h-0 flex-1 overflow-y-auto bg-neutral-muted dark:bg-surface-canvas"
+    >
       <div
         class="mx-auto flex w-full max-w-4xl flex-col gap-6 px-4 py-6 sm:px-6 lg:px-8 lg:py-8"
       >
-        <p class="max-w-2xl text-sm leading-6 text-slate-600">
+        <p class="max-w-2xl text-sm leading-6 text-neutral-firm">
           {{t "settings.intro"}}
         </p>
 
         {{! Each preference is its own card so the box itself makes the
           grouping obvious — no separator styling needed between them. }}
         <div class="grid gap-3 sm:gap-4">
+          <StationSectionCard
+            @title={{t "settings.colorScheme.label"}}
+            @titleClass="sr-only"
+          >
+            <SettingsColorScheme />
+          </StationSectionCard>
+
           <StationSectionCard
             @title={{t "settings.stationPanelSize.label"}}
             @titleClass="sr-only"
@@ -194,7 +204,7 @@ export default class SettingsTemplate extends Component<SettingsTemplateSignatur
                   </SettingsRow>
                 {{else}}
                   <p
-                    class="text-sm text-slate-600"
+                    class="text-sm text-neutral-firm"
                     data-test-beta-features-empty
                   >
                     {{t "settings.betaFeaturesEnabled.empty"}}

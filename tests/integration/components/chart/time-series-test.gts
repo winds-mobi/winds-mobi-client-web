@@ -1,5 +1,5 @@
 import { module, test } from 'qunit';
-import { render, type RenderingTestContext } from '@ember/test-helpers';
+import { find, render, type RenderingTestContext } from '@ember/test-helpers';
 import { setupRenderingTest } from 'winds-mobi-client-web/tests/helpers';
 import type { TimeSeriesPoint } from 'winds-mobi-client-web/utils/chart-series';
 import ChartTimeSeries from 'winds-mobi-client-web/components/chart/time-series';
@@ -57,19 +57,24 @@ module('Integration | Component | chart/time-series', function (hooks) {
   // style on its own wrapper (`.highcharts-container`) -- reading that
   // confirms our option actually reached and took effect on the real chart,
   // not just that we passed it.
-  test('it pins the chart to light mode regardless of the OS/browser color scheme preference', async function (this: TimeSeriesTestContext, assert) {
+  // The chart takes its light or dark palette from the page (the Appearance
+  // setting's Frontile theme class), not only from the device preference.
+  test('it follows the colour scheme of the page around it', async function (this: TimeSeriesTestContext, assert) {
     const chartData: TimeSeriesTestContext['chartData'] = [
       { name: 'Wind', data: [[Date.now(), 10]] },
     ];
 
     await render(
       <template>
-        <ChartTimeSeries @chartData={{chartData}} @stationId="holfuy-1829" />
+        <div class="dark">
+          <ChartTimeSeries @chartData={{chartData}} @stationId="holfuy-1829" />
+        </div>
       </template>
     );
 
-    assert
-      .dom('.highcharts-container')
-      .hasAttribute('style', /color-scheme:\s*light/);
+    assert.strictEqual(
+      getComputedStyle(find('.highcharts-container')!).colorScheme,
+      'dark'
+    );
   });
 });

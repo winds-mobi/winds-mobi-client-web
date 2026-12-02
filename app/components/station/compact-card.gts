@@ -36,14 +36,14 @@ export default class StationCompactCard extends Component<StationCompactCardSign
       <div class="flex min-w-0 items-center justify-between gap-2">
         <StationLink
           @station={{@station}}
-          class="min-w-0 flex-1 truncate text-sm font-semibold text-slate-950 underline decoration-transparent underline-offset-3 transition hover:decoration-slate-300"
+          class="min-w-0 flex-1 truncate text-sm font-semibold text-neutral-bolder underline decoration-transparent underline-offset-3 transition hover:decoration-neutral-soft"
         />
 
         <dl class="m-0 shrink-0">
           <StationMetaItem
             @icon={{if @station.isPeak Mountains}}
             @label={{t "station.meta.altitude"}}
-            class="text-xs text-slate-500"
+            class="text-xs text-neutral-firm"
           >
             <span>{{formatNumber @station.altitude maximumFractionDigits=0}}
               m</span>
@@ -80,7 +80,7 @@ export default class StationCompactCard extends Component<StationCompactCardSign
               {{formatNumber @station.last.speed format="integer"}}
             </dd>
 
-            <span aria-hidden="true" class="text-slate-400">–</span>
+            <span aria-hidden="true" class="text-neutral-firm">–</span>
 
             <dt class="sr-only">{{t "wind.gusts"}}</dt>
             <dd
@@ -90,7 +90,7 @@ export default class StationCompactCard extends Component<StationCompactCardSign
               {{formatNumber @station.last.gusts format="integer"}}
             </dd>
 
-            <dd class="m-0 text-xs text-slate-500">km/h</dd>
+            <dd class="m-0 text-xs text-neutral-firm">km/h</dd>
           </dl>
         </div>
 

@@ -38,15 +38,12 @@ export default class Polar extends Component<PolarSignature> {
     credits: {
       enabled: false,
     },
-    // Highcharts 13 auto-follows the OS/browser's prefers-color-scheme by
-    // default (`palette.colorScheme` defaults to `'light dark'`, resolved via
-    // CSS `light-dark()` on Highcharts' own inner wrapper div) -- verified by
-    // reading `renderer.box.parentElement`'s inline style directly in a
-    // scratch test. We only ever draw a light UI, so pin it explicitly
-    // rather than silently switching palettes when a station panel is
-    // viewed on a device set to dark mode.
+    // Take the light/dark palette from the page's `color-scheme`, which
+    // Frontile's theme class on <html> sets (see apply-color-scheme.ts), so
+    // charts follow the visitor's Appearance setting rather than only the
+    // device's preference (Highcharts' own `light dark` default).
     palette: {
-      colorScheme: 'light',
+      colorScheme: 'inherit',
     },
     // No accessibility module is imported at all (see render-highcharts.ts)
     // -- unlike ember-highcharts, which always imported it, so the crash risk
@@ -61,6 +58,9 @@ export default class Polar extends Component<PolarSignature> {
     },
     chart: {
       polar: true,
+      // Let the card behind the chart show through, in light and dark mode
+      // alike, instead of Highcharts' own palette background.
+      backgroundColor: 'transparent',
       reflow: true,
       type: 'line',
       spacing: [0, 0, 0, 0],

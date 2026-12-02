@@ -92,15 +92,15 @@ export default class StationMetricCard extends Component<StationMetricCardSignat
   <template>
     {{#if this.hasValue}}
       <div
-        class="flex items-center justify-between gap-2 rounded-md bg-slate-50 px-2 py-1.5 text-base font-semibold ring-1 ring-slate-200/80 md:rounded-xl md:px-3 md:py-2.5 md:text-lg"
+        class="flex items-center justify-between gap-2 rounded-md bg-neutral-subtle px-2 py-1.5 text-base font-semibold ring-1 ring-neutral-subtle md:rounded-xl md:px-3 md:py-2.5 md:text-lg"
         ...attributes
       >
         {{#if @icon}}
           <dt class="sr-only">{{@label}}</dt>
-          <@icon class="text-black" />
+          <@icon class="text-neutral-bolder" />
         {{else}}
           <dt
-            class="text-[11px] font-medium leading-tight text-slate-500 md:text-xs
+            class="text-[11px] font-medium leading-tight text-neutral-firm md:text-xs
               {{@labelClass}}"
           >
             {{@label}}
