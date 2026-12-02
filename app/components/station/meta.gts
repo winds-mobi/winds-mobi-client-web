@@ -81,7 +81,6 @@ export default class StationMeta extends Component<StationMetaSignature> {
                 data-test-station-provider-link
                 @href={{@station.providerUrl}}
                 @showIcon={{false}}
-                class="decoration-slate-300 underline-offset-3 transition hover:text-slate-900 hover:decoration-slate-500"
               >
                 {{@station.providerName}}
               </ExternalLink>
