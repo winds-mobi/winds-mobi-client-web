@@ -222,12 +222,7 @@ export default class HelpTemplate extends Component<HelpTemplateSignature> {
         <StationSectionCard @title={{t "help.faq.title"}}>
           {{! Several answers can be open at once; the first starts open so the
           section never reads as an empty list of headings. }}
-          <Accordion
-            @selectionMode="multiple"
-            @size="sm"
-            @headingLevel={{3}}
-            as |faq|
-          >
+          <Accordion @selectionMode="multiple" @headingLevel={{3}} as |faq|>
             <faq.Item
               @title={{t "help.faq.items.whyQuestion"}}
               @isDefaultOpen={{true}}
@@ -245,10 +240,7 @@ export default class HelpTemplate extends Component<HelpTemplateSignature> {
               data-test-help-faq-sosm
             >
               <p>{{t "help.faq.items.fixAnswer"}}</p>
-              <ExternalLink
-                class="mt-1 inline-block decoration-slate-300 underline-offset-3 hover:text-slate-900 hover:decoration-slate-500"
-                @href="https://sosm.ch/"
-              >
+              <ExternalLink class="mt-1 inline-block" @href="https://sosm.ch/">
                 sosm.ch
               </ExternalLink>
             </faq.Item>
