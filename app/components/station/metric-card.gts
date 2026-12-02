@@ -1,6 +1,7 @@
 import Component from '@glimmer/component';
 import { service } from '@ember/service';
 import type { IntlService } from 'ember-intl';
+import { Card } from 'frontile/utilities';
 import azimuthToCardinal from 'winds-mobi-client-web/helpers/azimuth-to-cardinal';
 import type { IconComponent } from 'winds-mobi-client-web/utils/icon-component';
 
@@ -29,7 +30,7 @@ export interface StationMetricCardSignature {
   Blocks: {
     default: [];
   };
-  Element: HTMLElement;
+  Element: HTMLDivElement;
 }
 
 function hasDisplayableValue(value: MetricValue) {
@@ -91,8 +92,10 @@ export default class StationMetricCard extends Component<StationMetricCardSignat
 
   <template>
     {{#if this.hasValue}}
-      <div
-        class="flex items-center justify-between gap-2 rounded-md bg-slate-50 px-2 py-1.5 text-base font-semibold ring-1 ring-slate-200/80 md:rounded-xl md:px-3 md:py-2.5 md:text-lg"
+      <Card
+        @variant="soft"
+        @density="compact"
+        class="flex items-center justify-between gap-2 px-2 py-1.5 text-base font-semibold md:px-3 md:py-2.5 md:text-lg"
         ...attributes
       >
         {{#if @icon}}
@@ -109,7 +112,7 @@ export default class StationMetricCard extends Component<StationMetricCardSignat
         <dd class="text-right leading-tight {{@valueClass}}">
           {{this.formattedValue}}
         </dd>
-      </div>
+      </Card>
     {{/if}}
   </template>
 }
