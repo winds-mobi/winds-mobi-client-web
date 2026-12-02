@@ -38,8 +38,7 @@ settings:
     description: >-
       How much of the screen the station panel takes when you open a station.
       Smaller leaves more of the map visible; larger gives the charts more room.
-      Sizes never grow past your screen, so on a phone the largest steps all
-      look nearly full-screen.
+      On a phone, each step covers a set share of the screen.
     moreMap: More map
     moreDetail: More detail
     preview: How the panel covers this screen

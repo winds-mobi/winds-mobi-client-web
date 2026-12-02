@@ -60,7 +60,11 @@ export default class SettingsStationPanelSize extends Component<SettingsStationP
     const isSidePanel = this.panelPlacement.isSidePanel;
     const viewport = isSidePanel ? window.innerWidth : window.innerHeight;
     const share =
-      (stationPanelExtent(this.settings.stationPanelSize, viewport) /
+      (stationPanelExtent(
+        this.settings.stationPanelSize,
+        viewport,
+        isSidePanel
+      ) /
         viewport) *
       100;
 
