@@ -1,4 +1,3 @@
-import Service from '@ember/service';
 import { Type } from '@warp-drive/core/types/symbols';
 import { module, test } from 'qunit';
 import {
@@ -13,6 +12,10 @@ import {
 } from '@ember/test-helpers';
 import RefreshService from 'winds-mobi-client-web/services/refresh';
 import { setupApplicationTest } from 'winds-mobi-client-web/tests/helpers';
+import {
+  setupStubbedApi,
+  stationsApi,
+} from 'winds-mobi-client-web/tests/helpers/stub-api';
 import { stubMatchMedia } from 'winds-mobi-client-web/tests/helpers/match-media';
 import { hasWebGL } from 'winds-mobi-client-web/tests/helpers/webgl';
 import type { History, Station } from 'winds-mobi-client-web/services/store';
@@ -35,19 +38,6 @@ function markerPosition(stationId: string) {
     ? { x: marker.x - map.x, y: marker.y - map.y, width: marker.width }
     : undefined;
 }
-
-type DeferredRequest = {
-  promise: Promise<{ content: { data: Station } }>;
-  resolve: (value: { content: { data: Station } }) => void;
-};
-
-type FakeStoreRequest = {
-  url?: string;
-};
-
-type MapStationPanelTestContext = TestContext & {
-  deferredSecondaryStationRequest?: DeferredRequest;
-};
 
 const PRIMARY_STATION: Station = stationFixture();
 
@@ -94,96 +84,9 @@ const HISTORY: History[] = [
   },
 ];
 
-class FakeStoreService extends Service {
-  calls: string[] = [];
-  deferredSecondaryStationRequest?: DeferredRequest;
-  private requestCache = new Map<
-    string,
-    Promise<{ content: { data: History[] | Station | Station[] } }>
-  >();
-
-  request(request: FakeStoreRequest) {
-    const url = request.url ?? '';
-    this.calls.push(url);
-
-    let cachedRequest = this.requestCache.get(url);
-
-    if (cachedRequest) {
-      return cachedRequest;
-    }
-
-    if (url.includes('/historic/')) {
-      cachedRequest = Promise.resolve({
-        content: {
-          data: HISTORY,
-        },
-      });
-      this.requestCache.set(url, cachedRequest);
-      return cachedRequest;
-    }
-
-    if (url.includes('/stations/holfuy-1804/?')) {
-      cachedRequest = Promise.resolve({
-        content: {
-          data: PRIMARY_STATION,
-        },
-      });
-      this.requestCache.set(url, cachedRequest);
-      return cachedRequest;
-    }
-
-    if (url.includes('/stations/holfuy-2222/?')) {
-      if (this.deferredSecondaryStationRequest) {
-        cachedRequest = this.deferredSecondaryStationRequest.promise;
-        this.requestCache.set(url, cachedRequest);
-        return cachedRequest;
-      }
-
-      cachedRequest = Promise.resolve({
-        content: {
-          data: SECONDARY_STATION,
-        },
-      });
-      this.requestCache.set(url, cachedRequest);
-      return cachedRequest;
-    }
-
-    if (url.includes('/stations/?')) {
-      cachedRequest = Promise.resolve({
-        content: {
-          data: [PRIMARY_STATION, SECONDARY_STATION],
-        },
-      });
-      this.requestCache.set(url, cachedRequest);
-      return cachedRequest;
-    }
-
-    cachedRequest = Promise.resolve({
-      content: {
-        data: [],
-      },
-    });
-    this.requestCache.set(url, cachedRequest);
-
-    return cachedRequest;
-  }
-}
-
 class ShortIntervalRefreshService extends RefreshService {
   refreshIntervalMs = 75;
   countdownTickMs = 10;
-}
-
-function createDeferredRequest(): DeferredRequest {
-  let resolve!: (value: { content: { data: Station } }) => void;
-
-  const promise = new Promise<{ content: { data: Station } }>(
-    (resolvePromise) => {
-      resolve = resolvePromise;
-    }
-  );
-
-  return { promise, resolve };
 }
 
 function assertCurrentRoute(
@@ -217,11 +120,13 @@ const STATION_HISTORY_REQUESTS_PER_REFRESH = 3;
 
 module('Acceptance | map station panel', function (hooks) {
   setupApplicationTest(hooks);
+  const api = setupStubbedApi(hooks);
 
-  hooks.beforeEach(function (this: MapStationPanelTestContext) {
-    this.deferredSecondaryStationRequest = undefined;
-
-    this.owner.register('service:store', FakeStoreService);
+  hooks.beforeEach(function () {
+    api.respond = stationsApi({
+      stations: [PRIMARY_STATION, SECONDARY_STATION],
+      history: HISTORY,
+    });
   });
 
   test('it deep-links the panel and map state from the URL', async function (assert) {
@@ -291,7 +196,7 @@ module('Acceptance | map station panel', function (hooks) {
       .exists('the air history chart renders');
   });
 
-  test('it zooms in to the open station when its name is clicked', async function (this: MapStationPanelTestContext, assert) {
+  test('it zooms in to the open station when its name is clicked', async function (this: TestContext, assert) {
     await visit('/map/holfuy-1804?latitude=46.67719&longitude=7.86323&zoom=8');
     await click('[data-test-station-title]');
 
@@ -302,7 +207,7 @@ module('Acceptance | map station panel', function (hooks) {
     });
   });
 
-  test('it closes from the explicit close button and preserves map query params', async function (this: MapStationPanelTestContext, assert) {
+  test('it closes from the explicit close button and preserves map query params', async function (this: TestContext, assert) {
     await visit('/map/holfuy-1804?latitude=46.67719&longitude=7.86323&zoom=13');
     await click('[data-part="header-close-button"]');
 
@@ -314,7 +219,7 @@ module('Acceptance | map station panel', function (hooks) {
     assert.dom('[data-test-station-panel]').doesNotExist();
   });
 
-  test('it stays open when the panel itself is clicked', async function (this: MapStationPanelTestContext, assert) {
+  test('it stays open when the panel itself is clicked', async function (this: TestContext, assert) {
     await visit('/map/holfuy-1804?latitude=46.67719&longitude=7.86323&zoom=13');
     await click('[data-test-station-panel]');
 
@@ -333,7 +238,7 @@ module('Acceptance | map station panel', function (hooks) {
   test.if(
     'it closes when the map itself is clicked and preserves map query params',
     webGLAvailable,
-    async function (this: MapStationPanelTestContext, assert) {
+    async function (this: TestContext, assert) {
       await visit(
         '/map/holfuy-1804?latitude=46.67719&longitude=7.86323&zoom=13'
       );
@@ -356,7 +261,7 @@ module('Acceptance | map station panel', function (hooks) {
   test.if(
     'it stays open when a map control is clicked',
     webGLAvailable,
-    async function (this: MapStationPanelTestContext, assert) {
+    async function (this: TestContext, assert) {
       await visit(
         '/map/holfuy-1804?latitude=46.67719&longitude=7.86323&zoom=13'
       );
@@ -377,7 +282,7 @@ module('Acceptance | map station panel', function (hooks) {
   test.if(
     'it switches stations when another marker is clicked, rather than closing',
     webGLAvailable,
-    async function (this: MapStationPanelTestContext, assert) {
+    async function (this: TestContext, assert) {
       await visit(
         '/map/holfuy-1804?latitude=46.67719&longitude=7.86323&zoom=13'
       );
@@ -415,15 +320,23 @@ module('Acceptance | map station panel', function (hooks) {
     assert.dom('[data-test-station-title]').hasText('Holfuy 2222');
   });
 
-  test('it keeps the panel shell mounted while the next station loads', async function (this: MapStationPanelTestContext, assert) {
+  test('it keeps the panel shell mounted while the next station loads', async function (this: TestContext, assert) {
     const router = this.owner.lookup('service:router');
-    const deferredRequest = createDeferredRequest();
-    const store = this.owner.lookup(
-      'service:store'
-    ) as unknown as FakeStoreService;
+    // Hold the second station's request open, so the test can look at the
+    // panel while it's still loading.
+    const serve = api.respond;
+    let release!: () => void;
+    const released = new Promise<void>((resolve) => {
+      release = resolve;
+    });
 
-    this.deferredSecondaryStationRequest = deferredRequest;
-    store.deferredSecondaryStationRequest = deferredRequest;
+    api.respond = async (url) => {
+      if (url.pathname.includes('/stations/holfuy-2222/')) {
+        await released;
+      }
+
+      return serve(url);
+    };
 
     await visit('/map/holfuy-1804?latitude=46.67719&longitude=7.86323&zoom=13');
     void router.transitionTo('map.station', 'holfuy-2222', {
@@ -434,23 +347,17 @@ module('Acceptance | map station panel', function (hooks) {
       },
     });
 
-    // The deferred station request isn't a test waiter, so `settled()`
-    // resolves with it still pending: the panel is mid-way through loading.
-    await settled();
+    // The held request is a test waiter, so `settled()` would wait for it;
+    // wait until it has been sent instead.
+    await waitUntil(() =>
+      api.calls.some((url) => url.includes('/stations/holfuy-2222/?'))
+    );
 
     assert.dom('[data-test-station-panel]').exists();
     assert.dom('[data-test-station-title]').doesNotExist();
     assert.dom('[data-test-station-panel-loading]').exists();
 
-    deferredRequest.resolve({
-      content: {
-        data: SECONDARY_STATION,
-      },
-    });
-
-    this.deferredSecondaryStationRequest = undefined;
-    store.deferredSecondaryStationRequest = undefined;
-
+    release();
     await settled();
 
     assert.dom('[data-test-station-title]').hasText('Holfuy 2222');
@@ -460,36 +367,34 @@ module('Acceptance | map station panel', function (hooks) {
   test.if(
     'it force refreshes map and station requests from the navbar button',
     webGLAvailable,
-    async function (this: MapStationPanelTestContext, assert) {
-      const store = this.owner.lookup(
-        'service:store'
-      ) as unknown as FakeStoreService;
-
+    async function (this: TestContext, assert) {
+      // Data older than the store's soft expiry, so a refresh refetches it.
+      api.responseAgeMs = 60 * 1000;
       await visit(
         '/map/holfuy-1804?latitude=46.67719&longitude=7.86323&zoom=13'
       );
 
-      const initialStationListRequests = countStationListRequests(store.calls);
+      const initialStationListRequests = countStationListRequests(api.calls);
       const initialStationDetailRequests = countStationDetailRequests(
-        store.calls,
+        api.calls,
         'holfuy-1804'
       );
       const initialHistoryRequests = countHistoryRequests(
-        store.calls,
+        api.calls,
         'holfuy-1804'
       );
 
       await click('[data-test-navbar-refresh]');
 
       assert.true(
-        countStationListRequests(store.calls) >= initialStationListRequests + 1
+        countStationListRequests(api.calls) >= initialStationListRequests + 1
       );
       assert.strictEqual(
-        countStationDetailRequests(store.calls, 'holfuy-1804'),
+        countStationDetailRequests(api.calls, 'holfuy-1804'),
         initialStationDetailRequests + 1
       );
       assert.strictEqual(
-        countHistoryRequests(store.calls, 'holfuy-1804'),
+        countHistoryRequests(api.calls, 'holfuy-1804'),
         initialHistoryRequests + STATION_HISTORY_REQUESTS_PER_REFRESH
       );
     }
@@ -498,45 +403,43 @@ module('Acceptance | map station panel', function (hooks) {
   test.if(
     'it auto refreshes map and station requests after the refresh interval',
     webGLAvailable,
-    async function (this: MapStationPanelTestContext, assert) {
+    async function (this: TestContext, assert) {
+      // Data older than the store's soft expiry, so a refresh refetches it.
+      api.responseAgeMs = 60 * 1000;
       this.owner.register('service:refresh', ShortIntervalRefreshService);
-
-      const store = this.owner.lookup(
-        'service:store'
-      ) as unknown as FakeStoreService;
 
       await visit(
         '/map/holfuy-1804?latitude=46.67719&longitude=7.86323&zoom=13'
       );
 
-      const initialStationListRequests = countStationListRequests(store.calls);
+      const initialStationListRequests = countStationListRequests(api.calls);
       const initialStationDetailRequests = countStationDetailRequests(
-        store.calls,
+        api.calls,
         'holfuy-1804'
       );
       const initialHistoryRequests = countHistoryRequests(
-        store.calls,
+        api.calls,
         'holfuy-1804'
       );
 
       await waitUntil(
         () =>
-          countStationListRequests(store.calls) > initialStationListRequests &&
-          countStationDetailRequests(store.calls, 'holfuy-1804') >
+          countStationListRequests(api.calls) > initialStationListRequests &&
+          countStationDetailRequests(api.calls, 'holfuy-1804') >
             initialStationDetailRequests &&
-          countHistoryRequests(store.calls, 'holfuy-1804') >
+          countHistoryRequests(api.calls, 'holfuy-1804') >
             initialHistoryRequests
       );
 
       assert.true(
-        countStationListRequests(store.calls) >= initialStationListRequests + 1
+        countStationListRequests(api.calls) >= initialStationListRequests + 1
       );
       assert.true(
-        countStationDetailRequests(store.calls, 'holfuy-1804') >=
+        countStationDetailRequests(api.calls, 'holfuy-1804') >=
           initialStationDetailRequests + 1
       );
       assert.true(
-        countHistoryRequests(store.calls, 'holfuy-1804') >=
+        countHistoryRequests(api.calls, 'holfuy-1804') >=
           initialHistoryRequests + STATION_HISTORY_REQUESTS_PER_REFRESH
       );
     }
@@ -702,7 +605,7 @@ module('Acceptance | map station panel', function (hooks) {
   test.if(
     'the selected-station ring lives on the map marker element and follows selection',
     webGLAvailable,
-    async function (this: MapStationPanelTestContext, assert) {
+    async function (this: TestContext, assert) {
       const router = this.owner.lookup('service:router');
 
       await visit(

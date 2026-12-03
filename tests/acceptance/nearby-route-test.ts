@@ -1,4 +1,3 @@
-import Service from '@ember/service';
 import { module, test } from 'qunit';
 import { click, currentURL, settled, visit } from '@ember/test-helpers';
 import { setupApplicationTest } from 'winds-mobi-client-web/tests/helpers';
@@ -6,54 +5,30 @@ import { Type } from '@warp-drive/core/types/symbols';
 import RefreshService from 'winds-mobi-client-web/services/refresh';
 import NearbyLocationService from 'winds-mobi-client-web/services/nearby-location';
 import type { History, Station } from 'winds-mobi-client-web/services/store';
-
-type FakeStoreRequest = {
-  url?: string;
-};
+import { stationFixture } from 'winds-mobi-client-web/tests/helpers/station-fixture';
+import {
+  setupStubbedApi,
+  stationsApi,
+} from 'winds-mobi-client-web/tests/helpers/stub-api';
 
 const STATION_FIXTURES: Station[] = [
-  {
-    id: 'holfuy-1804',
-    altitude: 1804,
-    latitude: 46.521,
-    longitude: 6.632,
-    isPeak: false,
-    providerName: 'Holfuy',
-    providerUrl: 'https://example.com/stations/holfuy-1804',
-    name: 'Holfuy 1804',
-    last: {
-      timestamp: 1_710_000_000_000,
-      direction: 240,
-      speed: 12,
-      gusts: 18,
-      temperature: 7,
-      humidity: 65,
-      pressure: 1012,
-      rain: 0,
-    },
-    [Type]: 'station',
-  },
-  {
+  stationFixture({ latitude: 46.521, longitude: 6.632 }),
+  stationFixture({
     id: 'holfuy-2222',
     altitude: 2222,
     latitude: 46.53,
     longitude: 6.64,
     isPeak: true,
-    providerName: 'Holfuy',
-    providerUrl: 'https://example.com/stations/holfuy-2222',
     name: 'Holfuy 2222',
     last: {
-      timestamp: 1_710_000_000_000,
       direction: 220,
       speed: 20,
       gusts: 28,
       temperature: 3,
       humidity: 58,
       pressure: 1008,
-      rain: 0,
     },
-    [Type]: 'station',
-  },
+  }),
 ];
 
 const HISTORY_FIXTURES: History[] = [
@@ -69,42 +44,6 @@ const HISTORY_FIXTURES: History[] = [
     [Type]: 'history',
   },
 ];
-
-class FakeStoreService extends Service {
-  calls: string[] = [];
-
-  request(request: FakeStoreRequest) {
-    const url = request.url ?? '';
-
-    this.calls.push(url);
-
-    if (url.includes('/historic/')) {
-      return Promise.resolve({
-        content: {
-          data: HISTORY_FIXTURES,
-        },
-      });
-    }
-
-    const singleStation = STATION_FIXTURES.find((station) =>
-      url.includes(`/stations/${station.id}/?`)
-    );
-
-    if (singleStation) {
-      return Promise.resolve({
-        content: {
-          data: singleStation,
-        },
-      });
-    }
-
-    return Promise.resolve({
-      content: {
-        data: STATION_FIXTURES,
-      },
-    });
-  }
-}
 
 class ShortIntervalRefreshService extends RefreshService {
   refreshIntervalMs = 75;
@@ -148,15 +87,16 @@ function stubGrantedPermission(nearbyLocation: NearbyLocationService) {
 
 module('Acceptance | nearby route', function (hooks) {
   setupApplicationTest(hooks);
+  const api = setupStubbedApi(hooks);
 
   hooks.beforeEach(function () {
-    this.owner.register('service:store', FakeStoreService);
+    api.respond = stationsApi({
+      stations: STATION_FIXTURES,
+      history: HISTORY_FIXTURES,
+    });
   });
 
   test('it shows the explainer and waits for the nearby location button when access is not granted yet', async function (assert) {
-    const store = this.owner.lookup(
-      'service:store'
-    ) as unknown as FakeStoreService;
     const nearbyLocation = this.owner.lookup('service:nearby-location');
 
     stubPromptPermission(nearbyLocation);
@@ -165,13 +105,10 @@ module('Acceptance | nearby route', function (hooks) {
 
     assert.dom('[data-test-nearby-location-prompt]').exists();
     assert.dom(NEARBY_LOCATION_BUTTON_SELECTOR).exists();
-    assert.strictEqual(countStationRequests(store.calls), 0);
+    assert.strictEqual(countStationRequests(api.calls), 0);
   });
 
   test('it requests location after the user uses the nearby location button and then loads nearby stations', async function (assert) {
-    const store = this.owner.lookup(
-      'service:store'
-    ) as unknown as FakeStoreService;
     const nearbyLocation = this.owner.lookup('service:nearby-location');
 
     stubPromptPermission(nearbyLocation);
@@ -189,13 +126,10 @@ module('Acceptance | nearby route', function (hooks) {
     assert.dom('[data-test-nearby-location-prompt]').doesNotExist();
     assert.dom(NEARBY_STATION_CARD_SELECTOR).exists({ count: 2 });
     assert.dom('[data-test-station-distance]').exists({ count: 2 });
-    assert.true(countStationRequests(store.calls) > 0);
+    assert.true(countStationRequests(api.calls) > 0);
   });
 
   test('it skips the button when geolocation permission is already granted', async function (assert) {
-    const store = this.owner.lookup(
-      'service:store'
-    ) as unknown as FakeStoreService;
     const nearbyLocation = this.owner.lookup('service:nearby-location');
 
     stubGrantedPermission(nearbyLocation);
@@ -205,7 +139,7 @@ module('Acceptance | nearby route', function (hooks) {
     assert.dom('[data-test-nearby-location-prompt]').doesNotExist();
     assert.dom(NEARBY_LOCATION_BUTTON_SELECTOR).doesNotExist();
     assert.dom(NEARBY_STATION_CARD_SELECTOR).exists({ count: 2 });
-    assert.true(countStationRequests(store.calls) > 0);
+    assert.true(countStationRequests(api.calls) > 0);
   });
 
   test('it opens the map zoomed to a station when its name is clicked', async function (assert) {
@@ -256,24 +190,22 @@ module('Acceptance | nearby route', function (hooks) {
   });
 
   test('it keeps the refresh button visible and refreshes nearby stations', async function (assert) {
+    // Data older than the store's soft expiry, so a refresh refetches it.
+    api.responseAgeMs = 60 * 1000;
     this.owner.register('service:refresh', ShortIntervalRefreshService);
-
-    const store = this.owner.lookup(
-      'service:store'
-    ) as unknown as FakeStoreService;
     const nearbyLocation = this.owner.lookup('service:nearby-location');
 
     stubGrantedPermission(nearbyLocation);
 
     await visit('/nearby');
 
-    const initialStationRequestCount = countStationRequests(store.calls);
+    const initialStationRequestCount = countStationRequests(api.calls);
 
     assert.dom(NEARBY_LOCATION_BUTTON_SELECTOR).doesNotExist();
     assert.dom('[data-test-navbar-refresh]').exists();
 
     await click('[data-test-navbar-refresh]');
 
-    assert.true(countStationRequests(store.calls) > initialStationRequestCount);
+    assert.true(countStationRequests(api.calls) > initialStationRequestCount);
   });
 });

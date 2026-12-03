@@ -1,4 +1,3 @@
-import Service from '@ember/service';
 import { module, test } from 'qunit';
 import {
   click,
@@ -12,42 +11,16 @@ import { hasWebGL } from 'winds-mobi-client-web/tests/helpers/webgl';
 import RefreshService from 'winds-mobi-client-web/services/refresh';
 import type { Station } from 'winds-mobi-client-web/services/store';
 import { stationFixture } from 'winds-mobi-client-web/tests/helpers/station-fixture';
+import {
+  setupStubbedApi,
+  stationsApi,
+} from 'winds-mobi-client-web/tests/helpers/stub-api';
 
 // Every test in this module waits on MapLibre's `idle` event (directly or
 // via the bounds-driven station request it feeds) — see tests/helpers/webgl.ts.
 const webGLAvailable = hasWebGL();
 
-type FakeStoreRequest = {
-  url?: string;
-};
-
 const STATION_FIXTURES: Station[] = [stationFixture()];
-
-class FakeStoreService extends Service {
-  calls: string[] = [];
-  private requestCache = new Map<
-    string,
-    Promise<{ content: { data: Station[] } }>
-  >();
-
-  request(request: FakeStoreRequest) {
-    const url = request.url ?? '';
-    this.calls.push(url);
-
-    let cachedRequest = this.requestCache.get(url);
-
-    if (!cachedRequest) {
-      cachedRequest = Promise.resolve({
-        content: {
-          data: STATION_FIXTURES,
-        },
-      });
-      this.requestCache.set(url, cachedRequest);
-    }
-
-    return cachedRequest;
-  }
-}
 
 class ShortIntervalRefreshService extends RefreshService {
   refreshIntervalMs = 75;
@@ -73,19 +46,16 @@ function assertCurrentMapUrl(
 
 module('Acceptance | map query params', function (hooks) {
   setupApplicationTest(hooks);
+  const api = setupStubbedApi(hooks);
 
   hooks.beforeEach(function () {
-    this.owner.register('service:store', FakeStoreService);
+    api.respond = stationsApi({ stations: STATION_FIXTURES });
   });
 
   test.if(
     'it uses the URL view for the initial map and station request',
     webGLAvailable,
     async function (this: TestContext, assert) {
-      const store = this.owner.lookup(
-        'service:store'
-      ) as unknown as FakeStoreService;
-
       await visit('/map?longitude=8.12345&latitude=46.54321&zoom=9.5');
 
       assertCurrentMapUrl(assert, {
@@ -94,7 +64,7 @@ module('Acceptance | map query params', function (hooks) {
         zoom: '9.5',
       });
       assert.true(
-        store.calls.some(
+        api.calls.some(
           (url) =>
             url.includes('within-pt1-lat=') &&
             url.includes('within-pt1-lon=') &&
@@ -111,20 +81,18 @@ module('Acceptance | map query params', function (hooks) {
     'it force refreshes stations from the navbar button',
     webGLAvailable,
     async function (this: TestContext, assert) {
-      const store = this.owner.lookup(
-        'service:store'
-      ) as unknown as FakeStoreService;
-
+      // Data older than the store's soft expiry, so a refresh refetches it.
+      api.responseAgeMs = 60 * 1000;
       await visit('/map?longitude=8.12345&latitude=46.54321&zoom=9.5');
 
-      const initialStationRequestCount = countStationRequests(store.calls);
+      const initialStationRequestCount = countStationRequests(api.calls);
 
       assert.dom('[data-test-navbar-refresh]').exists();
 
       await click('[data-test-navbar-refresh]');
 
       assert.strictEqual(
-        countStationRequests(store.calls),
+        countStationRequests(api.calls),
         initialStationRequestCount + 1
       );
     }
@@ -134,22 +102,20 @@ module('Acceptance | map query params', function (hooks) {
     'it auto refreshes stations after the refresh interval',
     webGLAvailable,
     async function (this: TestContext, assert) {
+      // Data older than the store's soft expiry, so a refresh refetches it.
+      api.responseAgeMs = 60 * 1000;
       this.owner.register('service:refresh', ShortIntervalRefreshService);
-
-      const store = this.owner.lookup(
-        'service:store'
-      ) as unknown as FakeStoreService;
 
       await visit('/map?longitude=8.12345&latitude=46.54321&zoom=9.5');
 
-      const initialStationRequestCount = countStationRequests(store.calls);
+      const initialStationRequestCount = countStationRequests(api.calls);
 
       await waitUntil(
-        () => countStationRequests(store.calls) > initialStationRequestCount
+        () => countStationRequests(api.calls) > initialStationRequestCount
       );
 
       assert.true(
-        countStationRequests(store.calls) >= initialStationRequestCount + 1
+        countStationRequests(api.calls) >= initialStationRequestCount + 1
       );
     }
   );
