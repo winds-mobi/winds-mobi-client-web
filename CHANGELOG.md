@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Fixed
+
+- The wind direction preview in **Settings** now follows its toggle straight away. Before, turning **Wind direction on the wind history chart** on or off left the preview chart unchanged (or half drawn) until you left Settings and came back. ([#250](https://github.com/winds-mobi/winds-mobi-client-web/issues/250))
+
 ## v0.36.0 - 2026-12-03
 
 ### Changed

@@ -1,5 +1,9 @@
 import { module, test } from 'qunit';
-import { render, type RenderingTestContext } from '@ember/test-helpers';
+import {
+  render,
+  settled,
+  type RenderingTestContext,
+} from '@ember/test-helpers';
 import { setupRenderingTest } from 'winds-mobi-client-web/tests/helpers';
 import SettingsShowcaseWindDirection from 'winds-mobi-client-web/components/settings/showcase/wind-direction';
 
@@ -40,6 +44,28 @@ module(
       const series = chart?.series.find((s) => s.name === 'Direction');
 
       assert.strictEqual(series?.data.length, 5);
+    });
+
+    // Issue #250: the preview's chart is already on screen when the setting
+    // is toggled, so the Direction series and its axis are added to (and
+    // removed from) a live chart rather than a fresh one.
+    test('it adds and removes the Direction series when the setting is toggled', async function (this: RenderingTestContext, assert) {
+      await render(<template><SettingsShowcaseWindDirection /></template>);
+
+      enableWindDirection(this);
+      await settled();
+
+      assert
+        .dom('.highcharts-markers.highcharts-windbarb-series path')
+        .exists({ count: 5 })
+        .hasAttribute('transform', /^translate\([\d.]+,/);
+
+      this.owner.lookup('service:settings').windDirectionHistoryEnabled = false;
+      await settled();
+
+      assert.dom('.highcharts-windbarb-series').doesNotExist();
+      assert.dom('.highcharts-area-series').exists();
+      assert.dom('.highcharts-spline-series').exists();
     });
   }
 );
