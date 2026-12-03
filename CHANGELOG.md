@@ -10,6 +10,7 @@
 
 - Pressing refresh right after the stations loaded now reloads them too. Before, a refresh within about 15 seconds of the last load quietly did nothing.
 - The station panel's history charts keep showing their current readings while a refresh loads, instead of briefly emptying and redrawing.
+- Turning on **Wind direction on the wind history chart** no longer blurs the wind and gust lines into 30-minute averages: they now show the same detail as with direction off, and a tap shows that moment's wind and gusts. Each direction arrow is now a real reading at its own time instead of an average of several directions, and they stay evenly spaced at every zoom level. ([#216](https://github.com/winds-mobi/winds-mobi-client-web/issues/216))
 
 ## v0.35.0 - 2026-12-02
 

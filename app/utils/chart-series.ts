@@ -42,20 +42,6 @@ export type WindbarbPoint = {
 // windbarb point with no value never draws a barb anyway (Highcharts'
 // windbarb series requires a non-negative numeric value), and there is no
 // second series' y-axis alignment to preserve a gap for.
-//
-// Deliberately no per-point `color`/tooltip-text fields here (an earlier
-// version had them): Highcharts Stock's data grouping recomputes `value`/
-// `direction` on a grouped point via windbarb's own vector-average
-// approximation, but it does *not* recompute arbitrary extra point
-// properties -- a grouped point's `color`/custom fields are silently
-// inherited from whichever single raw point happened to start that group,
-// so at any zoomed-out range the barb's rotation (correctly averaged) and
-// the label (one raw reading, wrong at every other point in the group)
-// visibly disagree. Anything derived from `value`/`direction` must be
-// (re)computed from the point Highcharts hands back at render/tooltip
-// time -- see the Direction series' `zones` and `tooltip.pointFormatter`
-// in wind/presenter.gts, which read `this.value`/`this.direction` live
-// instead of a baked-in field.
 export function buildWindbarbData<T>(
   rows: T[] | null | undefined,
   xValue: (row: T) => number,
@@ -86,4 +72,48 @@ export function buildWindbarbData<T>(
   }, new Map<number, WindbarbPoint>());
 
   return [...pointsByX.values()];
+}
+
+// How far apart direction barbs are drawn: Highcharts' own windbarb
+// spacing (its default `groupPixelWidth`).
+export const BARB_SPACING_PX = 30;
+
+const MINUTE = 60 * 1000;
+
+// The slot sizes barbs snap to. A fixed set (rather than whatever the zoom
+// level works out to) keeps the same readings barbed while panning, and while
+// zooming within one slot size.
+const BARB_SLOTS = [
+  1, 2, 5, 10, 15, 20, 30, 60, 120, 180, 240, 360, 480, 720, 1440,
+].map((minutes) => minutes * MINUTE);
+
+// The slot closest to BARB_SPACING_PX at this zoom, so barbs end up roughly
+// 20px to 45px apart.
+export function barbSlotFor(msPerPixel: number): number {
+  const target = msPerPixel * BARB_SPACING_PX;
+  const distance = (slot: number) => Math.abs(Math.log(slot / target));
+
+  return BARB_SLOTS.reduce((closest, slot) =>
+    distance(slot) < distance(closest) ? slot : closest
+  );
+}
+
+// The first reading in each `slotMs`-wide slot of time: every barb is one
+// real reading, at its own time, never an average of several.
+export function firstPerSlot(
+  points: WindbarbPoint[],
+  slotMs: number
+): WindbarbPoint[] {
+  const firstBySlot = new Map<number, WindbarbPoint>();
+
+  for (const point of points) {
+    const slot = Math.floor(point.x / slotMs);
+    const first = firstBySlot.get(slot);
+
+    if (!first || point.x < first.x) {
+      firstBySlot.set(slot, point);
+    }
+  }
+
+  return [...firstBySlot.values()];
 }
