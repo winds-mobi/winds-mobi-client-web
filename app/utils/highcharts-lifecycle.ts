@@ -29,7 +29,12 @@ export function updateChart(
   chartOptions: ChartOptions,
   seriesData: NamedSeriesOptions[] | undefined
 ): void {
-  chart.update(chartOptions, false);
+  // `oneToOne`: an axis array in the options adds or removes axes to match,
+  // instead of only updating the ones that already exist -- the wind chart
+  // gains a second y axis when the wind direction setting is turned on
+  // (issue #250). Only collections present in `chartOptions` are matched,
+  // and series aren't among them, so series are still handled below.
+  chart.update(chartOptions, false, true);
 
   if (!seriesData) {
     return;

@@ -20,6 +20,12 @@ import {
   firstPerSlot,
 } from 'winds-mobi-client-web/utils/chart-series';
 
+// Axes are matched by id when the chart updates, so turning the wind
+// direction setting on or off adds or removes the Direction axis itself rather
+// than reshaping whichever axis sits at the same index (issue #250).
+const WIND_AXIS_ID = 'wind';
+const DIRECTION_AXIS_ID = 'direction';
+
 // What the chart's `render` event reads its zoom from.
 interface RenderedChart {
   xAxis: { min?: number | null; max?: number | null; len: number }[];
@@ -99,7 +105,7 @@ export default class StationWindContent extends Component<StationWindContentSign
           valueSuffix: 'km/h',
         },
         type: 'area',
-        ...(windDirectionEnabled ? { yAxis: 1 } : {}),
+        yAxis: WIND_AXIS_ID,
         zoneAxis: 'y',
         zones: this.zones,
       },
@@ -114,7 +120,7 @@ export default class StationWindContent extends Component<StationWindContentSign
         tooltip: {
           valueSuffix: 'km/h',
         },
-        ...(windDirectionEnabled ? { yAxis: 1 } : {}),
+        yAxis: WIND_AXIS_ID,
         zoneAxis: 'y',
         zones: this.zones,
       },
@@ -131,8 +137,8 @@ export default class StationWindContent extends Component<StationWindContentSign
         name: 'Direction',
         data: direction,
         type: 'windbarb',
-        yAxis: 0,
-        // Positive, not windbarb's own default (-20): axis 0 below is
+        yAxis: DIRECTION_AXIS_ID,
+        // Positive, not windbarb's own default (-20): the Direction axis below is
         // pinned to the very top of the chart, so windbarb's usual "anchor
         // to the axis's bottom edge, then nudge up by 20px" default would
         // push the arrows up into (or past) the chart's own top margin.
@@ -172,7 +178,10 @@ export default class StationWindContent extends Component<StationWindContentSign
   get chartOptions() {
     if (!this.windDirectionEnabled) {
       return {
-        yAxis: defaultYAxis({ labels: { format: '{value:.0f} km/h' } }),
+        yAxis: defaultYAxis({
+          id: WIND_AXIS_ID,
+          labels: { format: '{value:.0f} km/h' },
+        }),
       };
     }
 
@@ -187,26 +196,30 @@ export default class StationWindContent extends Component<StationWindContentSign
         },
       },
       // Two axes, not one, but only one takes up real space: the Direction
-      // series needs its own axis (index 0) so its m/s-ish `value` field
+      // series needs its own axis (DIRECTION_AXIS_ID) so its m/s-ish `value` field
       // never feeds into the Wind/Gusts axis's km/h auto-scaling, but
       // giving it `height: '0%'` means it contributes no reserved band of
-      // its own -- the Wind/Gusts axis (index 1, what `defaultYAxis`
+      // its own -- the Wind/Gusts axis (WIND_AXIS_ID, what `defaultYAxis`
       // already returns, spanning the full height) draws underneath, so
       // the arrows overlay the top of that graph rather than sitting in a
       // separate strip above it. windbarb doesn't plot a real value
-      // against axis 0 either way (see buildWindbarbData's comment on
+      // against the Direction axis either way (see buildWindbarbData's comment on
       // `value` driving the barb's shape, not a y-position) -- it only
       // anchors to the axis's own pixel position, which `top: '0%'` pins
       // to the chart's top edge.
       yAxis: [
         {
+          id: DIRECTION_AXIS_ID,
           top: '0%',
           height: '0%',
           gridLineWidth: 0,
           title: { text: null },
           labels: { enabled: false },
         },
-        defaultYAxis({ labels: { format: '{value:.0f} km/h' } }),
+        defaultYAxis({
+          id: WIND_AXIS_ID,
+          labels: { format: '{value:.0f} km/h' },
+        }),
       ],
     };
   }

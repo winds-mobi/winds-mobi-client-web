@@ -157,6 +157,20 @@ export default class RenderHighchartsModifier extends Modifier<RenderHighchartsS
       return;
     }
 
+    // Highcharts copies each series type's default options into a chart when
+    // it builds it, so a chart built before the windbarb module loaded has no
+    // windbarb defaults and draws every barb at x = NaN. Rebuild such a chart
+    // once it needs windbarb -- the settings page's preview does, when the
+    // wind direction setting is turned on (issue #250).
+    if (
+      needsWindbarb &&
+      this.chart &&
+      !this.chart.options.plotOptions?.windbarb
+    ) {
+      this.chart.destroy();
+      this.chart = null;
+    }
+
     if (!this.chart) {
       this.chart = Highcharts[kind](element, {
         ...chartOptions,

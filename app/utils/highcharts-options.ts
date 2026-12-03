@@ -8,6 +8,7 @@ function isChartOptions(value: unknown): value is ChartOptions {
 }
 
 interface YAxisOverrides {
+  id?: string;
   labels?: { format?: string };
   opposite?: boolean;
   style?: Record<string, unknown>;
