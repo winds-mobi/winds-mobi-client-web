@@ -1,6 +1,6 @@
 import Component from '@glimmer/component';
 import { service } from '@ember/service';
-import { cached } from '@glimmer/tracking';
+import { cached, tracked } from '@glimmer/tracking';
 import type { IntlService } from 'ember-intl';
 import TimeSeries, {
   type TimeSeriesSeries,
@@ -15,6 +15,15 @@ import {
   windbarbSeriesFor,
   KM_H_PER_M_S,
 } from 'winds-mobi-client-web/utils/highcharts-options';
+import {
+  barbSlotFor,
+  firstPerSlot,
+} from 'winds-mobi-client-web/utils/chart-series';
+
+// What the chart's `render` event reads its zoom from.
+interface RenderedChart {
+  xAxis: { min?: number | null; max?: number | null; len: number }[];
+}
 
 export interface StationWindContentSignature {
   Args: {
@@ -32,6 +41,27 @@ export default class StationWindContent extends Component<StationWindContentSign
   @service declare settings: SettingsService;
 
   zones = windColourZones();
+
+  // How wide a slot of time gets one direction barb, from the chart's
+  // current zoom (see `reportZoom`). Unset until the chart first renders,
+  // which draws a barb for every reading.
+  @tracked barbSlot?: number;
+
+  // Highcharts' `render` event, after every draw: pans, zooms, resizes and
+  // data updates alike. Only a different slot size is written back.
+  reportZoom = (chart: RenderedChart) => {
+    const axis = chart.xAxis[0];
+
+    if (!axis || axis.min == null || axis.max == null || !axis.len) {
+      return;
+    }
+
+    const slot = barbSlotFor((axis.max - axis.min) / axis.len);
+
+    if (slot !== this.barbSlot) {
+      this.barbSlot = slot;
+    }
+  };
 
   // The Direction windbarb series, its dedicated axis, and the extra
   // Highcharts module it needs are all skipped entirely while this setting is
@@ -91,7 +121,10 @@ export default class StationWindContent extends Component<StationWindContentSign
     ];
 
     if (windDirectionEnabled) {
-      const direction = windbarbSeriesFor(this.args.history);
+      const readings = windbarbSeriesFor(this.args.history);
+      const direction = this.barbSlot
+        ? firstPerSlot(readings, this.barbSlot)
+        : readings;
       const intl = this.intl;
 
       series.push({
@@ -106,23 +139,17 @@ export default class StationWindContent extends Component<StationWindContentSign
         // Nudging down instead keeps them just inside the visible area,
         // with a bit of breathing room above them.
         yOffset: 18,
-        // zoneAxis/zones (not a precomputed per-point `color`) and
-        // pointFormatter (not a precomputed per-point tooltip string, not
-        // Highcharts' own default {point.value}/{point.beaufort} format)
-        // both read the point's *own* value/direction at render/tooltip
-        // time. That matters specifically for this series: at a zoomed-out
-        // range, Highcharts Stock's data grouping recomputes a grouped
-        // point's value/direction via windbarb's built-in vector-average
-        // approximation, but never recomputes arbitrary extra point
-        // properties -- a precomputed field would silently keep showing
-        // one raw reading from the group while the barb itself (correctly)
-        // shows the group's average, which is exactly the "label doesn't
-        // match the arrow" bug this replaced. `zoneAxis: 'value'`, not the
-        // default 'y': Highcharts' zone matching is a plain
-        // `point[zoneAxis]` lookup (Point#getZone), and a windbarb point
-        // has no `y` at all -- only `value`/`direction` -- so `zoneAxis:
-        // 'y'` would read `undefined` for every point and silently pin
-        // every barb to the first zone's colour regardless of speed.
+        // Thinned out by `barbSlot` instead of Highcharts' data grouping,
+        // which can only average barbs and would coarsen the Wind/Gusts lines
+        // with them: an axis groups every series by the widest
+        // `groupPixelWidth` any of them sets, grouping enabled or not, and
+        // windbarb's own default is 30px. 0 leaves the lines' width as is.
+        dataGrouping: {
+          enabled: false,
+          groupPixelWidth: 0,
+        },
+        // `zoneAxis: 'value'`: a windbarb point has a `value` and a
+        // `direction`, no `y`, and zones match on `point[zoneAxis]`.
         zoneAxis: 'value',
         zones: this.windbarbZones,
         tooltip: {
@@ -130,23 +157,9 @@ export default class StationWindContent extends Component<StationWindContentSign
             direction: number;
             series: { name: string };
           }) {
-            // Rounded, unlike a raw reading's direction elsewhere in the
-            // app (already a whole number from the API): a data-grouped
-            // point's direction is windbarb's own vector-average of every
-            // raw direction in the group, a real float
-            // (e.g. 86.28656870131857), not a station-reported integer.
-            // Also normalized to 0-359: that vector average is computed via
-            // `Math.atan2`, which returns (-180, 180], not [0, 360) -- a
-            // raw reading is always already 0-359, so this only bites a
-            // grouped point. Without normalizing, azimuthToCardinal's own
-            // `% 8` on a negative input stays negative in JS (unlike a
-            // mathematical modulo), indexing DIRECTIONS out of bounds and
-            // rendering "undefined" in the tooltip.
-            const direction = ((Math.round(this.direction) % 360) + 360) % 360;
-
             return `${this.series.name}: ${azimuthToCardinal(
-              direction
-            )} ${intl.t('format.azimuth', { azimuth: direction })}<br/>`;
+              this.direction
+            )} ${intl.t('format.azimuth', { azimuth: this.direction })}<br/>`;
           },
         },
       });
@@ -163,7 +176,16 @@ export default class StationWindContent extends Component<StationWindContentSign
       };
     }
 
+    const reportZoom = this.reportZoom;
+
     return {
+      chart: {
+        events: {
+          render(this: RenderedChart) {
+            reportZoom(this);
+          },
+        },
+      },
       // Two axes, not one, but only one takes up real space: the Direction
       // series needs its own axis (index 0) so its m/s-ish `value` field
       // never feeds into the Wind/Gusts axis's km/h auto-scaling, but

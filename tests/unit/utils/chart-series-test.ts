@@ -1,7 +1,9 @@
 import { module, test } from 'qunit';
 import {
+  barbSlotFor,
   buildTimeSeriesData,
   buildWindbarbData,
+  firstPerSlot,
 } from 'winds-mobi-client-web/utils/chart-series';
 
 module('Unit | Utility | chart-series', function () {
@@ -102,6 +104,39 @@ module('Unit | Utility | chart-series', function () {
 
     test('it tolerates missing collections', function (assert) {
       assert.deepEqual(build(undefined), []);
+    });
+  });
+
+  module('barbSlotFor', function () {
+    const MINUTE = 60 * 1000;
+
+    test('it picks the slot closest to 30px apart', function (assert) {
+      // 6h across 360px: 1 minute per pixel, so 30 minutes per barb.
+      assert.strictEqual(barbSlotFor(MINUTE), 30 * MINUTE);
+      // 1 day across 290px: 149 minutes per barb, closer to 3h than to 2h.
+      assert.strictEqual(barbSlotFor((24 * 60 * MINUTE) / 290), 180 * MINUTE);
+    });
+
+    test('it caps the slot at a day', function (assert) {
+      assert.strictEqual(barbSlotFor(1000 * MINUTE), 1440 * MINUTE);
+    });
+  });
+
+  module('firstPerSlot', function () {
+    const point = (x: number) => ({ x, value: x, direction: x });
+
+    test('it keeps the first reading of each slot, in order', function (assert) {
+      assert.deepEqual(
+        firstPerSlot([1, 4, 9, 10, 12, 25].map(point), 10),
+        [1, 10, 25].map(point)
+      );
+    });
+
+    test('it keeps every reading when the slot is finer than the data', function (assert) {
+      assert.deepEqual(
+        firstPerSlot([0, 10, 20].map(point), 5),
+        [0, 10, 20].map(point)
+      );
     });
   });
 });

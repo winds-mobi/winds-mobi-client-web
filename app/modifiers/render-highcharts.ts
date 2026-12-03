@@ -139,11 +139,9 @@ export default class RenderHighchartsModifier extends Modifier<RenderHighchartsS
     }
 
     if (needsWindbarb) {
-      // windbarb registers its own custom data-grouping approximation (a
-      // vector-average weighted by speed) into Highcharts' shared
-      // `dataGrouping.approximations` registry on load -- that registry only
-      // exists once `modules/stock` has run, already loaded above since
-      // `needsWindbarb` is only ever set on a `stockChart`.
+      // windbarb registers itself with Highcharts Stock's data grouping on
+      // load, so it needs `modules/stock` first -- already loaded above,
+      // since `needsWindbarb` is only ever set on a `stockChart`.
       await waitForPromise(import('highcharts/modules/windbarb'));
     }
 
