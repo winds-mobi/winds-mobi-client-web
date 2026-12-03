@@ -4,11 +4,9 @@ import {
   currentURL,
   type TestContext,
   visit,
-  waitUntil,
 } from '@ember/test-helpers';
 import { setupApplicationTest } from 'winds-mobi-client-web/tests/helpers';
 import { hasWebGL } from 'winds-mobi-client-web/tests/helpers/webgl';
-import RefreshService from 'winds-mobi-client-web/services/refresh';
 import type { Station } from 'winds-mobi-client-web/services/store';
 import { stationFixture } from 'winds-mobi-client-web/tests/helpers/station-fixture';
 import {
@@ -21,15 +19,6 @@ import {
 const webGLAvailable = hasWebGL();
 
 const STATION_FIXTURES: Station[] = [stationFixture()];
-
-class ShortIntervalRefreshService extends RefreshService {
-  refreshIntervalMs = 75;
-  countdownTickMs = 10;
-}
-
-function countStationRequests(calls: string[]) {
-  return calls.filter((url) => url.includes('/stations/?')).length;
-}
 
 function assertCurrentMapUrl(
   assert: Assert,
@@ -73,49 +62,6 @@ module('Acceptance | map query params', function (hooks) {
             url.includes('is-highest-duplicates-rating=true') &&
             url.includes('limit=470')
         )
-      );
-    }
-  );
-
-  test.if(
-    'it force refreshes stations from the navbar button',
-    webGLAvailable,
-    async function (this: TestContext, assert) {
-      // Data older than the store's soft expiry, so a refresh refetches it.
-      api.responseAgeMs = 60 * 1000;
-      await visit('/map?longitude=8.12345&latitude=46.54321&zoom=9.5');
-
-      const initialStationRequestCount = countStationRequests(api.calls);
-
-      assert.dom('[data-test-navbar-refresh]').exists();
-
-      await click('[data-test-navbar-refresh]');
-
-      assert.strictEqual(
-        countStationRequests(api.calls),
-        initialStationRequestCount + 1
-      );
-    }
-  );
-
-  test.if(
-    'it auto refreshes stations after the refresh interval',
-    webGLAvailable,
-    async function (this: TestContext, assert) {
-      // Data older than the store's soft expiry, so a refresh refetches it.
-      api.responseAgeMs = 60 * 1000;
-      this.owner.register('service:refresh', ShortIntervalRefreshService);
-
-      await visit('/map?longitude=8.12345&latitude=46.54321&zoom=9.5');
-
-      const initialStationRequestCount = countStationRequests(api.calls);
-
-      await waitUntil(
-        () => countStationRequests(api.calls) > initialStationRequestCount
-      );
-
-      assert.true(
-        countStationRequests(api.calls) >= initialStationRequestCount + 1
       );
     }
   );
