@@ -1,9 +1,20 @@
 import { module, test } from 'qunit';
 import { currentURL, visit } from '@ember/test-helpers';
 import { setupApplicationTest } from 'winds-mobi-client-web/tests/helpers';
+import {
+  setupStubbedApi,
+  stationsApi,
+} from 'winds-mobi-client-web/tests/helpers/stub-api';
+import { stationFixture } from 'winds-mobi-client-web/tests/helpers/station-fixture';
 
 module('Acceptance | last url', function (hooks) {
   setupApplicationTest(hooks);
+  const api = setupStubbedApi(hooks);
+
+  hooks.beforeEach(function () {
+    // Help shows a live station.
+    api.respond = stationsApi({ stations: [stationFixture()] });
+  });
 
   test('it remembers the URL the app shows', async function (assert) {
     const storage = this.owner.lookup('service:tracked-local-storage');

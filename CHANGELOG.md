@@ -1,5 +1,16 @@
 # Changelog
 
+## Unreleased
+
+### Changed
+
+- Everything on screen now refreshes together. Panning the map, opening a station or pressing refresh restarts the countdown and reloads the map, the open station and its charts, Nearby, Favourites and Hidden together, so nothing on screen is older than the countdown suggests.
+
+### Fixed
+
+- Pressing refresh right after the stations loaded now reloads them too. Before, a refresh within about 15 seconds of the last load quietly did nothing.
+- The station panel's history charts keep showing their current readings while a refresh loads, instead of briefly emptying and redrawing.
+
 ## v0.35.0 - 2026-12-02
 
 ### Added

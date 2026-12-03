@@ -1,6 +1,15 @@
+import type { TestContext } from '@ember/test-helpers';
+import RefreshService from 'winds-mobi-client-web/services/refresh';
 import type { History, Station } from 'winds-mobi-client-web/services/store';
 
 const API_URL = 'https://winds.mobi/api/';
+
+// `settled()` waits for an open refresh cycle to close (see
+// app/services/refresh.ts), so every fetch through the stubbed API would hold
+// a test for the full grace window; a short one keeps that wait short.
+export class ShortGraceRefreshService extends RefreshService {
+  cycleGraceMs = 20;
+}
 
 // An error status for the stubbed API to answer with instead of a payload.
 class ApiError {
@@ -21,11 +30,6 @@ export interface StubbedApi {
   // network land here: the real store answers cache hits itself.
   calls: string[];
   respond: Responder;
-  // How old each response is when it arrives, by its `date` header. The store
-  // answers a refresh from its cache while the data is fresh (see
-  // `apiCacheSoftExpires` in app/services/store.ts), so tests that expect a
-  // refresh to reach the network serve data older than that.
-  responseAgeMs: number;
 }
 
 // The raw API payload the station handler turns back into `station`, so tests
@@ -126,14 +130,13 @@ export function setupStubbedApi(hooks: NestedHooks): StubbedApi {
   const api: StubbedApi = {
     calls: [],
     respond: defaultResponse,
-    responseAgeMs: 0,
   };
   let originalFetch: typeof window.fetch;
 
-  hooks.beforeEach(function () {
+  hooks.beforeEach(function (this: TestContext) {
+    this.owner.register('service:refresh', ShortGraceRefreshService);
     api.calls = [];
     api.respond = defaultResponse;
-    api.responseAgeMs = 0;
     originalFetch = window.fetch.bind(window);
 
     window.fetch = async (input, init) => {
@@ -148,7 +151,7 @@ export function setupStubbedApi(hooks: NestedHooks): StubbedApi {
       const body = await api.respond(new URL(url));
       const headers = {
         'content-type': 'application/json',
-        date: new Date(Date.now() - api.responseAgeMs).toUTCString(),
+        date: new Date().toUTCString(),
       };
 
       if (body instanceof ApiError) {
