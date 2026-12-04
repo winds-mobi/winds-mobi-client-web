@@ -29,7 +29,8 @@
     "test:ember": "EMBROIDER_WORKING_DIRECTORY=node_modules/.embroider-test vite build --mode test && ember test --path dist",
     "test:ember:dev": "testem ci --file testem-dev.js",
     "test:ember:dev:server": "testem --file testem-dev.js",
-    "generate-pwa-assets": "pwa-assets-generator"
+    "generate-pwa-assets": "pwa-assets-generator",
+    "screenshots": "node scripts/screenshots.mjs"
   },
   "devDependencies": {
     "@babel/core": "^7.29.13",
