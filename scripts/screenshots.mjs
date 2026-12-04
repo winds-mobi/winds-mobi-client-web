@@ -42,7 +42,8 @@ const SETTLE_MS = Number(process.env.SETTLE_MS ?? 9000);
 // Interlaken city centre (Höheweg, by the Höhematte).
 const HERE = { latitude: 46.6863, longitude: 7.8632 };
 const STATION_ID = 'holfuy-1804'; // Höhematte
-const MAP_VIEW = `latitude=${HERE.latitude}&longitude=${HERE.longitude}&zoom=12`;
+// Zoomed out far enough to show the arrows around the lakes and valleys.
+const MAP_VIEW = `latitude=${HERE.latitude}&longitude=${HERE.longitude}&zoom=10`;
 
 const PHONE = { width: 390, height: 844, deviceScaleFactor: 3 };
 const IPHONE_UA =
