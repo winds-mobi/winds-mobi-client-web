@@ -2,7 +2,7 @@
 // Regenerates docs/screenshots/winds-mobi-mobile.png: three phone-framed
 // screenshots of winds.mobi side by side, in one image.
 //
-//   1. the map around Interlaken, with "you are here" in the city centre
+//   1. the map around Interlaken, with "you are here" on the Harder Kulm
 //   2. the Höhematte station panel at full size
 //   3. the Nearby page with compact cards
 //
@@ -39,8 +39,8 @@ const OUT = resolve(
 );
 const SETTLE_MS = Number(process.env.SETTLE_MS ?? 9000);
 
-// Interlaken city centre (Höheweg, by the Höhematte).
-const HERE = { latitude: 46.6863, longitude: 7.8632 };
+// The Harder Kulm restaurant, above Interlaken.
+const HERE = { latitude: 46.6967, longitude: 7.8514 };
 const STATION_ID = 'holfuy-1804'; // Höhematte
 // Zoomed out far enough to show the arrows around the lakes and valleys.
 const MAP_VIEW = `latitude=${HERE.latitude}&longitude=${HERE.longitude}&zoom=10`;
