@@ -158,6 +158,66 @@ help:
       windHistoryDescription: Wind speed and gusts over time, with small arrows along the top showing which way the gusts were blowing — coloured the same as the map markers.
       airHistoryTitle: Air history
       airHistoryDescription: Temperature, humidity, and rain over time.
+  arrows:
+    title: Map arrows
+    description: >-
+      Each station on the map is drawn as one arrow, and every style shows the
+      same reading. Pick yours in
+    turnOffIn: Turn off in
+    common:
+      direction: >-
+        Arrows point where the wind blows to. A wind from the south-west points
+        north-east.
+      colour: >-
+        The colour is the average wind speed, on the colour scale below.
+      stale: A grey arrow means the station hasn't reported for over a day.
+      size: >-
+        Arrows get smaller as you zoom out, and as their reading gets older
+        when this is on:
+    styles:
+      modern: The default.
+      classic: The original winds.mobi arrows.
+      barbs: >-
+        The weather-map symbol. The line runs from the station towards where the
+        wind comes from, and its feathers count the average wind in knots
+        (1 knot ≈ 1.85 km/h), rounded to the nearest 5 knots.
+    samples:
+      station:
+        title: Station
+        modern: A round centre. Its hole sits on the station's location.
+        classic: A ring around the shaft. Its hole sits on the station's location.
+        barbs: A circle on the station's location.
+      peak:
+        title: Mountain station
+        modern: A triangle-shaped body instead of the round centre. Usually a take-off site.
+        classic: A triangle around the hole instead of the ring. Usually a take-off site.
+        barbs: A triangle instead of the circle. Usually a take-off site.
+      gusts:
+        title: Strong gusts
+        modern: >-
+          A filled centre: its colour is the gusts, which reach a stronger colour
+          than the average wind.
+        classic: >-
+          A filled centre: its colour is the gusts, which reach a stronger colour
+          than the average wind.
+        barbs: >-
+          The station symbol takes the gusts' colour when they reach a stronger
+          colour than the average wind.
+      calm:
+        title: Calm, under 5 km/h
+        description: A bare line, still showing the direction.
+      halfBarb:
+        title: 5 knots ≈ 9 km/h
+        description: A short feather.
+      fullBarb:
+        title: 10 knots ≈ 19 km/h
+        description: A long feather.
+      mixedBarbs:
+        title: 25 knots ≈ 46 km/h
+        description: Feathers add up, two long and one short.
+      pennant:
+        title: 50 knots ≈ 93 km/h
+        description: A triangular flag.
   colors:
     title: Map marker colours
     description: The same colour scale marks wind speed and gusts on map markers, the last-hour rose, and history charts.

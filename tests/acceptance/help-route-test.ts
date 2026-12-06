@@ -36,6 +36,32 @@ module('Acceptance | help route', function (hooks) {
     });
   });
 
+  test('it explains the map arrows for every arrow style', async function (assert) {
+    await visit('/help');
+
+    assert.dom('[data-test-help-arrow-legend]').exists();
+    assert.dom('[data-test-help-arrow-style="modern"]').includesText('Modern');
+    assert
+      .dom('[data-test-help-arrow-style="classic"]')
+      .includesText('Classic');
+    assert
+      .dom('[data-test-help-arrow-style="barbs"]')
+      .includesText('10 knots ≈ 19 km/h');
+  });
+
+  test('its mentions of Settings link to the Settings page', async function (assert) {
+    await visit('/help');
+
+    assert
+      .dom('[data-test-help-settings-link]')
+      .exists({ count: 6 })
+      .hasAttribute('href', '/settings');
+
+    await click('[data-test-help-settings-link]');
+
+    assert.strictEqual(currentURL(), '/settings');
+  });
+
   test('it shows the help page and live station example', async function (assert) {
     await visit('/help');
 

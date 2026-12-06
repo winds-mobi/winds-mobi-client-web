@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Added
+
+- **Help** now explains the map arrows for every **Arrow style**: which way they point, what the colour, the mountain-station triangle and the filled gusts centre mean, and, for wind barbs, what each feather counts in knots and km/h. Every mention of **Settings** in Help now links straight to it.
+
 ## v0.36.1 - 2026-12-03
 
 ### Fixed
