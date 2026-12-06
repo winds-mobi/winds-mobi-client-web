@@ -4,8 +4,7 @@ import { pageTitle } from 'ember-page-title';
 import { t } from 'ember-intl';
 import { Accordion } from 'frontile/disclosure';
 import { ExternalLink } from 'frontile/navigation';
-import HelpArrowLegend from 'winds-mobi-client-web/components/help/arrow-legend';
-import HelpSettingsLink from 'winds-mobi-client-web/components/help/settings-link';
+import HelpArrowPlayground from 'winds-mobi-client-web/components/help/arrow-playground';
 import HelpChangelog from 'winds-mobi-client-web/components/help/changelog';
 import HelpLiveStation from 'winds-mobi-client-web/components/help/live-station';
 import MapLegend from 'winds-mobi-client-web/components/map/legend';
@@ -146,12 +145,11 @@ export default class HelpTemplate extends Component<HelpTemplateSignature> {
         </div>
 
         <StationSectionCard @title={{t "help.arrows.title"}}>
-          <div class="grid gap-4">
+          <div class="grid grid-cols-1 gap-4">
             <p class="max-w-3xl text-sm leading-6 text-neutral-firm">
               {{t "help.arrows.description"}}
-              <HelpSettingsLink @setting="settings.arrowStyle.label" />.
             </p>
-            <HelpArrowLegend />
+            <HelpArrowPlayground />
           </div>
         </StationSectionCard>
 

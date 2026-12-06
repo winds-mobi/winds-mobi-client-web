@@ -36,30 +36,60 @@ module('Acceptance | help route', function (hooks) {
     });
   });
 
-  test('it explains the map arrows for every arrow style', async function (assert) {
+  test('its arrow playground explains the arrow it draws', async function (assert) {
     await visit('/help');
 
-    assert.dom('[data-test-help-arrow-legend]').exists();
-    assert.dom('[data-test-help-arrow-style="modern"]').includesText('Modern');
+    assert.dom('[data-test-playground-arrow]').exists();
     assert
-      .dom('[data-test-help-arrow-style="classic"]')
-      .includesText('Classic');
+      .dom('[data-test-playground-explain="direction"]')
+      .includesText('comes from the SW (225°), so the arrow points NE');
     assert
-      .dom('[data-test-help-arrow-style="barbs"]')
-      .includesText('10 knots ≈ 19 km/h');
+      .dom('[data-test-playground-explain="shape"]')
+      .includesText('Its round centre means a flat-ground station');
+
+    await click('[data-test-playground="peak"]');
+
+    assert
+      .dom('[data-test-playground-explain="shape"]')
+      .includesText('Its triangle-shaped body means a mountain station');
+
+    await click('[data-test-playground-style="barbs"]');
+
+    assert
+      .dom('[data-test-playground-explain="shape"]')
+      .includesText('meteorological wind barb');
+    assert
+      .dom('[data-test-playground-explain="feathers"]')
+      .includesText('rounded to the nearest 5, here 10');
   });
 
-  test('its mentions of Settings link to the Settings page', async function (assert) {
+  test('its arrow playground disables a slider while its setting is off', async function (assert) {
+    await visit('/help');
+
+    assert.dom('[data-test-playground="gusts"]').isNotDisabled();
+    assert.dom('[data-test-playground="age"]').isNotDisabled();
+
+    await click('[data-test-playground="highlightGusts"]');
+    await click('[data-test-playground="shrinkOldData"]');
+
+    assert.dom('[data-test-playground="gusts"]').isDisabled();
+    assert.dom('[data-test-playground="age"]').isDisabled();
+    assert
+      .dom('[data-test-playground-explain="gusts"]')
+      .includesText('Highlighting gusts is off');
+  });
+
+  test('its mentions of Settings link to that setting', async function (assert) {
     await visit('/help');
 
     assert
-      .dom('[data-test-help-settings-link]')
-      .exists({ count: 6 })
-      .hasAttribute('href', '/settings');
+      .dom('[data-test-help-settings-link="showGustsOutline"]')
+      .hasText('Settings')
+      .hasAttribute('href', '/settings?section=showGustsOutline');
 
-    await click('[data-test-help-settings-link]');
+    await click('[data-test-help-settings-link="showGustsOutline"]');
 
-    assert.strictEqual(currentURL(), '/settings');
+    assert.strictEqual(currentURL(), '/settings?section=showGustsOutline');
   });
 
   test('it shows the help page and live station example', async function (assert) {

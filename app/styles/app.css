@@ -54,6 +54,22 @@
   --color-fresh-7: rgb(147 130 127);
   --color-fresh-8: rgb(148 147 156);
   --color-fresh-9: rgb(148 163 184);
+
+  /* A setting card linked to from elsewhere (see app/modifiers/reveal-setting.ts)
+     pulses a primary-coloured ring twice, then settles. */
+  --animate-setting-glow: setting-glow 1.2s ease-in-out 2;
+
+  @keyframes setting-glow {
+    0%,
+    100% {
+      box-shadow: 0 0 0 0 transparent;
+    }
+    50% {
+      box-shadow:
+        0 0 0 3px var(--color-primary),
+        0 0 24px 4px color-mix(in srgb, var(--color-primary) 45%, transparent);
+    }
+  }
 }
 
 /* stylelint-enable */

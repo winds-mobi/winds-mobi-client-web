@@ -51,6 +51,21 @@ module('Acceptance | settings route', function (hooks) {
     );
   });
 
+  test('a linked setting is highlighted, and only while it is linked', async function (assert) {
+    await visit('/settings?section=shrinkOldData');
+
+    assert
+      .dom('.animate-setting-glow [data-test-setting="shrinkOldData"]')
+      .exists();
+    assert.dom('.animate-setting-glow').exists({ count: 1 });
+
+    await visit('/favorites');
+    await click('[data-test-navbar-link="settings"]');
+
+    assert.strictEqual(currentURL(), '/settings');
+    assert.dom('.animate-setting-glow').doesNotExist();
+  });
+
   test('toggling a preference persists it to local storage', async function (assert) {
     await visit('/settings');
 
