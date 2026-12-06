@@ -1,8 +1,10 @@
 import Component from '@glimmer/component';
+import { LinkTo } from '@ember/routing';
 import { pageTitle } from 'ember-page-title';
 import { t } from 'ember-intl';
 import { Accordion } from 'frontile/disclosure';
 import { ExternalLink } from 'frontile/navigation';
+import HelpArrowPlayground from 'winds-mobi-client-web/components/help/arrow-playground';
 import HelpChangelog from 'winds-mobi-client-web/components/help/changelog';
 import HelpLiveStation from 'winds-mobi-client-web/components/help/live-station';
 import MapLegend from 'winds-mobi-client-web/components/map/legend';
@@ -71,9 +73,13 @@ export default class HelpTemplate extends Component<HelpTemplateSignature> {
                 <dd class="mt-1">{{t "help.sections.favoritesDescription"}}</dd>
               </Card>
               <Card @variant="soft" @density="compact">
-                <dt class="font-semibold text-neutral-bolder">{{t
-                    "navigation.settings"
-                  }}</dt>
+                <dt class="font-semibold text-neutral-bolder">
+                  <LinkTo
+                    @route="settings"
+                    class="underline underline-offset-2"
+                    data-test-help-settings-link
+                  >{{t "navigation.settings"}}</LinkTo>
+                </dt>
                 <dd class="mt-1">{{t "help.sections.settingsDescription"}}</dd>
               </Card>
             </dl>
@@ -137,6 +143,15 @@ export default class HelpTemplate extends Component<HelpTemplateSignature> {
             </dl>
           </StationSectionCard>
         </div>
+
+        <StationSectionCard @title={{t "help.arrows.title"}}>
+          <div class="grid grid-cols-1 gap-4">
+            <p class="max-w-3xl text-sm leading-6 text-neutral-firm">
+              {{t "help.arrows.description"}}
+            </p>
+            <HelpArrowPlayground />
+          </div>
+        </StationSectionCard>
 
         <div class="grid gap-6 lg:grid-cols-3">
           <StationSectionCard @title={{t "help.colors.title"}}>

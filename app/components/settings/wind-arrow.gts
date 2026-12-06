@@ -16,6 +16,9 @@ export interface SettingsWindArrowSignature {
     // When true, and the gusts fall in a different wind band than the average,
     // the hub is recoloured with the gusts colour — mirroring the on-map marker.
     showGusts: boolean;
+    // When the reading was taken (epoch ms), so one older than a day is drawn
+    // grey like on the map. Defaults to now.
+    timestamp?: number;
     // Whole-arrow scale, mirroring the on-map age shrink. Defaults to full size.
     scale?: number;
     // A mountain (peak) station, drawn with the style's peak shape.
@@ -30,7 +33,7 @@ export interface SettingsWindArrowSignature {
 // Presentational copy of the on-map station arrow, used for the Settings
 // previews and the compact cards. It mirrors [map/station-marker.gts] through
 // the same drawing (utils/arrow-style.ts) in the visitor's Arrow style. The
-// reading is never stale-greyed (colours are computed as of now).
+// reading counts as fresh unless `@timestamp` says otherwise.
 export default class SettingsWindArrow extends Component<SettingsWindArrowSignature> {
   @service declare settings: SettingsService;
 
@@ -44,12 +47,16 @@ export default class SettingsWindArrow extends Component<SettingsWindArrowSignat
     });
   }
 
+  get timestamp() {
+    return this.args.timestamp ?? Date.now();
+  }
+
   get markerColor() {
-    return colourForWindReading(this.args.speed, Date.now());
+    return colourForWindReading(this.args.speed, this.timestamp);
   }
 
   get gustsColor() {
-    return colourForWindReading(this.args.gusts, Date.now());
+    return colourForWindReading(this.args.gusts, this.timestamp);
   }
 
   get showGustsHub() {

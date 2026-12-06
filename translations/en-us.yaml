@@ -158,6 +158,100 @@ help:
       windHistoryDescription: Wind speed and gusts over time, with small arrows along the top showing which way the gusts were blowing — coloured the same as the map markers.
       airHistoryTitle: Air history
       airHistoryDescription: Temperature, humidity, and rain over time.
+  arrows:
+    title: Map arrows
+    description: >-
+      Each station on the map is drawn as one arrow. Play with the reading and
+      the settings below, and the legend explains what the arrow shows. Nothing
+      here changes your own settings.
+    playground:
+      setIn: Set it in
+      controls:
+        direction: Wind from
+        speed: Average wind
+        gusts: Gusts
+        age: Reading age
+        peak: Mountain station
+      age:
+        now: Just now
+        minutes: '{minutes} min ago'
+        hours: '{hours, plural, one {# hour} other {# hours}} ago'
+        stale: Over a day ago
+      legend:
+        direction: Direction
+        colour: Colour
+        shape: Shape
+        gusts: Gusts
+        feathers: Feathers
+        size: Size
+      feathers:
+        pennants: '{count, plural, one {a flag} other {# flags}}'
+        barbs: '{count, plural, one {a long feather} other {# long feathers}}'
+        half: a short feather
+        none: a bare line
+      explain:
+        direction:
+          arrows: >-
+            The wind comes from the {from} ({degrees}°), so the arrow points
+            {to}: where the wind blows to.
+          barbs: >-
+            The wind comes from the {from} ({degrees}°). The line runs from the
+            station towards the {from}: where the wind comes from.
+        colour:
+          fresh: >-
+            The average wind, {speed} km/h, on the colour scale below.
+          stale: >-
+            Grey: the station hasn't reported for over a day, so don't trust
+            its reading.
+        station:
+          modern: >-
+            A chubby arrow with rounded corners. Its round centre means a
+            flat-ground station: the ground around it is fairly level, like in a valley, on a plain or by a lake.
+          classic: >-
+            A thin arrow with square, sharp edges. Its ring means a flat-ground
+            station: the ground around it is fairly level, like in a valley, on a plain or by a lake.
+          barbs: >-
+            A meteorological wind barb, as on weather maps. Its circle means a
+            flat-ground station: the ground around it is fairly level, like in a valley, on a plain or by a lake.
+        peak:
+          modern: >-
+            A chubby arrow with rounded corners. Its triangle-shaped body means a
+            mountain station: within 500 m the ground drops away more steeply than a glide ratio of 6, like on a summit, ridge or steep slope.
+          classic: >-
+            A thin arrow with square, sharp edges. Its triangle means a mountain
+            station: within 500 m the ground drops away more steeply than a glide ratio of 6, like on a summit, ridge or steep slope.
+          barbs: >-
+            A meteorological wind barb, as on weather maps. Its triangle means a
+            mountain station: within 500 m the ground drops away more steeply than a glide ratio of 6, like on a summit, ridge or steep slope.
+        gusts:
+          off: Highlighting gusts is off, so the centre never shows them.
+          offBarbs: >-
+            Highlighting gusts is off, so the station symbol never shows them.
+          stale: The reading is too old to highlight its gusts.
+          staleBarbs: The reading is too old to highlight its gusts.
+          same: >-
+            Gusts of {gusts} km/h are the same colour as the average wind, so the
+            centre stays empty.
+          sameBarbs: >-
+            Gusts of {gusts} km/h are the same colour as the average wind, so the
+            station symbol keeps the wind's colour.
+          filled: >-
+            Gusts of {gusts} km/h reach a stronger colour than the average wind,
+            so they fill the centre.
+          filledBarbs: >-
+            Gusts of {gusts} km/h reach a stronger colour than the average wind,
+            so the station symbol takes their colour.
+        feathers: >-
+          {speed} km/h is {knots} knots. Barbs count knots rounded to the nearest
+          5, here {rounded}: {feathers}. A flag is 50 knots (≈ 93 km/h), a long
+          feather 10 (≈ 19 km/h) and a short one 5 (≈ 9 km/h).
+        size:
+          off: Shrinking old arrows is off, so it's drawn full size at any age.
+          fresh: A fresh reading, drawn full size.
+          shrunk: >-
+            An older reading, drawn at {percent}% of full size. Arrows shrink
+            over the first 30 minutes, down to half size.
+          zoom: Arrows on the map also get smaller as you zoom out.
   colors:
     title: Map marker colours
     description: The same colour scale marks wind speed and gusts on map markers, the last-hour rose, and history charts.

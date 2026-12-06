@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+### Added
+
+- **Help** now explains the map arrows with an arrow you can play with: pick an **Arrow style**, turn the wind, change the speed, gusts and reading age, and switch between a flat-ground and a mountain station, and a legend beside it explains what the arrow shows. For wind barbs it counts the feathers in knots and km/h. Nothing you change there touches your own settings. ([#253](https://github.com/winds-mobi/winds-mobi-client-web/issues/253))
+- Every mention of **Settings** in Help now links straight to that setting: **Settings** opens scrolled to it and briefly highlights it. ([#253](https://github.com/winds-mobi/winds-mobi-client-web/issues/253))
+
 ## v0.36.1 - 2026-12-03
 
 ### Fixed

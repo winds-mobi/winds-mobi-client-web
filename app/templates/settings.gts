@@ -1,6 +1,8 @@
 import Component from '@glimmer/component';
 import { service } from '@ember/service';
 import { pageTitle } from 'ember-page-title';
+import type SettingsController from 'winds-mobi-client-web/controllers/settings';
+import revealSetting from 'winds-mobi-client-web/modifiers/reveal-setting';
 import { t } from 'ember-intl';
 import { Alert } from 'frontile/status';
 import { Divider } from 'frontile/utilities';
@@ -26,6 +28,7 @@ import {
 interface SettingsTemplateSignature {
   Args: {
     model: unknown;
+    controller: SettingsController;
   };
 }
 
@@ -58,6 +61,7 @@ export default class SettingsTemplate extends Component<SettingsTemplateSignatur
         <div class="grid gap-3 sm:gap-4">
           <StationSectionCard
             @title={{t "settings.colorScheme.label"}}
+            {{revealSetting @controller.section "colorScheme"}}
             @titleClass="sr-only"
           >
             <SettingsColorScheme />
@@ -65,6 +69,7 @@ export default class SettingsTemplate extends Component<SettingsTemplateSignatur
 
           <StationSectionCard
             @title={{t "settings.stationPanelSize.label"}}
+            {{revealSetting @controller.section "stationPanelSize"}}
             @titleClass="sr-only"
           >
             <SettingsStationPanelSize />
@@ -72,6 +77,7 @@ export default class SettingsTemplate extends Component<SettingsTemplateSignatur
 
           <StationSectionCard
             @title={{t "settings.arrowSize.label"}}
+            {{revealSetting @controller.section "arrowSize"}}
             @titleClass="sr-only"
           >
             <SettingsArrowSize />
@@ -79,6 +85,7 @@ export default class SettingsTemplate extends Component<SettingsTemplateSignatur
 
           <StationSectionCard
             @title={{t "settings.arrowStyle.label"}}
+            {{revealSetting @controller.section "arrowStyle"}}
             @titleClass="sr-only"
           >
             <SettingsArrowStyle />
@@ -86,6 +93,7 @@ export default class SettingsTemplate extends Component<SettingsTemplateSignatur
 
           <StationSectionCard
             @title={{t "settings.faviconFollowsStation.label"}}
+            {{revealSetting @controller.section "faviconFollowsStation"}}
             @titleClass="sr-only"
           >
             <SettingsRow
@@ -100,6 +108,7 @@ export default class SettingsTemplate extends Component<SettingsTemplateSignatur
 
           <StationSectionCard
             @title={{t "settings.showGustsOutline.label"}}
+            {{revealSetting @controller.section "showGustsOutline"}}
             @titleClass="sr-only"
           >
             <SettingsRow @settings={{this.settings}} @name="showGustsOutline">
@@ -111,6 +120,7 @@ export default class SettingsTemplate extends Component<SettingsTemplateSignatur
 
           <StationSectionCard
             @title={{t "settings.shrinkOldData.label"}}
+            {{revealSetting @controller.section "shrinkOldData"}}
             @titleClass="sr-only"
           >
             <SettingsRow @settings={{this.settings}} @name="shrinkOldData">
@@ -122,6 +132,7 @@ export default class SettingsTemplate extends Component<SettingsTemplateSignatur
 
           <StationSectionCard
             @title={{t "settings.nearbyCompactList.label"}}
+            {{revealSetting @controller.section "nearbyCompactList"}}
             @titleClass="sr-only"
           >
             <SettingsRow @settings={{this.settings}} @name="nearbyCompactList">
@@ -133,6 +144,7 @@ export default class SettingsTemplate extends Component<SettingsTemplateSignatur
 
           <StationSectionCard
             @title={{t "settings.favoritesCompactList.label"}}
+            {{revealSetting @controller.section "favoritesCompactList"}}
             @titleClass="sr-only"
           >
             <SettingsRow
@@ -147,6 +159,7 @@ export default class SettingsTemplate extends Component<SettingsTemplateSignatur
 
           <StationSectionCard
             @title={{t "settings.useIconLabels.label"}}
+            {{revealSetting @controller.section "useIconLabels"}}
             @titleClass="sr-only"
           >
             <SettingsRow @settings={{this.settings}} @name="useIconLabels">
@@ -158,6 +171,7 @@ export default class SettingsTemplate extends Component<SettingsTemplateSignatur
 
           <StationSectionCard
             @title={{t "settings.windDirectionHistoryEnabled.label"}}
+            {{revealSetting @controller.section "windDirectionHistoryEnabled"}}
             @titleClass="sr-only"
           >
             <SettingsRow
@@ -176,6 +190,7 @@ export default class SettingsTemplate extends Component<SettingsTemplateSignatur
             a separate top-level StationSectionCard. }}
           <StationSectionCard
             @title={{t "settings.betaFeaturesEnabled.groupLabel"}}
+            {{revealSetting @controller.section "betaFeaturesEnabled"}}
             @titleClass="sr-only"
           >
             <div class="flex flex-col gap-3">
