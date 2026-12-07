@@ -11,8 +11,8 @@
 export const THEMES = {
   light: { mode: 'light' },
   dark: { mode: 'dark' },
-  'eighties-light': { mode: 'light', className: 'eighties-light' },
-  'eighties-dark': { mode: 'dark', className: 'eighties-dark' },
+  eighties: { mode: 'dark', className: 'eighties' },
+  retro: { mode: 'light', className: 'retro' },
 } as const satisfies Record<
   string,
   { mode: 'light' | 'dark'; className?: string }
@@ -24,8 +24,8 @@ export type Theme = keyof typeof THEMES;
 export const THEME_NAMES = [
   'light',
   'dark',
-  'eighties-light',
-  'eighties-dark',
+  'eighties',
+  'retro',
 ] as const satisfies readonly Theme[];
 
 export const DEFAULT_LIGHT_THEME: Theme = 'light';

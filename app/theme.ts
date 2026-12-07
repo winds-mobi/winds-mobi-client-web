@@ -11,7 +11,7 @@ const components = useStyles();
 // `var(--fill-active, none)`, or the very Frontile token it stands in for (a
 // font with no fallback inherits, as stock). Light and Dark set none of them,
 // so they look exactly as stock; a look only sets variables (see
-// app/styles/themes/eighties.css). No component knows any look by name.
+// app/styles/themes/). No component knows any look by name.
 // Every field's overrides. A look can give the field an edge and ink of its
 // own. The icons either side of it (the search's binoculars, a select's
 // chevrons) are `neutral-firm`, like the app's other small icons, rather
@@ -35,7 +35,8 @@ registerCustomStyles({
   }),
 
   // A solid button can be filled with a gradient and glow, an outline one
-  // can glow, and any button's lettering can be uppercase.
+  // can have a fill of its own (stock: none) and glow, and any button's
+  // lettering can be uppercase.
   button: tv({
     extend: components.button,
     base: '[text-transform:var(--control-case,none)]',
@@ -43,7 +44,8 @@ registerCustomStyles({
       variant: {
         solid:
           'bg-[image:var(--fill-accent,none)] [filter:var(--glow-active,none)]',
-        outline: '[filter:var(--glow-control,none)]',
+        outline:
+          'bg-[var(--control-fill,transparent)] [filter:var(--glow-control,none)]',
       },
     },
   }),
@@ -80,14 +82,16 @@ registerCustomStyles({
   }),
 
   // A resting outline card (every section card) can have an edge of its
-  // own; Frontile's stock one is `border-neutral-muted`.
+  // own (Frontile's stock one is `border-neutral-muted`) and a shadow that
+  // lifts it off the page.
   card: tv({
     extend: components.card,
     compoundVariants: [
       {
         variant: 'outline',
         isSelected: false,
-        class: 'border-[color:var(--card-edge,var(--color-neutral-muted))]',
+        class:
+          'border-[color:var(--card-edge,var(--color-neutral-muted))] [filter:var(--card-lift,none)]',
       },
     ],
   }),

@@ -1,6 +1,6 @@
 import { frontile } from '@frontile/theme/plugin';
 
-// One neon colour as Frontile's levels for the 80s looks: fills from faint
+// One neon colour as Frontile's levels for the 80s look: fills from faint
 // to pressed, then the inks that stay legible on the night sky.
 const neon = (fill, [subtle, muted, mild, firm, strong, bolder]) => ({
   subtle,
@@ -17,8 +17,8 @@ const neon = (fill, [subtle, muted, mild, firm, strong, bolder]) => ({
 // dark themes. Frontile writes each theme's colours as CSS variables on that
 // theme's class (light is also the default, on :root) and registers them as
 // Tailwind colours, so `bg-wind-05` / `text-wind-05` / `var(--color-wind-05)`
-// switch with the Appearance setting (#223). The 80s looks are themes of
-// their own, built on light and dark (utils/color-scheme.ts).
+// switch with the Appearance setting (#223). The other looks (80s, Retro)
+// are themes of their own, built on dark or light (utils/color-scheme.ts).
 //
 // Wind bands (the map legend's 5 km/h steps): the light colours are the
 // classic winds.mobi palette. The dark ones keep each band's hue but are
@@ -58,10 +58,10 @@ export default frontile({
         },
       },
     },
-    // The 80s night look: 1985 neon on a night sky, the look of Jungfrau Kung
-    // Fare. Built on `dark`, so it keeps the dark wind bands and every dark
-    // token it doesn't override; <html> gets `dark eighties-dark`.
-    'eighties-dark': {
+    // The 80s look: 1985 neon on a night sky, the look of Jungfrau Kung Fare.
+    // Built on `dark`, so it keeps the dark wind bands and every dark token
+    // it doesn't override; <html> gets `dark eighties`.
+    eighties: {
       extend: 'dark',
       colors: {
         // Greys turned to the night sky's violet, so neutral controls (the
@@ -142,96 +142,97 @@ export default frontile({
         },
       },
     },
-    // The 80s day look: a pastel sunrise, Miami
-    // in the morning. The same hues as the night, deepened so they read as
-    // ink on a pale ground, with pastel tints for fills. Built on `light`, so
-    // it keeps the light wind bands; <html> gets `light eighties-light`.
-    'eighties-light': {
+    // The Retro look: an old camping poster, after cowtent-core's basecamp
+    // theme. Faded print colours on cream paper, cards a warmer white. Built
+    // on `light`, so it keeps the light wind bands; <html> gets `light retro`.
+    retro: {
       extend: 'light',
       colors: {
+        // Greys turned to warm paper and its brown-black ink
         neutral: {
-          subtle: '#faf5ff',
-          muted: '#f1e8fb',
-          soft: '#e2d3f5',
-          mild: '#b9a3d6',
-          DEFAULT: '#8c74ad',
-          firm: '#5f4a80',
-          strong: '#3f2d5c',
-          bolder: '#24163a',
+          subtle: '#faf3e3',
+          muted: '#efe4c9',
+          soft: '#ddcca6',
+          mild: '#b8a47e',
+          DEFAULT: '#8a7a5c',
+          firm: '#5e5240',
+          strong: '#3a3127',
+          bolder: '#1f1a14',
         },
+        // Rust
         primary: {
-          subtle: '#fff0fb',
-          muted: '#ffd6f4',
-          soft: '#ff2bd61f',
-          mild: '#ff7ae3',
-          DEFAULT: '#e3178f',
-          firm: '#b80f74',
-          strong: '#8f0b5a',
-          bolder: '#5c0739',
+          subtle: '#faeae6',
+          muted: '#fbdad2',
+          soft: '#b5452b1f',
+          mild: '#e37a61',
+          DEFAULT: '#b5452b',
+          firm: '#972f16',
+          strong: '#7a2009',
+          bolder: '#611301',
         },
+        // Lake
         secondary: {
-          subtle: '#e9fdfd',
-          muted: '#c4f6f7',
-          soft: '#00b8c41f',
-          mild: '#3fd6de',
-          DEFAULT: '#00909c',
-          firm: '#007a86',
-          strong: '#005c66',
-          bolder: '#003a40',
+          subtle: '#e7f0f1',
+          muted: '#d5e7e9',
+          soft: '#2a7f871f',
+          mild: '#65abb3',
+          DEFAULT: '#2a7f87',
+          firm: '#0e666e',
+          strong: '#055157',
+          bolder: '#003e43',
         },
+        // Mustard
         tertiary: {
-          subtle: '#fff3e8',
-          muted: '#ffdcbf',
-          soft: '#ff7a181f',
-          mild: '#ffa05c',
-          DEFAULT: '#e0620c',
-          firm: '#bf520a',
-          strong: '#8f3d07',
-          bolder: '#5c2704',
+          subtle: '#f7f1e6',
+          muted: '#f5e9d2',
+          soft: '#e5b4431f',
+          mild: '#e3b55e',
+          DEFAULT: '#c8962b',
+          firm: '#a3770a',
+          strong: '#825e08',
+          bolder: '#654800',
         },
+        // Forest
         success: {
-          subtle: '#ecfdea',
-          muted: '#c9f7c2',
-          soft: '#1fb80a1f',
-          mild: '#5fd94a',
-          DEFAULT: '#169c06',
-          firm: '#117d05',
-          strong: '#0d5e04',
-          bolder: '#083d02',
+          subtle: '#e9efe8',
+          muted: '#d8e4d6',
+          soft: '#3f6b3a1f',
+          mild: '#749e6f',
+          DEFAULT: '#3f6b3a',
+          firm: '#2d5629',
+          strong: '#20441c',
+          bolder: '#153312',
         },
         warning: {
-          subtle: '#fffbe0',
-          muted: '#fff3a3',
-          soft: '#ffd5001f',
-          mild: '#ffe14d',
-          DEFAULT: '#b38f00',
-          firm: '#8f7200',
-          strong: '#6b5500',
-          bolder: '#473900',
+          subtle: '#f7f1e6',
+          muted: '#f5e9d2',
+          soft: '#c8962b1f',
+          mild: '#e3b55e',
+          DEFAULT: '#a3770a',
+          firm: '#825e08',
+          strong: '#654800',
+          bolder: '#4a3500',
         },
         danger: {
-          subtle: '#fff0f2',
-          muted: '#ffd1d9',
-          soft: '#ff33551f',
-          mild: '#ff7088',
-          DEFAULT: '#e0193a',
-          firm: '#b3142e',
-          strong: '#860f23',
-          bolder: '#590a17',
+          subtle: '#faeae6',
+          muted: '#fbdad2',
+          soft: '#972f161f',
+          mild: '#e37a61',
+          DEFAULT: '#972f16',
+          firm: '#7a2009',
+          strong: '#611301',
+          bolder: '#3f0900',
         },
-        // Outline and plain neutral buttons: teal tubes
-        'on-neutral': { subtle: '#00909c' },
-        // White on the sunset fill
-        'on-primary': { DEFAULT: '#ffffff' },
+        'on-primary': { DEFAULT: '#fffaf0' },
         surface: {
-          app: '#fff4fb',
-          // See-through, so the sunrise and the grid show behind pages
-          canvas: '#fdeefa99',
-          card: '#ffffffb3',
-          table: '#f3e6fb',
-          drawer: '#fff8fd',
-          input: '#ffffffcc',
-          modal: '#fff8fd',
+          app: '#f4ecd8',
+          canvas: '#f4ecd8',
+          card: '#fffaf0',
+          // The segmented controls' and tabs' track: darker paper
+          table: '#efe4c9',
+          drawer: '#fffaf0',
+          input: '#fffaf0',
+          modal: '#fffaf0',
         },
       },
     },

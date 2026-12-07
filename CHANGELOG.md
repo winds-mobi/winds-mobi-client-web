@@ -4,7 +4,7 @@
 
 ### Added
 
-- **Two new looks: 80s day and 80s night.** Neon colours, glowing buttons, a chrome logo, LED-style labels and readouts, and a sun sinking into a laser grid behind the pages, under old TV scanlines. 80s day is a pastel sunrise; 80s night is a night sky, with a night map to match.
+- **Two new looks: 80s and Retro.** **80s** is a night sky: neon colours, glowing buttons, a chrome logo, LED-style labels and readouts, a night map, and a sun sinking into a laser grid behind the pages, under old TV scanlines. **Retro** is an old camping poster: slab lettering on cream paper, cards and buttons as stickers with hard mustard shadows, the stripes of a 70s sunset under the navbar, and a map like an old print.
 
 ### Changed
 

@@ -44,8 +44,8 @@ settings:
     themes:
       light: Light
       dark: Dark
-      eighties-light: 80s day
-      eighties-dark: 80s night
+      eighties: 80s
+      retro: Retro
   stationPanelSize:
     label: Station detail size
     description: >-

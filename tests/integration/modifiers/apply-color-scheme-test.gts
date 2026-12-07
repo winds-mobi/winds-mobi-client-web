@@ -34,31 +34,31 @@ module('Integration | Modifier | apply-color-scheme', function (hooks) {
 
     assert.dom(html).hasClass(deviceMode);
     assert.dom(html).doesNotHaveClass(deviceMode === 'dark' ? 'light' : 'dark');
-    assert.dom(html).doesNotHaveClass('eighties-light');
-    assert.dom(html).doesNotHaveClass('eighties-dark');
+    assert.dom(html).doesNotHaveClass('retro');
+    assert.dom(html).doesNotHaveClass('eighties');
   });
 
   test('it wears the look picked for the device mode', async function (assert) {
     await render(
       <template>
-        <div {{applyColorScheme "eighties-light" "eighties-dark"}}></div>
+        <div {{applyColorScheme "retro" "eighties"}}></div>
       </template>
     );
 
     assert.dom(html).hasClass(deviceMode);
-    assert.dom(html).hasClass(`eighties-${deviceMode}`);
+    assert.dom(html).hasClass(deviceMode === 'dark' ? 'eighties' : 'retro');
   });
 
   test('the same look for both modes is worn whatever the device', async function (assert) {
     await render(
       <template>
-        <div {{applyColorScheme "eighties-dark" "eighties-dark"}}></div>
+        <div {{applyColorScheme "eighties" "eighties"}}></div>
       </template>
     );
 
     assert.dom(html).hasClass('dark', "the look's own mode");
     assert.dom(html).doesNotHaveClass('light');
-    assert.dom(html).hasClass('eighties-dark');
+    assert.dom(html).hasClass('eighties');
 
     await render(
       <template>
@@ -68,13 +68,13 @@ module('Integration | Modifier | apply-color-scheme', function (hooks) {
 
     assert.dom(html).hasClass('light');
     assert.dom(html).doesNotHaveClass('dark');
-    assert.dom(html).doesNotHaveClass('eighties-dark');
+    assert.dom(html).doesNotHaveClass('eighties');
   });
 
   test('changing the look swaps the classes', async function (assert) {
     const looks = trackedObject<{ light: Theme; dark: Theme }>({
-      light: 'eighties-light',
-      dark: 'eighties-light',
+      light: 'retro',
+      dark: 'retro',
     });
 
     await render(
@@ -83,42 +83,53 @@ module('Integration | Modifier | apply-color-scheme', function (hooks) {
       </template>
     );
 
-    assert.dom(html).hasClass('eighties-light');
+    assert.dom(html).hasClass('retro');
 
-    looks.light = 'eighties-dark';
-    looks.dark = 'eighties-dark';
+    looks.light = 'eighties';
+    looks.dark = 'eighties';
     await render(
       <template>
         <div {{applyColorScheme looks.light looks.dark}}></div>
       </template>
     );
 
-    assert.dom(html).hasClass('eighties-dark');
+    assert.dom(html).hasClass('eighties');
     assert.dom(html).hasClass('dark');
-    assert
-      .dom(html)
-      .doesNotHaveClass('eighties-light', 'only one look at a time');
+    assert.dom(html).doesNotHaveClass('retro', 'only one look at a time');
     assert.dom(html).doesNotHaveClass('light');
   });
 
-  test('only the 80s looks set the theme tokens', async function (assert) {
+  test('Light and Dark set no theme tokens; the other looks do', async function (assert) {
+    const looks = trackedObject<{ look: Theme }>({ look: 'light' });
     const token = () =>
       getComputedStyle(html).getPropertyValue('--font-readout').trim();
 
     await render(
       <template>
-        <div {{applyColorScheme "light" "light"}}></div>
+        <div {{applyColorScheme looks.look looks.look}}></div>
       </template>
     );
 
     assert.strictEqual(token(), '', 'Light stays stock');
 
+    looks.look = 'dark';
     await render(
       <template>
-        <div {{applyColorScheme "eighties-light" "eighties-light"}}></div>
+        <div {{applyColorScheme looks.look looks.look}}></div>
       </template>
     );
 
-    assert.notStrictEqual(token(), '', '80s day sets its readout face');
+    assert.strictEqual(token(), '', 'Dark stays stock');
+
+    for (const look of ['eighties', 'retro'] as const) {
+      looks.look = look;
+      await render(
+        <template>
+          <div {{applyColorScheme looks.look looks.look}}></div>
+        </template>
+      );
+
+      assert.notStrictEqual(token(), '', `${look} sets its readout face`);
+    }
   });
 });

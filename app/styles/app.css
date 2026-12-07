@@ -11,6 +11,7 @@
 /* Every look besides Light and Dark: its tokens, faces and scenery
    (app/utils/color-scheme.ts). */
 @import './themes/eighties.css';
+@import './themes/retro.css';
 
 /* The fill that makes a wind-direction chart marker look hollow (see
    app/utils/wind-direction-marker.ts): the colour of the card behind the

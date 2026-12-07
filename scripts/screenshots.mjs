@@ -16,7 +16,7 @@
 //   node scripts/screenshots.mjs                      # against https://winds.mobi
 //   docker compose exec ui pnpm screenshots           # same, from the dev container
 //   WINDS_MOBI_URL=http://localhost:4200 node scripts/screenshots.mjs
-//   LOOKS=light,eighties-dark node scripts/screenshots.mjs   # only these looks
+//   LOOKS=light,eighties node scripts/screenshots.mjs   # only these looks
 //
 // Environment:
 //   WINDS_MOBI_URL  app to screenshot (default https://winds.mobi)
@@ -43,7 +43,7 @@ const SETTLE_MS = Number(process.env.SETTLE_MS ?? 9000);
 // Every Appearance look, as THEME_NAMES in app/utils/color-scheme.ts lists
 // them (this script has no build step, so it can't import that file): keep
 // the two in step when adding a look.
-const ALL_LOOKS = ['light', 'dark', 'eighties-light', 'eighties-dark'];
+const ALL_LOOKS = ['light', 'dark', 'eighties', 'retro'];
 const LOOKS = process.env.LOOKS
   ? process.env.LOOKS.split(',').map((look) => look.trim())
   : ALL_LOOKS;

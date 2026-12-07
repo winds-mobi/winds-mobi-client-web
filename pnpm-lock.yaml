@@ -11,7 +11,13 @@ importers:
 
   .:
     dependencies:
+      '@fontsource-variable/bitter':
+        specifier: ^5.3.1
+        version: 5.3.1
       '@fontsource-variable/orbitron':
+        specifier: ^5.3.1
+        version: 5.3.1
+      '@fontsource-variable/rokkitt':
         specifier: ^5.3.1
         version: 5.3.1
       '@fontsource-variable/space-grotesk':
@@ -101,7 +107,7 @@ importers:
         version: 9.39.5
       '@frontile/notifications':
         specifier: 0.18.15
-        version: 0.18.15(@babel/core@7.29.16)(@babel/runtime@7.29.16)(@ember/test-helpers@5.8.1(@babel/core@7.29.16))(@glimmer/component@2.2.1)(ember-source@7.4.2(@glimmer/component@2.2.1))(tailwindcss@4.3.5)(webpack@5.94.0(postcss@8.5.28))
+        version: 0.18.15(@babel/core@7.29.16)(@babel/runtime@7.29.16)(@ember/test-helpers@5.8.1(@babel/core@7.29.16))(@glimmer/component@2.2.1)(ember-source@7.4.2(@glimmer/component@2.2.1))(tailwindcss@4.3.5)(webpack@5.94.0(postcss@8.5.34))
       '@frontile/theme':
         specifier: 0.18.15
         version: 0.18.15(@babel/runtime@7.29.16)(ember-source@7.4.2(@glimmer/component@2.2.1))(tailwindcss@4.3.5)
@@ -206,7 +212,7 @@ importers:
         version: 8.2.6(eslint@9.39.5(jiti@2.7.0))
       frontile:
         specifier: 0.18.15
-        version: 0.18.15(@babel/core@7.29.16)(@babel/runtime@7.29.16)(@ember/test-helpers@5.8.1(@babel/core@7.29.16))(@glimmer/component@2.2.1)(ember-source@7.4.2(@glimmer/component@2.2.1))(tailwindcss@4.3.5)(webpack@5.94.0(postcss@8.5.28))
+        version: 0.18.15(@babel/core@7.29.16)(@babel/runtime@7.29.16)(@ember/test-helpers@5.8.1(@babel/core@7.29.16))(@glimmer/component@2.2.1)(ember-source@7.4.2(@glimmer/component@2.2.1))(tailwindcss@4.3.5)(webpack@5.94.0(postcss@8.5.34))
       globals:
         specifier: ^16.5.0
         version: 16.5.0
@@ -1285,8 +1291,14 @@ packages:
   '@floating-ui/utils@0.2.12':
     resolution: {integrity: sha512-HpCo8tmWzLVad5s2d19EhAz5zqrrQ6s69qd6moPMQvkOuSwDT1YgRfWSVuc4ennqrgv3OHppiOGMQ7oC13yIww==}
 
+  '@fontsource-variable/bitter@5.3.1':
+    resolution: {integrity: sha512-vfzg0lU7f3WKKNyFxFKFu9ScZqGUOmHoHr5hlZ4r5VrxDwAir8DHK73xEiFHoJ+ntag3EAW5Z16U81jDMEe6Jw==}
+
   '@fontsource-variable/orbitron@5.3.1':
     resolution: {integrity: sha512-0+QdxEAhUfhdNWCOGPcZSwZWFgpHYfsCMjag+jBUJX0ngq4Hzu8MSjiCv3qBTpVKuci8xIy6UZXNyCGC+RT63g==}
+
+  '@fontsource-variable/rokkitt@5.3.1':
+    resolution: {integrity: sha512-yhPYnSAZWNPpYQh4txacXpkjvCuhfoppiOzYWg5g2fVNhGNeHnIhVB5GBGcPwMfAY2C4I7jnY8LcrWylQ7hvjQ==}
 
   '@fontsource-variable/space-grotesk@5.3.1':
     resolution: {integrity: sha512-GhwnT6YFaclGwj/9pICM7l1TIXxlV1SH4m2hc0dFkkrmonervA/Hl88sMblYVYMFxfDVLaUQ7Hr4xw8lqM4+Dg==}
@@ -9047,7 +9059,11 @@ snapshots:
 
   '@floating-ui/utils@0.2.12': {}
 
+  '@fontsource-variable/bitter@5.3.1': {}
+
   '@fontsource-variable/orbitron@5.3.1': {}
+
+  '@fontsource-variable/rokkitt@5.3.1': {}
 
   '@fontsource-variable/space-grotesk@5.3.1': {}
 
@@ -9069,12 +9085,12 @@ snapshots:
       '@formatjs/icu-messageformat-parser': 3.5.23
       intl-messageformat: 12.2.1
 
-  '@frontile/notifications@0.18.15(@babel/core@7.29.16)(@babel/runtime@7.29.16)(@ember/test-helpers@5.8.1(@babel/core@7.29.16))(@glimmer/component@2.2.1)(ember-source@7.4.2(@glimmer/component@2.2.1))(tailwindcss@4.3.5)(webpack@5.94.0(postcss@8.5.28))':
+  '@frontile/notifications@0.18.15(@babel/core@7.29.16)(@babel/runtime@7.29.16)(@ember/test-helpers@5.8.1(@babel/core@7.29.16))(@glimmer/component@2.2.1)(ember-source@7.4.2(@glimmer/component@2.2.1))(tailwindcss@4.3.5)(webpack@5.94.0(postcss@8.5.34))':
     dependencies:
       '@babel/runtime': 7.29.16
       '@embroider/addon-shim': 1.11.0
       ember-source: 7.4.2(@glimmer/component@2.2.1)
-      frontile: 0.18.15(@babel/core@7.29.16)(@babel/runtime@7.29.16)(@ember/test-helpers@5.8.1(@babel/core@7.29.16))(@glimmer/component@2.2.1)(ember-source@7.4.2(@glimmer/component@2.2.1))(tailwindcss@4.3.5)(webpack@5.94.0(postcss@8.5.28))
+      frontile: 0.18.15(@babel/core@7.29.16)(@babel/runtime@7.29.16)(@ember/test-helpers@5.8.1(@babel/core@7.29.16))(@glimmer/component@2.2.1)(ember-source@7.4.2(@glimmer/component@2.2.1))(tailwindcss@4.3.5)(webpack@5.94.0(postcss@8.5.34))
     transitivePeerDependencies:
       - '@babel/core'
       - '@ember/test-helpers'
@@ -10470,14 +10486,14 @@ snapshots:
 
   babel-import-util@3.0.1: {}
 
-  babel-loader@8.3.0(@babel/core@7.29.16)(webpack@5.94.0(postcss@8.5.28)):
+  babel-loader@8.3.0(@babel/core@7.29.16)(webpack@5.94.0(postcss@8.5.34)):
     dependencies:
       '@babel/core': 7.29.16
       find-cache-dir: 3.3.2
       loader-utils: 2.0.4
       make-dir: 3.1.0
       schema-utils: 2.7.1
-      webpack: 5.94.0(postcss@8.5.28)
+      webpack: 5.94.0(postcss@8.5.34)
 
   babel-plugin-debug-macros@0.3.4(@babel/core@7.29.16):
     dependencies:
@@ -11273,7 +11289,7 @@ snapshots:
 
   css-functions-list@3.3.3: {}
 
-  css-loader@5.2.7(webpack@5.94.0(postcss@8.5.28)):
+  css-loader@5.2.7(webpack@5.94.0(postcss@8.5.34)):
     dependencies:
       icss-utils: 5.1.0(postcss@8.5.34)
       loader-utils: 2.0.4
@@ -11285,7 +11301,7 @@ snapshots:
       postcss-value-parser: 4.2.0
       schema-utils: 3.3.0
       semver: 7.8.6
-      webpack: 5.94.0(postcss@8.5.28)
+      webpack: 5.94.0(postcss@8.5.34)
 
   css-tree@3.1.0:
     dependencies:
@@ -11452,7 +11468,7 @@ snapshots:
 
   electron-to-chromium@1.5.496: {}
 
-  ember-auto-import@2.13.1(@glint/template@1.11.1)(webpack@5.94.0(postcss@8.5.28)):
+  ember-auto-import@2.13.1(@glint/template@1.11.1)(webpack@5.94.0(postcss@8.5.34)):
     dependencies:
       '@babel/core': 7.29.16
       '@babel/plugin-proposal-class-properties': 7.18.6(@babel/core@7.29.16)
@@ -11463,7 +11479,7 @@ snapshots:
       '@embroider/macros': 1.21.4(@babel/core@7.29.16)(@glint/template@1.11.1)
       '@embroider/reverse-exports': 0.2.0
       '@embroider/shared-internals': 2.6.2
-      babel-loader: 8.3.0(@babel/core@7.29.16)(webpack@5.94.0(postcss@8.5.28))
+      babel-loader: 8.3.0(@babel/core@7.29.16)(webpack@5.94.0(postcss@8.5.34))
       babel-plugin-ember-modules-api-polyfill: 3.5.0
       babel-plugin-ember-template-compilation: 2.4.1
       babel-plugin-htmlbars-inline-precompile: 5.3.1
@@ -11473,7 +11489,7 @@ snapshots:
       broccoli-merge-trees: 4.2.0
       broccoli-plugin: 4.0.7
       broccoli-source: 3.0.1
-      css-loader: 5.2.7(webpack@5.94.0(postcss@8.5.28))
+      css-loader: 5.2.7(webpack@5.94.0(postcss@8.5.34))
       debug: 4.4.3
       fs-extra: 10.1.0
       fs-tree-diff: 2.0.1
@@ -11481,14 +11497,14 @@ snapshots:
       is-subdir: 1.2.0
       js-string-escape: 1.0.1
       lodash: 4.18.1
-      mini-css-extract-plugin: 2.9.0(webpack@5.94.0(postcss@8.5.28))
+      mini-css-extract-plugin: 2.9.0(webpack@5.94.0(postcss@8.5.34))
       minimatch: 3.1.5
       parse5: 6.0.1
       pkg-entry-points: 1.1.1
       resolve: 1.22.14
       resolve-package-path: 4.0.3
       semver: 7.8.6
-      style-loader: 2.0.0(webpack@5.94.0(postcss@8.5.28))
+      style-loader: 2.0.0(webpack@5.94.0(postcss@8.5.34))
       typescript-memoize: 1.1.1
       walk-sync: 3.0.0
     transitivePeerDependencies:
@@ -12629,7 +12645,7 @@ snapshots:
 
   fresh@2.0.0: {}
 
-  frontile@0.18.15(@babel/core@7.29.16)(@babel/runtime@7.29.16)(@ember/test-helpers@5.8.1(@babel/core@7.29.16))(@glimmer/component@2.2.1)(ember-source@7.4.2(@glimmer/component@2.2.1))(tailwindcss@4.3.5)(webpack@5.94.0(postcss@8.5.28)):
+  frontile@0.18.15(@babel/core@7.29.16)(@babel/runtime@7.29.16)(@ember/test-helpers@5.8.1(@babel/core@7.29.16))(@glimmer/component@2.2.1)(ember-source@7.4.2(@glimmer/component@2.2.1))(tailwindcss@4.3.5)(webpack@5.94.0(postcss@8.5.34)):
     dependencies:
       '@babel/runtime': 7.29.16
       '@ember/test-waiters': 4.1.2
@@ -12640,7 +12656,7 @@ snapshots:
       '@glint/template': 1.11.1
       '@universal-ember/table': 4.1.1(@babel/core@7.29.16)(@ember/test-helpers@5.8.1(@babel/core@7.29.16))(@ember/test-waiters@4.1.2)(@glimmer/component@2.2.1)(@glint/template@1.11.1)(ember-source@7.4.2(@glimmer/component@2.2.1))
       date-fns: 4.4.0
-      ember-auto-import: 2.13.1(@glint/template@1.11.1)(webpack@5.94.0(postcss@8.5.28))
+      ember-auto-import: 2.13.1(@glint/template@1.11.1)(webpack@5.94.0(postcss@8.5.34))
       ember-click-outside: 6.1.1(@babel/core@7.29.16)
       ember-css-transitions: 4.5.0(@babel/core@7.29.16)
       ember-element-helper: 0.8.8
@@ -13832,11 +13848,11 @@ snapshots:
 
   mimic-fn@3.1.0: {}
 
-  mini-css-extract-plugin@2.9.0(webpack@5.94.0(postcss@8.5.28)):
+  mini-css-extract-plugin@2.9.0(webpack@5.94.0(postcss@8.5.34)):
     dependencies:
-      schema-utils: 4.8.5(webpack@5.94.0(postcss@8.5.28))
+      schema-utils: 4.8.5(webpack@5.94.0(postcss@8.5.34))
       tapable: 2.3.4
-      webpack: 5.94.0(postcss@8.5.28)
+      webpack: 5.94.0(postcss@8.5.34)
 
   mini-svg-data-uri@1.4.4: {}
 
@@ -14689,14 +14705,14 @@ snapshots:
       ajv: 6.15.0
       ajv-keywords: 3.5.2(ajv@6.15.0)
 
-  schema-utils@4.8.5(webpack@5.94.0(postcss@8.5.28)):
+  schema-utils@4.8.5(webpack@5.94.0(postcss@8.5.34)):
     dependencies:
       '@types/json-schema': 7.0.15
       ajv: 8.20.0
       ajv-formats: 3.0.1(ajv@8.20.0)
       ajv-keywords: 5.1.0(ajv@8.20.0)
     optionalDependencies:
-      webpack: 5.94.0(postcss@8.5.28)
+      webpack: 5.94.0(postcss@8.5.34)
 
   semver-deprecate@1.1.0:
     dependencies:
@@ -15081,11 +15097,11 @@ snapshots:
 
   stubborn-utils@1.0.2: {}
 
-  style-loader@2.0.0(webpack@5.94.0(postcss@8.5.28)):
+  style-loader@2.0.0(webpack@5.94.0(postcss@8.5.34)):
     dependencies:
       loader-utils: 2.0.4
       schema-utils: 3.3.0
-      webpack: 5.94.0(postcss@8.5.28)
+      webpack: 5.94.0(postcss@8.5.34)
 
   styled_string@0.0.1: {}
 
@@ -15234,15 +15250,15 @@ snapshots:
       type-fest: 0.16.0
       unique-string: 2.0.0
 
-  terser-webpack-plugin@5.6.1(postcss@8.5.28)(webpack@5.94.0(postcss@8.5.28)):
+  terser-webpack-plugin@5.6.1(postcss@8.5.34)(webpack@5.94.0(postcss@8.5.34)):
     dependencies:
       '@jridgewell/trace-mapping': 0.3.31
       jest-worker: 27.5.1
-      schema-utils: 4.8.5(webpack@5.94.0(postcss@8.5.28))
+      schema-utils: 4.8.5(webpack@5.94.0(postcss@8.5.34))
       terser: 5.51.4
-      webpack: 5.94.0(postcss@8.5.28)
+      webpack: 5.94.0(postcss@8.5.34)
     optionalDependencies:
-      postcss: 8.5.28
+      postcss: 8.5.34
 
   terser@5.48.0:
     dependencies:
@@ -15763,7 +15779,7 @@ snapshots:
 
   webpack-sources@3.7.1: {}
 
-  webpack@5.94.0(postcss@8.5.28):
+  webpack@5.94.0(postcss@8.5.34):
     dependencies:
       '@types/estree': 1.0.11
       '@webassemblyjs/ast': 1.14.1
@@ -15785,7 +15801,7 @@ snapshots:
       neo-async: 2.6.2
       schema-utils: 3.3.0
       tapable: 2.3.4
-      terser-webpack-plugin: 5.6.1(postcss@8.5.28)(webpack@5.94.0(postcss@8.5.28))
+      terser-webpack-plugin: 5.6.1(postcss@8.5.34)(webpack@5.94.0(postcss@8.5.34))
       watchpack: 2.6.4
       webpack-sources: 3.7.1
     transitivePeerDependencies:

@@ -16,8 +16,8 @@ module('Unit | Utility | color-scheme', function () {
   test('isTheme accepts only the offered looks', function (assert) {
     assert.true(isTheme('light'));
     assert.true(isTheme('dark'));
-    assert.true(isTheme('eighties-light'));
-    assert.true(isTheme('eighties-dark'));
+    assert.true(isTheme('retro'));
+    assert.true(isTheme('eighties'));
     assert.false(isTheme('auto'));
     assert.false(isTheme(undefined));
   });
@@ -36,7 +36,7 @@ module('Unit | Utility | color-scheme', function () {
         assert.strictEqual(theme.className, name);
       }
     }
-    assert.strictEqual(THEMES['eighties-light'].mode, 'light');
-    assert.strictEqual(THEMES['eighties-dark'].mode, 'dark');
+    assert.strictEqual(THEMES['retro'].mode, 'light');
+    assert.strictEqual(THEMES['eighties'].mode, 'dark');
   });
 });

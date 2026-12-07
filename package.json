@@ -127,7 +127,9 @@
     "./*": "./app/*"
   },
   "dependencies": {
+    "@fontsource-variable/bitter": "^5.3.1",
     "@fontsource-variable/orbitron": "^5.3.1",
+    "@fontsource-variable/rokkitt": "^5.3.1",
     "@fontsource-variable/space-grotesk": "^5.3.1",
     "@fontsource/monoton": "^5.3.1",
     "@fontsource/vt323": "^5.3.1",

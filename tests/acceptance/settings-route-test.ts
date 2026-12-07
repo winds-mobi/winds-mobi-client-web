@@ -137,26 +137,26 @@ module('Acceptance | settings route', function (hooks) {
       .hasValue('dark', 'Dark in dark mode by default');
     assert.dom(html).hasClass(deviceMode, 'the device mode decides');
 
-    await select('[data-test-setting="lightTheme"]', 'eighties-light');
-    await select('[data-test-setting="darkTheme"]', 'eighties-dark');
+    await select('[data-test-setting="lightTheme"]', 'retro');
+    await select('[data-test-setting="darkTheme"]', 'eighties');
 
-    assert.strictEqual(settings.lightTheme, 'eighties-light');
-    assert.strictEqual(settings.darkTheme, 'eighties-dark');
-    assert
-      .dom(html)
-      .hasClass(`eighties-${deviceMode}`, "the device mode's look is worn");
-    assert.dom(html).hasClass(deviceMode);
-
-    await select('[data-test-setting="lightTheme"]', 'eighties-dark');
-
+    assert.strictEqual(settings.lightTheme, 'retro');
+    assert.strictEqual(settings.darkTheme, 'eighties');
     assert
       .dom(html)
       .hasClass(
-        'eighties-dark',
-        'the same look in both modes, whatever the device'
+        deviceMode === 'dark' ? 'eighties' : 'retro',
+        "the device mode's look is worn"
       );
+    assert.dom(html).hasClass(deviceMode);
+
+    await select('[data-test-setting="lightTheme"]', 'eighties');
+
+    assert
+      .dom(html)
+      .hasClass('eighties', 'the same look in both modes, whatever the device');
     assert.dom(html).hasClass('dark', "and that look's own mode");
-    assert.dom(html).doesNotHaveClass('eighties-light');
+    assert.dom(html).doesNotHaveClass('retro');
 
     await select('[data-test-setting="lightTheme"]', 'light');
     await select('[data-test-setting="darkTheme"]', 'dark');
@@ -168,7 +168,7 @@ module('Acceptance | settings route', function (hooks) {
     );
     assert.strictEqual(window.localStorage.getItem('settings.darkTheme'), null);
     assert.dom(html).hasClass(deviceMode);
-    assert.dom(html).doesNotHaveClass('eighties-dark');
+    assert.dom(html).doesNotHaveClass('eighties');
   });
 
   test('the arrow style starts at Modern and persists a new style', async function (assert) {
