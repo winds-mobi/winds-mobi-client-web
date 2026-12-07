@@ -11,6 +11,27 @@ importers:
 
   .:
     dependencies:
+      '@fontsource-variable/bitter':
+        specifier: ^5.3.1
+        version: 5.3.1
+      '@fontsource-variable/fredoka':
+        specifier: ^5.3.1
+        version: 5.3.1
+      '@fontsource-variable/orbitron':
+        specifier: ^5.3.1
+        version: 5.3.1
+      '@fontsource-variable/rokkitt':
+        specifier: ^5.3.1
+        version: 5.3.1
+      '@fontsource-variable/space-grotesk':
+        specifier: ^5.3.1
+        version: 5.3.1
+      '@fontsource/monoton':
+        specifier: ^5.3.1
+        version: 5.3.1
+      '@fontsource/vt323':
+        specifier: ^5.3.1
+        version: 5.3.1
       '@warp-drive/core':
         specifier: 5.9.1
         version: 5.9.1(@babel/core@7.29.16)(@glint/template@1.11.1)
@@ -1272,6 +1293,27 @@ packages:
 
   '@floating-ui/utils@0.2.12':
     resolution: {integrity: sha512-HpCo8tmWzLVad5s2d19EhAz5zqrrQ6s69qd6moPMQvkOuSwDT1YgRfWSVuc4ennqrgv3OHppiOGMQ7oC13yIww==}
+
+  '@fontsource-variable/bitter@5.3.1':
+    resolution: {integrity: sha512-vfzg0lU7f3WKKNyFxFKFu9ScZqGUOmHoHr5hlZ4r5VrxDwAir8DHK73xEiFHoJ+ntag3EAW5Z16U81jDMEe6Jw==}
+
+  '@fontsource-variable/fredoka@5.3.1':
+    resolution: {integrity: sha512-3LRAz0YVjTw/B4oa9T3J0uN/cuEbrGYXEeWHRvAkqLuhYwgAnLRJA7aeTBC0K2VezY+wXSfYRbhgVLVvJtbr9w==}
+
+  '@fontsource-variable/orbitron@5.3.1':
+    resolution: {integrity: sha512-0+QdxEAhUfhdNWCOGPcZSwZWFgpHYfsCMjag+jBUJX0ngq4Hzu8MSjiCv3qBTpVKuci8xIy6UZXNyCGC+RT63g==}
+
+  '@fontsource-variable/rokkitt@5.3.1':
+    resolution: {integrity: sha512-yhPYnSAZWNPpYQh4txacXpkjvCuhfoppiOzYWg5g2fVNhGNeHnIhVB5GBGcPwMfAY2C4I7jnY8LcrWylQ7hvjQ==}
+
+  '@fontsource-variable/space-grotesk@5.3.1':
+    resolution: {integrity: sha512-GhwnT6YFaclGwj/9pICM7l1TIXxlV1SH4m2hc0dFkkrmonervA/Hl88sMblYVYMFxfDVLaUQ7Hr4xw8lqM4+Dg==}
+
+  '@fontsource/monoton@5.3.1':
+    resolution: {integrity: sha512-45Ftor3KVy3uoOrcKZpdPBMT0dWOqVfDCrVpLJPCqN12NzPXQbWpEGwkV7ZjvwE0jS4I4a++g0DL9AMBg5vGig==}
+
+  '@fontsource/vt323@5.3.1':
+    resolution: {integrity: sha512-UM/neITYKqD6cuuc12as+f0EMMWmBSGkMJJKkqvdknrV/GMccu7fgb/2oxKJbK5N/HV9Euln7FM1X65dPeAH0Q==}
 
   '@formatjs/fast-memoize@3.1.8':
     resolution: {integrity: sha512-Y9YFFfeBDkAWmLWD3LVNHbHlyELsP2lYRNoY6+QhtPh1/ujCiX5QYBzAqe0cWdkCxKVezHLt0qjWz1veEUV7UA==}
@@ -9022,6 +9064,20 @@ snapshots:
       '@floating-ui/utils': 0.2.12
 
   '@floating-ui/utils@0.2.12': {}
+
+  '@fontsource-variable/bitter@5.3.1': {}
+
+  '@fontsource-variable/fredoka@5.3.1': {}
+
+  '@fontsource-variable/orbitron@5.3.1': {}
+
+  '@fontsource-variable/rokkitt@5.3.1': {}
+
+  '@fontsource-variable/space-grotesk@5.3.1': {}
+
+  '@fontsource/monoton@5.3.1': {}
+
+  '@fontsource/vt323@5.3.1': {}
 
   '@formatjs/fast-memoize@3.1.8': {}
 

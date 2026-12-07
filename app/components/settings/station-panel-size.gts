@@ -65,10 +65,10 @@ export default class SettingsStationPanelSize extends Component<SettingsStationP
 
   <template>
     <div
-      class="grid items-start gap-3 sm:grid-cols-[minmax(0,1fr)_14rem] sm:items-center sm:gap-4"
+      class="grid grid-cols-[minmax(0,1fr)] items-start gap-3 sm:grid-cols-[minmax(0,1fr)_14rem] sm:items-center sm:gap-4"
       ...attributes
     >
-      <div class="flex flex-col gap-2">
+      <div class="flex min-w-0 flex-col gap-2">
         <div>
           {{! Frontile's own label and description, so this row reads like the
           switch rows below it. }}
@@ -80,21 +80,26 @@ export default class SettingsStationPanelSize extends Component<SettingsStationP
           </FormDescription>
         </div>
 
-        <SegmentedControl
-          @value={{this.settings.stationPanelSize}}
-          @onChange={{this.select}}
-          @isFullWidth={{true}}
-          aria-labelledby={{this.labelId}}
-          aria-describedby={{this.descriptionId}}
-          data-test-setting="stationPanelSize"
-          as |Ctl|
-        >
-          {{#each this.sizes as |size|}}
-            <Ctl.Item @value={{size}} data-test-station-panel-size={{size}}>
-              {{t (concat "settings.stationPanelSize.sizes." size)}}
-            </Ctl.Item>
-          {{/each}}
-        </SegmentedControl>
+        {{! Scrolls sideways when the items don't fit, e.g. in a wide theme font
+        on a phone, instead of widening the page. }}
+        <div class="overflow-x-auto">
+          <SegmentedControl
+            @value={{this.settings.stationPanelSize}}
+            @onChange={{this.select}}
+            @isFullWidth={{true}}
+            class="min-w-max"
+            aria-labelledby={{this.labelId}}
+            aria-describedby={{this.descriptionId}}
+            data-test-setting="stationPanelSize"
+            as |Ctl|
+          >
+            {{#each this.sizes as |size|}}
+              <Ctl.Item @value={{size}} data-test-station-panel-size={{size}}>
+                {{t (concat "settings.stationPanelSize.sizes." size)}}
+              </Ctl.Item>
+            {{/each}}
+          </SegmentedControl>
+        </div>
       </div>
 
       {{! A visual aid only: the control carries the setting. }}

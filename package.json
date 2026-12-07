@@ -127,6 +127,13 @@
     "./*": "./app/*"
   },
   "dependencies": {
+    "@fontsource-variable/bitter": "^5.3.1",
+    "@fontsource-variable/fredoka": "^5.3.1",
+    "@fontsource-variable/orbitron": "^5.3.1",
+    "@fontsource-variable/rokkitt": "^5.3.1",
+    "@fontsource-variable/space-grotesk": "^5.3.1",
+    "@fontsource/monoton": "^5.3.1",
+    "@fontsource/vt323": "^5.3.1",
     "@warp-drive/core": "5.9.1",
     "@warp-drive/ember": "5.9.1",
     "@warp-drive/json-api": "5.9.1",

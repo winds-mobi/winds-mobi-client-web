@@ -3,6 +3,7 @@ import {
   click,
   currentURL,
   findAll,
+  select,
   type TestContext,
   visit,
 } from '@ember/test-helpers';
@@ -119,42 +120,55 @@ module('Acceptance | settings route', function (hooks) {
     );
   });
 
-  test('the appearance starts at Auto, follows the device, and applies a chosen scheme', async function (assert) {
+  test('appearance wears the look picked for the device mode', async function (assert) {
     const settings = this.owner.lookup('service:settings');
     const html = document.documentElement;
-    const deviceScheme = window.matchMedia('(prefers-color-scheme: dark)')
-      .matches
+    const deviceMode = window.matchMedia('(prefers-color-scheme: dark)').matches
       ? 'dark'
       : 'light';
 
     await visit('/settings');
 
     assert
-      .dom('[data-test-color-scheme="auto"]')
-      .hasAttribute('aria-checked', 'true', 'Auto, the default');
+      .dom('[data-test-setting="lightTheme"]')
+      .hasValue('light', 'Light in light mode by default');
+    assert
+      .dom('[data-test-setting="darkTheme"]')
+      .hasValue('dark', 'Dark in dark mode by default');
+    assert.dom(html).hasClass(deviceMode, 'the device mode decides');
+
+    await select('[data-test-setting="lightTheme"]', 'retro');
+    await select('[data-test-setting="darkTheme"]', 'eighties');
+
+    assert.strictEqual(settings.lightTheme, 'retro');
+    assert.strictEqual(settings.darkTheme, 'eighties');
     assert
       .dom(html)
-      .hasClass(deviceScheme, 'Auto uses the device colour scheme');
+      .hasClass(
+        deviceMode === 'dark' ? 'eighties' : 'retro',
+        "the device mode's look is worn"
+      );
+    assert.dom(html).hasClass(deviceMode);
 
-    await click('[data-test-color-scheme="dark"]');
+    await select('[data-test-setting="lightTheme"]', 'eighties');
 
-    assert.strictEqual(settings.colorScheme, 'dark');
-    assert.dom(html).hasClass('dark');
-    assert.dom(html).doesNotHaveClass('light');
+    assert
+      .dom(html)
+      .hasClass('eighties', 'the same look in both modes, whatever the device');
+    assert.dom(html).hasClass('dark', "and that look's own mode");
+    assert.dom(html).doesNotHaveClass('retro');
 
-    await click('[data-test-color-scheme="light"]');
-
-    assert.dom(html).hasClass('light');
-    assert.dom(html).doesNotHaveClass('dark');
-
-    await click('[data-test-color-scheme="auto"]');
+    await select('[data-test-setting="lightTheme"]', 'light');
+    await select('[data-test-setting="darkTheme"]', 'dark');
 
     assert.strictEqual(
-      window.localStorage.getItem('settings.colorScheme'),
+      window.localStorage.getItem('settings.lightTheme'),
       null,
-      'back to the default clears the stored override'
+      'back to the defaults clears the stored looks'
     );
-    assert.dom(html).hasClass(deviceScheme);
+    assert.strictEqual(window.localStorage.getItem('settings.darkTheme'), null);
+    assert.dom(html).hasClass(deviceMode);
+    assert.dom(html).doesNotHaveClass('eighties');
   });
 
   test('the arrow style starts at Modern and persists a new style', async function (assert) {

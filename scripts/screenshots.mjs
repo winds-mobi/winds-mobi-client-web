@@ -1,26 +1,20 @@
 #!/usr/bin/env node
-// Regenerates docs/screenshots/winds-mobi-mobile.png: three phone-framed
-// screenshots of winds.mobi side by side, in one image.
+// Regenerates docs/screenshots/winds-mobi-mobile-<look>.png from the local dev
+// server, one image per Appearance look: three phone-framed screenshots side
+// by side. The README shows the Light one.
 //
 //   1. the map around Interlaken, with "you are here" on the Harder Kulm
 //   2. the Höhematte station panel at full size
 //   3. the Nearby page with compact cards
 //
+// Run it with the dev server up:
+//
+//   docker compose exec ui pnpm screenshots
+//
 // Self-contained: needs only Node 22+ (built-in fetch/WebSocket) and Chrome or
 // Chromium. It drives the browser over the DevTools protocol, emulating an
 // iPhone-sized screen (390x844 @3x), then lays the three shots out in CSS phone
 // frames and screenshots that page.
-//
-// Usage:
-//   node scripts/screenshots.mjs                      # against https://winds.mobi
-//   docker compose exec ui pnpm screenshots           # same, from the dev container
-//   WINDS_MOBI_URL=http://localhost:4200 node scripts/screenshots.mjs
-//
-// Environment:
-//   WINDS_MOBI_URL  app to screenshot (default https://winds.mobi)
-//   CHROME_PATH     browser binary (default: first Chrome/Chromium found)
-//   OUT             output file (default docs/screenshots/winds-mobi-mobile.png)
-//   SETTLE_MS       how long to let each page load and draw (default 9000)
 
 import { spawn } from 'node:child_process';
 import { existsSync } from 'node:fs';
@@ -30,14 +24,15 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const BASE_URL = (process.env.WINDS_MOBI_URL ?? 'https://winds.mobi').replace(
-  /\/$/,
-  '',
-);
-const OUT = resolve(
-  process.env.OUT ?? join(ROOT, 'docs/screenshots/winds-mobi-mobile.png'),
-);
-const SETTLE_MS = Number(process.env.SETTLE_MS ?? 9000);
+const BASE_URL = 'http://localhost:4200';
+const OUT_DIR = join(ROOT, 'docs/screenshots');
+// How long to let each page load and draw.
+const SETTLE_MS = 9000;
+
+// Every Appearance look, as THEME_NAMES in app/utils/color-scheme.ts lists
+// them (this script has no build step, so it can't import that file): keep
+// the two in step when adding a look.
+const LOOKS = ['light', 'dark', 'eighties', 'retro', 'xmas'];
 
 // The Harder Kulm restaurant, above Interlaken.
 const HERE = { latitude: 46.6967, longitude: 7.8514 };
@@ -50,34 +45,47 @@ const IPHONE_UA =
   'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1';
 
 // Each shot starts from a fresh tab with these app settings in localStorage
-// (the app stores them JSON-encoded, see app/services/settings.ts).
-const SHOTS = [
-  { name: 'map', path: `/map?${MAP_VIEW}`, settings: {} },
-  {
-    name: 'station',
-    path: `/map/${STATION_ID}?${MAP_VIEW}`,
-    settings: { 'settings.stationPanelSize': 'full' },
-  },
-  {
-    name: 'nearby',
-    path: '/nearby',
-    settings: { 'settings.nearbyCompactList': true },
-  },
-];
+// (the app stores them JSON-encoded, see app/services/settings.ts). The look
+// goes in both Appearance slots, so it's worn whatever mode the browser is in.
+const shotsFor = (look) => {
+  const appearance = {
+    'settings.lightTheme': look,
+    'settings.darkTheme': look,
+  };
+  return [
+    {
+      name: 'map',
+      path: `/map?${MAP_VIEW}`,
+      look,
+      settings: { ...appearance },
+    },
+    {
+      name: 'station',
+      path: `/map/${STATION_ID}?${MAP_VIEW}`,
+      look,
+      settings: { ...appearance, 'settings.stationPanelSize': 'full' },
+    },
+    {
+      name: 'nearby',
+      path: '/nearby',
+      look,
+      settings: { ...appearance, 'settings.nearbyCompactList': true },
+    },
+  ];
+};
 
 function findChrome() {
   const candidates = [
-    process.env.CHROME_PATH,
     '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
     '/Applications/Chromium.app/Contents/MacOS/Chromium',
     '/usr/bin/chromium',
     '/usr/bin/chromium-browser',
     '/usr/bin/google-chrome',
-  ].filter(Boolean);
+  ];
   const found = candidates.find((path) => existsSync(path));
   if (!found) {
     throw new Error(
-      `No Chrome/Chromium found. Set CHROME_PATH. Tried:\n  ${candidates.join('\n  ')}`,
+      `No Chrome/Chromium found. Tried:\n  ${candidates.join('\n  ')}`,
     );
   }
   return found;
@@ -151,7 +159,7 @@ async function openTab(port) {
   return { send, close };
 }
 
-async function shootPhone(port, { path, settings }) {
+async function shootPhone(port, { path, look, settings }) {
   const tab = await openTab(port);
   try {
     await tab.send('Emulation.setDeviceMetricsOverride', {
@@ -183,10 +191,29 @@ async function shootPhone(port, { path, settings }) {
     });
     await tab.send('Page.navigate', { url: BASE_URL + path });
     await sleep(SETTLE_MS);
+    // What the page wears: the classes the apply-color-scheme modifier put on
+    // <html> (the mode, plus the look's own class besides Light and Dark),
+    // and the colour behind the status bar.
+    const { result } = await tab.send('Runtime.evaluate', {
+      expression: `JSON.stringify({
+        classes: [...document.documentElement.classList],
+        background: [document.body, document.documentElement]
+          .map((el) => getComputedStyle(el).backgroundColor)
+          .find((colour) => !/^(transparent|rgba\\(.*, 0\\))$/.test(colour)),
+      })`,
+      returnByValue: true,
+    });
+    const page = JSON.parse(result.value);
+    if (!page.classes.includes(look)) {
+      throw new Error(
+        `${BASE_URL}${path} doesn't wear the ${look} look (<html> has ` +
+          `"${page.classes.join(' ')}"). Is the dev server up to date?`,
+      );
+    }
     const { data } = await tab.send('Page.captureScreenshot', {
       format: 'png',
     });
-    return data;
+    return { png: data, dark: page.classes.includes('dark'), ...page };
   } finally {
     await tab.close();
   }
@@ -194,12 +221,13 @@ async function shootPhone(port, { path, settings }) {
 
 // Three generic phone frames (no real device's branding) on a transparent
 // background, so the image sits well on both light and dark GitHub themes.
+// Each status bar sits on its page's own background, in white for a dark look.
 function composeHtml(shots) {
   const phones = shots
     .map(
-      (png) => `
+      ({ png, dark, background }) => `
       <div class="phone">
-        <div class="screen">
+        <div class="screen${dark ? ' dark' : ''}" style="background: ${background ?? '#fff'}">
           <div class="status">
             <span class="time">9:41</span>
             <span class="island"></span>
@@ -232,6 +260,11 @@ function composeHtml(shots) {
       position: relative; background: linear-gradient(#000, #000) 1.5px 1.5px / 70% calc(100% - 3px) no-repeat; }
     .battery::after { content: ''; position: absolute; right: -4px; top: 3px; width: 2px;
       height: 4px; border-radius: 0 1px 1px 0; background: #000; }
+    .dark .time { color: #fff; }
+    .dark .signal { filter: invert(1); }
+    .dark .battery { border-color: #fff;
+      background: linear-gradient(#fff, #fff) 1.5px 1.5px / 70% calc(100% - 3px) no-repeat; }
+    .dark .battery::after { background: #fff; }
     img { display: block; width: ${PHONE.width}px; height: ${PHONE.height}px; }
   </style></head><body>${phones}</body></html>`;
 }
@@ -274,15 +307,17 @@ async function composeImage(port, shots) {
 const profileDir = await mkdtemp(join(tmpdir(), 'winds-mobi-screenshots-'));
 const { chrome, port } = await launchChrome(profileDir);
 try {
-  const shots = [];
-  for (const shot of SHOTS) {
-    console.log(`Shooting ${shot.name}: ${BASE_URL}${shot.path}`);
-    shots.push(await shootPhone(port, shot));
+  await mkdir(OUT_DIR, { recursive: true });
+  for (const look of LOOKS) {
+    const shots = [];
+    for (const shot of shotsFor(look)) {
+      console.log(`Shooting ${look} ${shot.name}: ${BASE_URL}${shot.path}`);
+      shots.push(await shootPhone(port, shot));
+    }
+    const out = join(OUT_DIR, `winds-mobi-mobile-${look}.png`);
+    await writeFile(out, await composeImage(port, shots));
+    console.log(`Wrote ${out}`);
   }
-  const image = await composeImage(port, shots);
-  await mkdir(dirname(OUT), { recursive: true });
-  await writeFile(OUT, image);
-  console.log(`Wrote ${OUT}`);
 } finally {
   chrome.kill();
   await sleep(300);

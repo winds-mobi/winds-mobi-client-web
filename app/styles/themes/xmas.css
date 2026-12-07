@@ -1,0 +1,125 @@
+/* stylelint-disable */
+/*
+ * The Christmas look (app/utils/color-scheme.ts): a frozen winter morning,
+ * cute rather than solemn. Ice-blue paper with frosted white cards, round
+ * friendly lettering, icicles hanging from the navbar and snowflakes
+ * drifting over everything. Its colours are a Frontile theme in
+ * frontile.config.mjs; everything else is here, as variables on the theme's
+ * class, read by components with the stock look as fallback (see
+ * app/theme.ts).
+ *
+ * The face is @font-face rules only: the browser downloads a font file once
+ * something on the page uses that family, so other looks never fetch it.
+ */
+@import '@fontsource-variable/fredoka';
+
+.xmas {
+  /* Faces: Fredoka, round and soft, for headings, controls, readouts and
+     the name */
+  --font-header: 'Fredoka Variable', ui-rounded, system-ui, sans-serif;
+  --font-readout: var(--font-header);
+  --font-logo: var(--font-header);
+  --font-control: var(--font-header);
+
+  /* Controls: a frosty edge, an ice gradient for what is selected or the
+     main action, and a cold glow */
+  --control-edge: color-mix(
+    in oklab,
+    var(--color-primary-mild) 60%,
+    transparent
+  );
+  --control-active-ink: #fff;
+  --fill-active: linear-gradient(
+    135deg,
+    var(--color-primary-mild),
+    var(--color-primary) 55%,
+    var(--color-secondary)
+  );
+  --fill-accent: var(--fill-active);
+  --glow-active: drop-shadow(
+    0 0 0.4rem color-mix(in oklab, var(--color-primary-mild) 70%, transparent)
+  );
+
+  /* Fields, popovers and cards: frosted edges; cards float on a soft blue
+     shadow */
+  --field-edge: var(--color-primary-mild);
+  --field-ink: var(--color-primary-strong);
+  --popover-edge: var(--color-primary-mild);
+  --card-edge: color-mix(in oklab, var(--color-primary-mild) 55%, transparent);
+  --card-lift: drop-shadow(
+    0 0.25rem 0.6rem color-mix(in oklab, var(--color-primary) 18%, transparent)
+  );
+
+  /* Readouts: ice-blue labels on frosted tiles, lavender titles */
+  --readout-ink: var(--color-primary-firm);
+  --readout-icon: var(--color-secondary);
+  --heading-ink: var(--color-secondary-firm);
+  --tile-fill: var(--color-primary-subtle);
+  --tile-edge: var(--color-primary-muted);
+  --tile-glow: inset 0 0 0.75rem rgb(255 255 255 / 90%);
+
+  /* The name: ice, from pale blue to lavender */
+  --logo-fill: linear-gradient(
+    180deg,
+    var(--color-primary-mild),
+    var(--color-primary) 50%,
+    var(--color-secondary)
+  );
+  --logo-ink: transparent;
+  --logo-glow: drop-shadow(0 1px 0 #fff);
+
+  /* Icicles under the navbar: a rim of snow with icicles of different
+     lengths. The SVG has no viewBox, so its units are CSS pixels and the
+     icicles repeat across any width without stretching. */
+  --navbar-art: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100%25' height='100%25'%3E%3Cdefs%3E%3ClinearGradient id='i' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23fff'/%3E%3Cstop offset='1' stop-color='%23bfe3fa'/%3E%3C/linearGradient%3E%3Cpattern id='p' width='60' height='26' patternUnits='userSpaceOnUse'%3E%3Cpath d='M3 5L6.0 18L9 5ZM12 5L14.5 14L17 5ZM21 5L23.0 23L25 5ZM32 5L34.0 15L36 5ZM41 5L43.5 20L46 5ZM51 5L53.0 12L55 5Z' fill='url%28%23i%29' stroke='%238cc4ec' stroke-width='1' stroke-linejoin='round'/%3E%3Cpath d='M0 0H60V5Q45.0 8 30.0 5T0 5Z' fill='%23fff' stroke='%238cc4ec' stroke-width='1'/%3E%3Crect x='-1' y='-1' width='62' height='4' fill='%23fff'/%3E%3C/pattern%3E%3C/defs%3E%3Crect width='100%25' height='100%25' fill='url%28%23p%29'/%3E%3C/svg%3E");
+  --navbar-art-height: 24px;
+}
+
+/* The map on a frosty morning: cooler, paler and a little blue. The arrows
+   are markers above the canvas, so they keep their wind colours. */
+.xmas .maplibregl-canvas {
+  filter: sepia(0.3) hue-rotate(170deg) saturate(0.8) brightness(1.05)
+    contrast(0.92);
+}
+
+/* Snowflakes drifting over everything, the map too: four layers on tiles of
+   different prime sizes, so they never line up into a grid; the nearer ones
+   are bigger and fall faster. Each flake is white with an icy outline, so it
+   shows on light pages and on the map alike. A pseudo-element of <html>, so
+   no markup knows about it; it never catches a click. Each layer moves a
+   whole number of its tiles per loop, so the loop has no seam. */
+.xmas::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 3000;
+  pointer-events: none;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='379' height='379'%3E%3Cdefs%3E%3Csymbol id='f' viewBox='-12 -12 24 24'%3E%3Cg fill='none' stroke-linecap='round'%3E%3Cg id='a'%3E%3Cpath d='M0-9V9M0-6l-2.5-2.5M0-6l2.5-2.5M0 6l-2.5 2.5M0 6l2.5 2.5'/%3E%3C/g%3E%3Cuse href='%23a' transform='rotate%2860%29'/%3E%3Cuse href='%23a' transform='rotate%28120%29'/%3E%3C/g%3E%3C/symbol%3E%3C/defs%3E%3Cuse href='%23f' x='59.0' y='69.0' width='22' height='22' stroke='%239fcdee' stroke-width='3.2' transform='rotate%2810 70 80%29'/%3E%3Cuse href='%23f' x='59.0' y='69.0' width='22' height='22' stroke='%23fff' stroke-width='1.6' transform='rotate%2810 70 80%29'/%3E%3Cuse href='%23f' x='261.0' y='251.0' width='18' height='18' stroke='%239fcdee' stroke-width='3.2' transform='rotate%2840 270 260%29'/%3E%3Cuse href='%23f' x='261.0' y='251.0' width='18' height='18' stroke='%23fff' stroke-width='1.6' transform='rotate%2840 270 260%29'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='283' height='283'%3E%3Cdefs%3E%3Csymbol id='f' viewBox='-12 -12 24 24'%3E%3Cg fill='none' stroke-linecap='round'%3E%3Cg id='a'%3E%3Cpath d='M0-9V9M0-6l-2.5-2.5M0-6l2.5-2.5M0 6l-2.5 2.5M0 6l2.5 2.5'/%3E%3C/g%3E%3Cuse href='%23a' transform='rotate%2860%29'/%3E%3Cuse href='%23a' transform='rotate%28120%29'/%3E%3C/g%3E%3C/symbol%3E%3C/defs%3E%3Cuse href='%23f' x='112.5' y='32.5' width='15' height='15' stroke='%239fcdee' stroke-width='3.2' transform='rotate%2825 120 40%29'/%3E%3Cuse href='%23f' x='112.5' y='32.5' width='15' height='15' stroke='%23fff' stroke-width='1.6' transform='rotate%2825 120 40%29'/%3E%3Cuse href='%23f' x='223.5' y='163.5' width='13' height='13' stroke='%239fcdee' stroke-width='3.2' transform='rotate%280 230 170%29'/%3E%3Cuse href='%23f' x='223.5' y='163.5' width='13' height='13' stroke='%23fff' stroke-width='1.6' transform='rotate%280 230 170%29'/%3E%3Cuse href='%23f' x='33.0' y='223.0' width='14' height='14' stroke='%239fcdee' stroke-width='3.2' transform='rotate%2850 40 230%29'/%3E%3Cuse href='%23f' x='33.0' y='223.0' width='14' height='14' stroke='%23fff' stroke-width='1.6' transform='rotate%2850 40 230%29'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='211' height='211'%3E%3Cdefs%3E%3Csymbol id='f' viewBox='-12 -12 24 24'%3E%3Cg fill='none' stroke-linecap='round'%3E%3Cg id='a'%3E%3Cpath d='M0-9V9M0-6l-2.5-2.5M0-6l2.5-2.5M0 6l-2.5 2.5M0 6l2.5 2.5'/%3E%3C/g%3E%3Cuse href='%23a' transform='rotate%2860%29'/%3E%3Cuse href='%23a' transform='rotate%28120%29'/%3E%3C/g%3E%3C/symbol%3E%3C/defs%3E%3Cuse href='%23f' x='125.0' y='65.0' width='10' height='10' stroke='%239fcdee' stroke-width='3.2' transform='rotate%2815 130 70%29'/%3E%3Cuse href='%23f' x='125.0' y='65.0' width='10' height='10' stroke='%23fff' stroke-width='1.6' transform='rotate%2815 130 70%29'/%3E%3Cuse href='%23f' x='45.5' y='145.5' width='9' height='9' stroke='%239fcdee' stroke-width='3.2' transform='rotate%2835 50 150%29'/%3E%3Cuse href='%23f' x='45.5' y='145.5' width='9' height='9' stroke='%23fff' stroke-width='1.6' transform='rotate%2835 50 150%29'/%3E%3Cuse href='%23f' x='180.0' y='185.0' width='10' height='10' stroke='%239fcdee' stroke-width='3.2' transform='rotate%280 185 190%29'/%3E%3Cuse href='%23f' x='180.0' y='185.0' width='10' height='10' stroke='%23fff' stroke-width='1.6' transform='rotate%280 185 190%29'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='157' height='157'%3E%3Cdefs%3E%3Csymbol id='f' viewBox='-12 -12 24 24'%3E%3Cg fill='none' stroke-linecap='round'%3E%3Cg id='a'%3E%3Cpath d='M0-9V9M0-6l-2.5-2.5M0-6l2.5-2.5M0 6l-2.5 2.5M0 6l2.5 2.5'/%3E%3C/g%3E%3Cuse href='%23a' transform='rotate%2860%29'/%3E%3Cuse href='%23a' transform='rotate%28120%29'/%3E%3C/g%3E%3C/symbol%3E%3C/defs%3E%3Cuse href='%23f' x='26.5' y='56.5' width='7' height='7' stroke='%239fcdee' stroke-width='3.2' transform='rotate%2820 30 60%29'/%3E%3Cuse href='%23f' x='26.5' y='56.5' width='7' height='7' stroke='%23fff' stroke-width='1.6' transform='rotate%2820 30 60%29'/%3E%3Cuse href='%23f' x='107.0' y='17.0' width='6' height='6' stroke='%239fcdee' stroke-width='3.2' transform='rotate%280 110 20%29'/%3E%3Cuse href='%23f' x='107.0' y='17.0' width='6' height='6' stroke='%23fff' stroke-width='1.6' transform='rotate%280 110 20%29'/%3E%3Cuse href='%23f' x='86.5' y='116.5' width='7' height='7' stroke='%239fcdee' stroke-width='3.2' transform='rotate%2845 90 120%29'/%3E%3Cuse href='%23f' x='86.5' y='116.5' width='7' height='7' stroke='%23fff' stroke-width='1.6' transform='rotate%2845 90 120%29'/%3E%3C/svg%3E");
+  background-size:
+    379px 379px,
+    283px 283px,
+    211px 211px,
+    157px 157px;
+  animation: xmas-snow 40s linear infinite;
+}
+
+@keyframes xmas-snow {
+  to {
+    background-position:
+      379px 758px,
+      -283px 566px,
+      0px 211px,
+      157px 157px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .xmas::after {
+    animation: none;
+  }
+}
+/* stylelint-enable */

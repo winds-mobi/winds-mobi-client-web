@@ -1,0 +1,173 @@
+/* stylelint-disable */
+/*
+ * The 80s look (app/utils/color-scheme.ts): 1985 neon on a night sky, the
+ * look of Jungfrau Kung Fare. Its colours are a Frontile theme in
+ * frontile.config.mjs; everything else is here, as variables on the theme's
+ * class, the way Frontile's theming docs customise a theme. Components only
+ * read tokens, each with the stock look as its fallback, so nothing outside
+ * this file and the config knows this look exists.
+ *
+ * The faces are @font-face rules only: the browser downloads a font file
+ * once something on the page uses that family, so other looks never fetch
+ * them.
+ */
+@import '@fontsource-variable/orbitron';
+@import '@fontsource-variable/space-grotesk';
+@import '@fontsource/monoton';
+@import '@fontsource/vt323';
+
+.eighties {
+  /* Faces: Frontile's type roles, Tailwind's `font-sans` (the app's own
+     text), the LED readouts (labels, card titles, station metadata) and the
+     chrome logo. Monoton and VT323 have no bold: never fake one. */
+  --font-sans:
+    'Space Grotesk Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-body: var(--font-sans);
+  --font-label: var(--font-body);
+  --font-caption: var(--font-body);
+  --font-header: 'Orbitron Variable', system-ui, sans-serif;
+  --font-readout: 'VT323', ui-monospace, monospace;
+  --font-logo: 'Monoton', 'Orbitron Variable', system-ui, sans-serif;
+  --font-control: var(--font-header);
+  font-synthesis-weight: none;
+
+  /* VT323 is small for its size: scale it to a legible x-height wherever a
+     readout sits, at whatever size that is. */
+  --readout-adjust: 0.62;
+
+  /* Controls: chrome lettering, a dark track with a pink edge, a sunset for
+     what is selected or the main action, and neon glows */
+  --control-case: uppercase;
+  --control-active-ink: #fff;
+  --control-edge: color-mix(in oklab, var(--color-primary) 35%, transparent);
+  --fill-active: linear-gradient(
+    90deg,
+    var(--color-primary),
+    #b026ff,
+    var(--color-tertiary)
+  );
+  --fill-accent: var(--fill-active);
+  --glow-active: drop-shadow(
+    0 0 0.45rem color-mix(in oklab, var(--color-primary) 70%, transparent)
+  );
+  --glow-control: drop-shadow(
+    0 0 0.35rem color-mix(in oklab, var(--color-secondary) 60%, transparent)
+  );
+
+  /* Fields and popovers: a cyan tube, a pink edge */
+  --field-edge: color-mix(in oklab, var(--color-secondary) 60%, transparent);
+  --field-ink: var(--color-secondary-bolder);
+  --popover-edge: color-mix(in oklab, var(--color-primary) 60%, transparent);
+  --card-edge: color-mix(in oklab, var(--color-primary) 35%, transparent);
+
+  /* Readouts: cyan labels on glowing tiles, pink titles, glowing values */
+  --readout-ink: color-mix(in oklab, var(--color-secondary) 90%, transparent);
+  --readout-icon: var(--color-secondary);
+  --readout-glow: 0 0 0.5rem currentcolor;
+  --heading-ink: var(--color-primary-strong);
+  --heading-glow: 0 0 0.5rem var(--color-primary);
+  --tile-fill: color-mix(in oklab, var(--color-surface-app) 70%, transparent);
+  --tile-edge: color-mix(in oklab, var(--color-secondary) 45%, transparent);
+  --tile-glow:
+    0 0 0.5rem color-mix(in oklab, var(--color-secondary) 25%, transparent),
+    inset 0 0 0.75rem
+      color-mix(in oklab, var(--color-secondary) 18%, transparent);
+
+  /* The logo: the chrome of an 80s movie title */
+  --logo-fill: linear-gradient(
+    180deg,
+    #e9f9ff 0%,
+    #8fd9ff 38%,
+    #1b2a6b 50%,
+    #ff9df0 52%,
+    #fff 70%,
+    #ff2bd6 100%
+  );
+  --logo-ink: transparent;
+  --logo-adjust: 0.75;
+  --logo-glow: drop-shadow(0 0 0.35rem rgb(255 43 214 / 65%))
+    drop-shadow(0 2px 0 #2a0b4f);
+}
+
+/* The map's daytime tiles turned into a neon night. The arrows are markers
+   above the canvas, so they keep their wind colours. */
+.eighties .maplibregl-canvas {
+  filter: invert(1) brightness(0.75) sepia(0.7) hue-rotate(225deg) saturate(2.2)
+    contrast(1.1);
+}
+
+/* The scenery, behind every page that isn't the map (whose canvas covers
+   it): a sun sinking into a laser grid, and old TV lines over everything.
+   Pseudo-elements of <body> and <html>, so no markup knows about them; they
+   never catch a click. */
+.eighties body::before,
+.eighties body::after,
+.eighties::after {
+  content: '';
+  position: fixed;
+  pointer-events: none;
+}
+
+/* The sun: a gradient disc cut into stripes towards the horizon */
+.eighties body::before {
+  z-index: -1;
+  left: 50%;
+  bottom: 32vh;
+  width: min(60vw, 26rem);
+  aspect-ratio: 1;
+  translate: -50% 50%;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #ffe600 0%, #ff7a18 45%, #ff2bd6 100%);
+  mask-image: linear-gradient(
+    180deg,
+    #000 0 52%,
+    transparent 52% 55%,
+    #000 55% 63%,
+    transparent 63% 67%,
+    #000 67% 74%,
+    transparent 74% 79%,
+    #000 79% 85%,
+    transparent 85% 91%,
+    #000 91%
+  );
+  filter: drop-shadow(0 0 2.5rem rgb(255 43 214 / 50%));
+}
+
+/* The laser grid, in perspective under the horizon, scrolling towards us */
+.eighties body::after {
+  z-index: -1;
+  inset: auto -50% 0;
+  height: 32vh;
+  background-color: var(--color-surface-app);
+  background-image:
+    linear-gradient(to right, rgb(255 43 214 / 70%) 2px, transparent 2px),
+    linear-gradient(to bottom, rgb(255 43 214 / 70%) 2px, transparent 2px);
+  background-size: 4rem 4rem;
+  transform: perspective(14rem) rotateX(62deg);
+  transform-origin: top center;
+  animation: eighties-grid 1.6s linear infinite;
+}
+
+@keyframes eighties-grid {
+  to {
+    background-position: 0 4rem;
+  }
+}
+
+/* Old TV lines over everything */
+.eighties::after {
+  z-index: 3000;
+  inset: 0;
+  background: repeating-linear-gradient(
+    180deg,
+    rgb(0 0 0 / 0%) 0 2px,
+    rgb(0 0 0 / 18%) 2px 3px
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .eighties body::after {
+    animation: none;
+  }
+}
+/* stylelint-enable */

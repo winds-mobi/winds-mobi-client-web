@@ -1,5 +1,22 @@
 # Changelog
 
+## v0.38.0 - 2026-12-07
+
+### Added
+
+- **Three new looks: 80s, Retro and Christmas.** **80s** is a night sky: neon colours, glowing buttons, a chrome logo, LED-style labels and readouts, a night map, and a sun sinking into a laser grid behind the pages, under old TV scanlines. **Retro** is an old camping poster: slab lettering on cream paper, cards and buttons as stickers with hard mustard shadows, the stripes of a 70s sunset under the navbar, and a map like an old print. **Christmas** is a frozen winter morning: ice blue and lavender on frosted white, round friendly lettering, icicles hanging from the navbar, snowflakes drifting over everything and a frosty map.
+
+### Changed
+
+- **Appearance** now has a look for light mode and a look for dark mode, and switches between them with your device. Choose any look for either, or the same look for both to keep it all the time. Both start at **Light** and **Dark**, so nothing changes until you pick something else. A light or dark choice made before this update is reset.
+- The map's zoom, compass and 3D buttons now wear the look you picked, instead of staying white in every look.
+- The README links to screenshots of winds.mobi in every look.
+
+### Fixed
+
+- The size and style pickers in **Settings** no longer make the page scroll sideways on narrow phones: when their options don't fit, they scroll on their own.
+- The icons in the search box and in selects (the binoculars and the up/down arrows) are now dark enough to read in every look. Before, they were a faint grey that barely stood out from the box.
+
 ## v0.37.0 - 2026-12-06
 
 ### Added

@@ -1,0 +1,87 @@
+/* stylelint-disable */
+/*
+ * The Retro look (app/utils/color-scheme.ts): an old camping poster, after
+ * cowtent-core's basecamp theme. Slab lettering on cream paper, cards as
+ * stickers with a dark edge and a hard shadow that doesn't blur, and the
+ * stripes of a 70s sunset under the navbar. Its colours are a Frontile theme
+ * in frontile.config.mjs; everything else is here, as variables on the
+ * theme's class, read by components with the stock look as fallback (see
+ * app/theme.ts).
+ *
+ * The faces are @font-face rules only: the browser downloads a font file
+ * once something on the page uses that family, so other looks never fetch
+ * them.
+ */
+@import '@fontsource-variable/rokkitt';
+@import '@fontsource-variable/bitter';
+
+.retro {
+  /* The poster's own colours besides the theme's: the ink of its edges and
+     the mustard of its stickers and sunset */
+  --retro-ink: #1f1a14;
+  --retro-mustard: #e5b443;
+
+  /* Faces: Rokkitt for headings, controls, readouts and the name; Bitter
+     for the text */
+  --font-sans:
+    'Bitter Variable', ui-serif, georgia, serif, 'Apple Color Emoji',
+    'Segoe UI Emoji', 'Noto Color Emoji';
+  --font-body: var(--font-sans);
+  --font-label: var(--font-body);
+  --font-caption: var(--font-body);
+  --font-header: 'Rokkitt Variable', ui-serif, georgia, serif;
+  --font-readout: var(--font-header);
+  --font-logo: var(--font-header);
+  --font-control: var(--font-header);
+
+  /* Controls: an inked track, a mustard sticker for what is selected, and
+     hard shadows. Outline buttons are filled with paper, so each is a solid
+     sticker and its shadow falls behind it rather than tracing its ring and
+     icon. */
+  --control-fill: var(--color-surface-card);
+  --control-edge: var(--retro-ink);
+  --control-active-ink: var(--retro-ink);
+  --fill-active: linear-gradient(var(--retro-mustard), var(--retro-mustard));
+  --glow-active: drop-shadow(2px 2px 0 var(--retro-ink));
+  --glow-control: drop-shadow(3px 3px 0 var(--retro-mustard));
+
+  /* Fields, popovers and cards: inked edges; cards lift off the paper on a
+     mustard shadow */
+  --field-edge: var(--retro-ink);
+  --field-ink: var(--color-neutral-bolder);
+  --popover-edge: var(--retro-ink);
+  --card-edge: var(--retro-ink);
+  --card-lift: drop-shadow(6px 6px 0 var(--retro-mustard));
+
+  /* Readouts: lake labels on paper tiles with a lake shadow, rust titles */
+  --readout-ink: var(--color-secondary-firm);
+  --readout-icon: var(--color-secondary);
+  --heading-ink: var(--color-primary);
+  --tile-fill: var(--color-neutral-subtle);
+  --tile-edge: var(--retro-ink);
+  --tile-glow: 3px 3px 0 #8ec4c9;
+
+  /* The name: ink with a mustard shadow, like the poster's title */
+  --logo-glow: drop-shadow(2px 2px 0 var(--retro-mustard));
+
+  /* The sunset under the navbar: mustard into lake, each stripe thinner,
+     over a line of ink */
+  --navbar-art: linear-gradient(
+    180deg,
+    var(--retro-mustard) 0 6px,
+    transparent 6px 9px,
+    #8ec4c9 9px 13px,
+    transparent 13px 16px,
+    var(--color-secondary) 16px 19px,
+    transparent 19px 21px,
+    var(--retro-ink) 21px 22px
+  );
+  --navbar-art-height: 22px;
+}
+
+/* The map like an old print: warmer and a little faded. The arrows are
+   markers above the canvas, so they keep their wind colours. */
+.retro .maplibregl-canvas {
+  filter: sepia(0.35) saturate(0.85) contrast(0.95) brightness(1.02);
+}
+/* stylelint-enable */

@@ -36,11 +36,17 @@ settings:
   colorScheme:
     label: Appearance
     description: >-
-      Light or dark colours. Auto follows your device's setting.
-    schemes:
-      auto: Auto
+      The look for when your device is in light mode, and the one for dark
+      mode. Pick the same look for both to keep it whatever your device is set
+      to.
+    lightMode: In light mode
+    darkMode: In dark mode
+    themes:
       light: Light
       dark: Dark
+      eighties: 80s
+      retro: Retro
+      xmas: Christmas
   stationPanelSize:
     label: Station detail size
     description: >-
