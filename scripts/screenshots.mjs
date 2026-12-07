@@ -1,6 +1,7 @@
 #!/usr/bin/env node
-// Regenerates docs/screenshots/winds-mobi-mobile.png: three phone-framed
-// screenshots of winds.mobi side by side, in one image.
+// Regenerates docs/screenshots/winds-mobi-mobile-<look>.png, one image per
+// Appearance look: three phone-framed screenshots of winds.mobi side by side.
+// The README shows the Light one.
 //
 //   1. the map around Interlaken, with "you are here" on the Harder Kulm
 //   2. the Höhematte station panel at full size
@@ -15,17 +16,14 @@
 //   node scripts/screenshots.mjs                      # against https://winds.mobi
 //   docker compose exec ui pnpm screenshots           # same, from the dev container
 //   WINDS_MOBI_URL=http://localhost:4200 node scripts/screenshots.mjs
-//   THEME=eighties-dark OUT=docs/screenshots/winds-mobi-mobile-80s.png \
-//     node scripts/screenshots.mjs
+//   LOOKS=light,eighties-dark node scripts/screenshots.mjs   # only these looks
 //
 // Environment:
 //   WINDS_MOBI_URL  app to screenshot (default https://winds.mobi)
 //   CHROME_PATH     browser binary (default: first Chrome/Chromium found)
-//   OUT             output file (default docs/screenshots/winds-mobi-mobile.png)
+//   OUT_DIR         where the images go (default docs/screenshots)
 //   SETTLE_MS       how long to let each page load and draw (default 9000)
-//   THEME           Appearance look to wear in every shot, in both light and
-//                   dark mode (see app/utils/color-scheme.ts; default: the
-//                   app's own default)
+//   LOOKS           comma-separated Appearance looks to shoot (default: all)
 
 import { spawn } from 'node:child_process';
 import { existsSync } from 'node:fs';
@@ -39,16 +37,16 @@ const BASE_URL = (process.env.WINDS_MOBI_URL ?? 'https://winds.mobi').replace(
   /\/$/,
   '',
 );
-const OUT = resolve(
-  process.env.OUT ?? join(ROOT, 'docs/screenshots/winds-mobi-mobile.png'),
-);
+const OUT_DIR = resolve(process.env.OUT_DIR ?? join(ROOT, 'docs/screenshots'));
 const SETTLE_MS = Number(process.env.SETTLE_MS ?? 9000);
-const THEME_SETTINGS = process.env.THEME
-  ? {
-      'settings.lightTheme': process.env.THEME,
-      'settings.darkTheme': process.env.THEME,
-    }
-  : {};
+
+// Every Appearance look, as THEME_NAMES in app/utils/color-scheme.ts lists
+// them (this script has no build step, so it can't import that file): keep
+// the two in step when adding a look.
+const ALL_LOOKS = ['light', 'dark', 'eighties-light', 'eighties-dark'];
+const LOOKS = process.env.LOOKS
+  ? process.env.LOOKS.split(',').map((look) => look.trim())
+  : ALL_LOOKS;
 
 // The Harder Kulm restaurant, above Interlaken.
 const HERE = { latitude: 46.6967, longitude: 7.8514 };
@@ -61,20 +59,27 @@ const IPHONE_UA =
   'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1';
 
 // Each shot starts from a fresh tab with these app settings in localStorage
-// (the app stores them JSON-encoded, see app/services/settings.ts).
-const SHOTS = [
-  { name: 'map', path: `/map?${MAP_VIEW}`, settings: { ...THEME_SETTINGS } },
-  {
-    name: 'station',
-    path: `/map/${STATION_ID}?${MAP_VIEW}`,
-    settings: { ...THEME_SETTINGS, 'settings.stationPanelSize': 'full' },
-  },
-  {
-    name: 'nearby',
-    path: '/nearby',
-    settings: { ...THEME_SETTINGS, 'settings.nearbyCompactList': true },
-  },
-];
+// (the app stores them JSON-encoded, see app/services/settings.ts). The look
+// goes in both Appearance slots, so it's worn whatever mode the browser is in.
+const shotsFor = (look) => {
+  const appearance = {
+    'settings.lightTheme': look,
+    'settings.darkTheme': look,
+  };
+  return [
+    { name: 'map', path: `/map?${MAP_VIEW}`, settings: { ...appearance } },
+    {
+      name: 'station',
+      path: `/map/${STATION_ID}?${MAP_VIEW}`,
+      settings: { ...appearance, 'settings.stationPanelSize': 'full' },
+    },
+    {
+      name: 'nearby',
+      path: '/nearby',
+      settings: { ...appearance, 'settings.nearbyCompactList': true },
+    },
+  ];
+};
 
 function findChrome() {
   const candidates = [
@@ -285,15 +290,17 @@ async function composeImage(port, shots) {
 const profileDir = await mkdtemp(join(tmpdir(), 'winds-mobi-screenshots-'));
 const { chrome, port } = await launchChrome(profileDir);
 try {
-  const shots = [];
-  for (const shot of SHOTS) {
-    console.log(`Shooting ${shot.name}: ${BASE_URL}${shot.path}`);
-    shots.push(await shootPhone(port, shot));
+  await mkdir(OUT_DIR, { recursive: true });
+  for (const look of LOOKS) {
+    const shots = [];
+    for (const shot of shotsFor(look)) {
+      console.log(`Shooting ${look} ${shot.name}: ${BASE_URL}${shot.path}`);
+      shots.push(await shootPhone(port, shot));
+    }
+    const out = join(OUT_DIR, `winds-mobi-mobile-${look}.png`);
+    await writeFile(out, await composeImage(port, shots));
+    console.log(`Wrote ${out}`);
   }
-  const image = await composeImage(port, shots);
-  await mkdir(dirname(OUT), { recursive: true });
-  await writeFile(OUT, image);
-  console.log(`Wrote ${OUT}`);
 } finally {
   chrome.kill();
   await sleep(300);
