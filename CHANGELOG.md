@@ -10,6 +10,7 @@
 
 - **Appearance** now has a look for light mode and a look for dark mode, and switches between them with your device. Choose any look for either, or the same look for both to keep it all the time. Both start at **Light** and **Dark**, so nothing changes until you pick something else. A light or dark choice made before this update is reset.
 - The map's zoom, compass and 3D buttons now wear the look you picked, instead of staying white in every look.
+- The README links to screenshots of winds.mobi in every look.
 
 ### Fixed
 
