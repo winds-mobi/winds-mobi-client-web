@@ -1,5 +1,19 @@
 # Changelog
 
+## Unreleased
+
+### Added
+
+- **Two new looks: 80s day and 80s night.** Neon colours, glowing buttons, a chrome logo, LED-style labels and readouts, and a sun sinking into a laser grid behind the pages, under old TV scanlines. 80s day is a pastel sunrise; 80s night is a night sky, with a night map to match.
+
+### Changed
+
+- **Appearance** now has a look for light mode and a look for dark mode, and switches between them with your device. Choose any look for either, or the same look for both to keep it all the time. Both start at **Light** and **Dark**, so nothing changes until you pick something else. A light or dark choice made before this update is reset.
+
+### Fixed
+
+- The size and style pickers in **Settings** no longer make the page scroll sideways on narrow phones: when their options don't fit, they scroll on their own.
+
 ## v0.37.0 - 2026-12-06
 
 ### Added

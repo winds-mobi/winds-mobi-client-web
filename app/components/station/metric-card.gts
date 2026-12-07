@@ -92,21 +92,26 @@ export default class StationMetricCard extends Component<StationMetricCardSignat
   <template>
     {{#if this.hasValue}}
       <div
-        class="flex items-center justify-between gap-2 rounded-md bg-neutral-subtle px-2 py-1.5 text-base font-semibold ring-1 ring-neutral-subtle md:rounded-xl md:px-3 md:py-2.5 md:text-lg"
+        class="flex items-center justify-between gap-2 rounded-md bg-[var(--tile-fill,var(--color-neutral-subtle))] px-2 py-1.5 text-base font-semibold ring-1 ring-[color:var(--tile-edge,var(--color-neutral-subtle))] shadow-[var(--tile-glow,0_0_#0000)] md:rounded-xl md:px-3 md:py-2.5 md:text-lg"
         ...attributes
       >
         {{#if @icon}}
           <dt class="sr-only">{{@label}}</dt>
-          <@icon class="text-neutral-bolder" />
+          <@icon
+            class="text-[color:var(--readout-icon,var(--color-neutral-bolder))]"
+          />
         {{else}}
           <dt
-            class="text-[11px] font-medium leading-tight text-neutral-firm md:text-xs
+            class="text-[11px] font-medium leading-tight text-[color:var(--readout-ink,var(--color-neutral-firm))] md:text-xs font-[family-name:var(--font-readout)] [font-size-adjust:var(--readout-adjust,none)] [text-transform:var(--control-case,none)]
               {{@labelClass}}"
           >
             {{@label}}
           </dt>
         {{/if}}
-        <dd class="text-right leading-tight {{@valueClass}}">
+        <dd
+          class="text-right leading-tight [text-shadow:var(--readout-glow,none)]
+            {{@valueClass}}"
+        >
           {{this.formattedValue}}
         </dd>
       </div>

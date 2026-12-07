@@ -13,11 +13,18 @@ export interface StationMetaItemSignature {
 }
 
 const StationMetaItem: TOC<StationMetaItemSignature> = <template>
-  <div class="flex items-center gap-1.5">
+  {{! A readout: a theme can set it in its own face (see the theme tokens
+    in app/theme.ts). }}
+  <div
+    class="flex items-center gap-1.5 font-[family-name:var(--font-readout)] [font-size-adjust:var(--readout-adjust,none)]"
+  >
     <dt class="sr-only">{{@label}}</dt>
     <dd class="m-0 inline-flex items-center gap-1.5" ...attributes>
       {{#if @icon}}
-        <@icon @size={{14}} class="text-neutral-firm" />
+        <@icon
+          @size={{14}}
+          class="text-[color:var(--readout-icon,var(--color-neutral-firm))]"
+        />
       {{/if}}
       {{yield}}
     </dd>

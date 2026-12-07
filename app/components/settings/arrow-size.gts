@@ -55,10 +55,10 @@ export default class SettingsArrowSize extends Component<SettingsArrowSizeSignat
 
   <template>
     <div
-      class="grid items-start gap-3 sm:grid-cols-[minmax(0,1fr)_14rem] sm:items-center sm:gap-4"
+      class="grid grid-cols-[minmax(0,1fr)] items-start gap-3 sm:grid-cols-[minmax(0,1fr)_14rem] sm:items-center sm:gap-4"
       ...attributes
     >
-      <div class="flex flex-col gap-2">
+      <div class="flex min-w-0 flex-col gap-2">
         <div>
           <Label id={{this.labelId}}>
             {{t "settings.arrowSize.label"}}
@@ -68,21 +68,26 @@ export default class SettingsArrowSize extends Component<SettingsArrowSizeSignat
           </FormDescription>
         </div>
 
-        <SegmentedControl
-          @value={{this.settings.arrowSize}}
-          @onChange={{this.select}}
-          @isFullWidth={{true}}
-          aria-labelledby={{this.labelId}}
-          aria-describedby={{this.descriptionId}}
-          data-test-setting="arrowSize"
-          as |Ctl|
-        >
-          {{#each this.sizes as |size|}}
-            <Ctl.Item @value={{size}} data-test-arrow-size={{size}}>
-              {{t (concat "settings.arrowSize.sizes." size)}}
-            </Ctl.Item>
-          {{/each}}
-        </SegmentedControl>
+        {{! Scrolls sideways when the items don't fit, e.g. in a wide theme font
+        on a phone, instead of widening the page. }}
+        <div class="overflow-x-auto">
+          <SegmentedControl
+            @value={{this.settings.arrowSize}}
+            @onChange={{this.select}}
+            @isFullWidth={{true}}
+            class="min-w-max"
+            aria-labelledby={{this.labelId}}
+            aria-describedby={{this.descriptionId}}
+            data-test-setting="arrowSize"
+            as |Ctl|
+          >
+            {{#each this.sizes as |size|}}
+              <Ctl.Item @value={{size}} data-test-arrow-size={{size}}>
+                {{t (concat "settings.arrowSize.sizes." size)}}
+              </Ctl.Item>
+            {{/each}}
+          </SegmentedControl>
+        </div>
       </div>
 
       {{! A visual aid only: the control carries the setting. Tall

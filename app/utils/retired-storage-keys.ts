@@ -17,6 +17,9 @@ export const RETIRED_STORAGE_KEYS: readonly string[] = [
   'settings.favoritesFeatureEnabled',
   // The last map view; the whole last URL is remembered instead (#204).
   'map.lastView',
+  // Appearance's Auto/Light/Dark; it is now a look per device mode
+  // (settings.lightTheme / settings.darkTheme).
+  'settings.colorScheme',
 ];
 
 // Goes through the tracked-local-storage service rather than raw

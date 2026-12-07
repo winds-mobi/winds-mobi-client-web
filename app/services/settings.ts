@@ -1,9 +1,10 @@
 import Service from '@ember/service';
 import { trackedInLocalStorage } from 'ember-tracked-local-storage';
 import {
-  DEFAULT_COLOR_SCHEME,
-  isColorScheme,
-  type ColorScheme,
+  DEFAULT_DARK_THEME,
+  DEFAULT_LIGHT_THEME,
+  isTheme,
+  type Theme,
 } from 'winds-mobi-client-web/utils/color-scheme';
 import {
   DEFAULT_ARROW_STYLE,
@@ -146,24 +147,41 @@ export default class SettingsService extends Service {
     this.storedArrowStyle = style;
   }
 
-  // Light, dark, or following the browser (#223; applied by the
-  // apply-color-scheme modifier on the application template). Read through
-  // `colorScheme`, which falls back to the default for anything this app
-  // doesn't offer.
+  // Appearance (#223): the look worn while the device is in light mode and
+  // the one in dark mode, any look for either (utils/color-scheme.ts; applied
+  // by the apply-color-scheme modifier on the application template). Read
+  // through `lightTheme` / `darkTheme`, which fall back to Light and Dark for
+  // anything this app doesn't offer.
   @trackedInLocalStorage({
-    keyName: 'settings.colorScheme',
-    defaultValue: DEFAULT_COLOR_SCHEME,
+    keyName: 'settings.lightTheme',
+    defaultValue: DEFAULT_LIGHT_THEME,
   })
-  storedColorScheme!: unknown;
+  storedLightTheme!: unknown;
 
-  get colorScheme(): ColorScheme {
-    return isColorScheme(this.storedColorScheme)
-      ? this.storedColorScheme
-      : DEFAULT_COLOR_SCHEME;
+  get lightTheme(): Theme {
+    return isTheme(this.storedLightTheme)
+      ? this.storedLightTheme
+      : DEFAULT_LIGHT_THEME;
   }
 
-  setColorScheme(scheme: ColorScheme): void {
-    this.storedColorScheme = scheme;
+  setLightTheme(theme: Theme): void {
+    this.storedLightTheme = theme;
+  }
+
+  @trackedInLocalStorage({
+    keyName: 'settings.darkTheme',
+    defaultValue: DEFAULT_DARK_THEME,
+  })
+  storedDarkTheme!: unknown;
+
+  get darkTheme(): Theme {
+    return isTheme(this.storedDarkTheme)
+      ? this.storedDarkTheme
+      : DEFAULT_DARK_THEME;
+  }
+
+  setDarkTheme(theme: Theme): void {
+    this.storedDarkTheme = theme;
   }
 
   // Beta feature: hiding a station (app/components/station/actions-menu.gts)

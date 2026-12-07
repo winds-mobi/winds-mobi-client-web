@@ -15,12 +15,17 @@
 //   node scripts/screenshots.mjs                      # against https://winds.mobi
 //   docker compose exec ui pnpm screenshots           # same, from the dev container
 //   WINDS_MOBI_URL=http://localhost:4200 node scripts/screenshots.mjs
+//   THEME=eighties-dark OUT=docs/screenshots/winds-mobi-mobile-80s.png \
+//     node scripts/screenshots.mjs
 //
 // Environment:
 //   WINDS_MOBI_URL  app to screenshot (default https://winds.mobi)
 //   CHROME_PATH     browser binary (default: first Chrome/Chromium found)
 //   OUT             output file (default docs/screenshots/winds-mobi-mobile.png)
 //   SETTLE_MS       how long to let each page load and draw (default 9000)
+//   THEME           Appearance look to wear in every shot, in both light and
+//                   dark mode (see app/utils/color-scheme.ts; default: the
+//                   app's own default)
 
 import { spawn } from 'node:child_process';
 import { existsSync } from 'node:fs';
@@ -38,6 +43,12 @@ const OUT = resolve(
   process.env.OUT ?? join(ROOT, 'docs/screenshots/winds-mobi-mobile.png'),
 );
 const SETTLE_MS = Number(process.env.SETTLE_MS ?? 9000);
+const THEME_SETTINGS = process.env.THEME
+  ? {
+      'settings.lightTheme': process.env.THEME,
+      'settings.darkTheme': process.env.THEME,
+    }
+  : {};
 
 // The Harder Kulm restaurant, above Interlaken.
 const HERE = { latitude: 46.6967, longitude: 7.8514 };
@@ -52,16 +63,16 @@ const IPHONE_UA =
 // Each shot starts from a fresh tab with these app settings in localStorage
 // (the app stores them JSON-encoded, see app/services/settings.ts).
 const SHOTS = [
-  { name: 'map', path: `/map?${MAP_VIEW}`, settings: {} },
+  { name: 'map', path: `/map?${MAP_VIEW}`, settings: { ...THEME_SETTINGS } },
   {
     name: 'station',
     path: `/map/${STATION_ID}?${MAP_VIEW}`,
-    settings: { 'settings.stationPanelSize': 'full' },
+    settings: { ...THEME_SETTINGS, 'settings.stationPanelSize': 'full' },
   },
   {
     name: 'nearby',
     path: '/nearby',
-    settings: { 'settings.nearbyCompactList': true },
+    settings: { ...THEME_SETTINGS, 'settings.nearbyCompactList': true },
   },
 ];
 

@@ -14,7 +14,7 @@ export interface StationSectionCardSignature {
 const StationSectionCard: TOC<StationSectionCardSignature> = <template>
   <Card @density="compact" class="flex h-full flex-col" ...attributes>
     <p
-      class="text-[11px] font-semibold uppercase tracking-[0.1em] text-neutral-firm md:text-xs md:tracking-[0.14em]
+      class="text-[11px] font-semibold uppercase tracking-[0.1em] text-[color:var(--heading-ink,var(--color-neutral-firm))] md:text-xs md:tracking-[0.14em] font-[family-name:var(--font-readout)] [font-size-adjust:var(--readout-adjust,none)] [text-shadow:var(--heading-glow,none)]
         {{@titleClass}}"
     >
       {{@title}}

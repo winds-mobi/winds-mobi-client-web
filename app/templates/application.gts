@@ -17,7 +17,7 @@ export default class ApplicationTemplate extends Component {
     <div
       class="flex min-h-0 flex-1 flex-col overflow-hidden bg-neutral-muted dark:bg-surface-canvas"
       {{rememberUrl}}
-      {{applyColorScheme this.settings.colorScheme}}
+      {{applyColorScheme this.settings.lightTheme this.settings.darkTheme}}
     >
       <Navbar />
       <PortalTarget class="z-[2001]" />

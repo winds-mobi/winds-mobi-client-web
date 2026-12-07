@@ -47,10 +47,10 @@ export default class SettingsArrowStyle extends Component<SettingsArrowStyleSign
 
   <template>
     <div
-      class="grid items-start gap-3 sm:grid-cols-[minmax(0,1fr)_14rem] sm:items-center sm:gap-4"
+      class="grid grid-cols-[minmax(0,1fr)] items-start gap-3 sm:grid-cols-[minmax(0,1fr)_14rem] sm:items-center sm:gap-4"
       ...attributes
     >
-      <div class="flex flex-col gap-2">
+      <div class="flex min-w-0 flex-col gap-2">
         <div>
           <Label id={{this.labelId}}>
             {{t "settings.arrowStyle.label"}}
@@ -60,21 +60,26 @@ export default class SettingsArrowStyle extends Component<SettingsArrowStyleSign
           </FormDescription>
         </div>
 
-        <SegmentedControl
-          @value={{this.settings.arrowStyle}}
-          @onChange={{this.select}}
-          @isFullWidth={{true}}
-          aria-labelledby={{this.labelId}}
-          aria-describedby={{this.descriptionId}}
-          data-test-setting="arrowStyle"
-          as |Ctl|
-        >
-          {{#each this.styles as |style|}}
-            <Ctl.Item @value={{style}} data-test-arrow-style={{style}}>
-              {{t (concat "settings.arrowStyle.styles." style)}}
-            </Ctl.Item>
-          {{/each}}
-        </SegmentedControl>
+        {{! Scrolls sideways when the items don't fit, e.g. in a wide theme font
+        on a phone, instead of widening the page. }}
+        <div class="overflow-x-auto">
+          <SegmentedControl
+            @value={{this.settings.arrowStyle}}
+            @onChange={{this.select}}
+            @isFullWidth={{true}}
+            class="min-w-max"
+            aria-labelledby={{this.labelId}}
+            aria-describedby={{this.descriptionId}}
+            data-test-setting="arrowStyle"
+            as |Ctl|
+          >
+            {{#each this.styles as |style|}}
+              <Ctl.Item @value={{style}} data-test-arrow-style={{style}}>
+                {{t (concat "settings.arrowStyle.styles." style)}}
+              </Ctl.Item>
+            {{/each}}
+          </SegmentedControl>
+        </div>
       </div>
 
       {{! A visual aid only: the control carries the setting. }}

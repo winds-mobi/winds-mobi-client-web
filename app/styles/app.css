@@ -8,6 +8,10 @@
 @source '../../node_modules/@frontile';
 @source '../../node_modules/frontile';
 
+/* Every look besides Light and Dark: its tokens, faces and scenery
+   (app/utils/color-scheme.ts). */
+@import './themes/eighties.css';
+
 /* The fill that makes a wind-direction chart marker look hollow (see
    app/utils/wind-direction-marker.ts): the colour of the card behind the
    chart, as a solid colour, so it hides the connecting line underneath. In
