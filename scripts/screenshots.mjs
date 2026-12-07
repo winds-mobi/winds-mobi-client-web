@@ -43,7 +43,7 @@ const SETTLE_MS = Number(process.env.SETTLE_MS ?? 9000);
 // Every Appearance look, as THEME_NAMES in app/utils/color-scheme.ts lists
 // them (this script has no build step, so it can't import that file): keep
 // the two in step when adding a look.
-const ALL_LOOKS = ['light', 'dark', 'eighties', 'retro'];
+const ALL_LOOKS = ['light', 'dark', 'eighties', 'retro', 'xmas'];
 const LOOKS = process.env.LOOKS
   ? process.env.LOOKS.split(',').map((look) => look.trim())
   : ALL_LOOKS;

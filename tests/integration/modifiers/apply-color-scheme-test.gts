@@ -121,7 +121,7 @@ module('Integration | Modifier | apply-color-scheme', function (hooks) {
 
     assert.strictEqual(token(), '', 'Dark stays stock');
 
-    for (const look of ['eighties', 'retro'] as const) {
+    for (const look of ['eighties', 'retro', 'xmas'] as const) {
       looks.look = look;
       await render(
         <template>

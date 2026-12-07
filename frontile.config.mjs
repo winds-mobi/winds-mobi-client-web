@@ -17,7 +17,8 @@ const neon = (fill, [subtle, muted, mild, firm, strong, bolder]) => ({
 // dark themes. Frontile writes each theme's colours as CSS variables on that
 // theme's class (light is also the default, on :root) and registers them as
 // Tailwind colours, so `bg-wind-05` / `text-wind-05` / `var(--color-wind-05)`
-// switch with the Appearance setting (#223). The other looks (80s, Retro)
+// switch with the Appearance setting (#223). The other looks (80s, Retro,
+// Christmas)
 // are themes of their own, built on dark or light (utils/color-scheme.ts).
 //
 // Wind bands (the map legend's 5 km/h steps): the light colours are the
@@ -233,6 +234,72 @@ export default frontile({
           drawer: '#fffaf0',
           input: '#fffaf0',
           modal: '#fffaf0',
+        },
+      },
+    },
+    // The Christmas look: a frozen winter morning. Pale ice and frosted
+    // white, ice blue and lavender with a little pink, all of it cute rather
+    // than solemn. Built on `light`, so it keeps the light wind bands.
+    // (Frontile writes the themes in order of their names and a look must
+    // come after the theme it extends, so its class sorts after `light`: see
+    // tests/unit/utils/color-scheme-test.ts.)
+    xmas: {
+      extend: 'light',
+      colors: {
+        // Greys turned to frost and the slate blue of a winter shadow
+        neutral: {
+          subtle: '#f3f8fd',
+          muted: '#e4eef8',
+          soft: '#cddcec',
+          mild: '#9fb4cc',
+          DEFAULT: '#6f86a3',
+          firm: '#4a5f7a',
+          strong: '#2e3f57',
+          bolder: '#1a2638',
+        },
+        // Ice blue
+        primary: {
+          subtle: '#eaf5fd',
+          muted: '#d3eafb',
+          soft: '#2f8fd81f',
+          mild: '#7cc0ef',
+          DEFAULT: '#2f8fd8',
+          firm: '#1d73b8',
+          strong: '#155a92',
+          bolder: '#0d416c',
+        },
+        // Lavender
+        secondary: {
+          subtle: '#f1effc',
+          muted: '#e2defa',
+          soft: '#7c6fd61f',
+          mild: '#aaa1ea',
+          DEFAULT: '#7c6fd6',
+          firm: '#5f52bb',
+          strong: '#483d98',
+          bolder: '#322a73',
+        },
+        // Sugared pink
+        tertiary: {
+          subtle: '#fdeef5',
+          muted: '#fbdbe9',
+          soft: '#e86fa61f',
+          mild: '#f3a3c6',
+          DEFAULT: '#e86fa6',
+          firm: '#c9508a',
+          strong: '#a33a6e',
+          bolder: '#7a2752',
+        },
+        'on-primary': { DEFAULT: '#ffffff' },
+        surface: {
+          app: '#e8f3fc',
+          canvas: '#e8f3fc',
+          card: '#ffffff',
+          // The segmented controls' and tabs' track: packed snow
+          table: '#d9eaf8',
+          drawer: '#f7fbff',
+          input: '#ffffff',
+          modal: '#f7fbff',
         },
       },
     },

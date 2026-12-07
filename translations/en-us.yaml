@@ -46,6 +46,7 @@ settings:
       dark: Dark
       eighties: 80s
       retro: Retro
+      xmas: Christmas
   stationPanelSize:
     label: Station detail size
     description: >-

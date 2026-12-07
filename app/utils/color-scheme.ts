@@ -8,11 +8,16 @@
 // frontile.config.mjs, built on `light` or `dark`, with the rest of the look
 // in app/styles/themes/ as CSS variables; no component knows any look by
 // name.
+//
+// Frontile writes the themes in order of their names, and a look's colours
+// only win over its mode's when they come later, so a look's class must sort
+// after `light` or `dark` (the unit test checks).
 export const THEMES = {
   light: { mode: 'light' },
   dark: { mode: 'dark' },
   eighties: { mode: 'dark', className: 'eighties' },
   retro: { mode: 'light', className: 'retro' },
+  xmas: { mode: 'light', className: 'xmas' },
 } as const satisfies Record<
   string,
   { mode: 'light' | 'dark'; className?: string }
@@ -26,6 +31,7 @@ export const THEME_NAMES = [
   'dark',
   'eighties',
   'retro',
+  'xmas',
 ] as const satisfies readonly Theme[];
 
 export const DEFAULT_LIGHT_THEME: Theme = 'light';
