@@ -13,6 +13,7 @@
 ### Fixed
 
 - The size and style pickers in **Settings** no longer make the page scroll sideways on narrow phones: when their options don't fit, they scroll on their own.
+- The icons in the search box and in selects (the binoculars and the up/down arrows) are now dark enough to read in every look. Before, they were a faint grey that barely stood out from the box.
 
 ## v0.37.0 - 2026-12-06
 

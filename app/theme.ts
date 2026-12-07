@@ -12,6 +12,18 @@ const components = useStyles();
 // font with no fallback inherits, as stock). Light and Dark set none of them,
 // so they look exactly as stock; a look only sets variables (see
 // app/styles/themes/eighties.css). No component knows any look by name.
+// Every field's overrides. A look can give the field an edge and ink of its
+// own. The icons either side of it (the search's binoculars, a select's
+// chevrons) are `neutral-firm`, like the app's other small icons, rather
+// than Frontile's stock `neutral-soft`, a border shade too faint to read in
+// any look.
+const fieldSlots = {
+  input:
+    'border-[color:var(--field-edge,var(--color-neutral-soft))] text-[color:var(--field-ink,var(--color-neutral-strong))]',
+  startContent: 'text-neutral-firm',
+  endContent: 'text-neutral-firm',
+};
+
 registerCustomStyles({
   // Popovers (dropdown menus, select/autocomplete lists) float over the map
   // and the white station panel. The stock hairline border on a white
@@ -80,27 +92,9 @@ registerCustomStyles({
     ],
   }),
 
-  // Text fields (the navbar search) and selects (Appearance) can have an
-  // edge and ink of their own.
-  input: tv({
-    extend: components.input,
-    slots: {
-      input:
-        'border-[color:var(--field-edge,var(--color-neutral-soft))] text-[color:var(--field-ink,var(--color-neutral-strong))]',
-    },
-  }),
-  autocomplete: tv({
-    extend: components.autocomplete,
-    slots: {
-      input:
-        'border-[color:var(--field-edge,var(--color-neutral-soft))] text-[color:var(--field-ink,var(--color-neutral-strong))]',
-    },
-  }),
-  nativeSelect: tv({
-    extend: components.nativeSelect,
-    slots: {
-      input:
-        'border-[color:var(--field-edge,var(--color-neutral-soft))] text-[color:var(--field-ink,var(--color-neutral-strong))]',
-    },
-  }),
+  // Text fields (the navbar search) and selects (Appearance): see
+  // fieldSlots above.
+  input: tv({ extend: components.input, slots: fieldSlots }),
+  autocomplete: tv({ extend: components.autocomplete, slots: fieldSlots }),
+  nativeSelect: tv({ extend: components.nativeSelect, slots: fieldSlots }),
 });
