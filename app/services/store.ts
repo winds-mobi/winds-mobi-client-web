@@ -4,10 +4,12 @@ import { JSONAPICache } from '@warp-drive/json-api';
 import RefreshTrackingHandler from 'winds-mobi-client-web/handlers/refresh-tracking';
 import StationHandler from 'winds-mobi-client-web/handlers/station';
 import HistoryHandler from 'winds-mobi-client-web/handlers/history';
+import TimelineHandler from 'winds-mobi-client-web/handlers/timeline';
 import { withDefaults } from '@warp-drive/core/reactive';
 import type { ObjectSchema } from '@warp-drive/core/types/schema/fields';
 import type { ObjectValue } from '@warp-drive/core/types/json/raw';
 import { Type } from '@warp-drive/core/types/symbols';
+import type { TimelineSeries } from 'winds-mobi-client-web/utils/timeline';
 
 // Embedded object schema: location (no identity, just a shape)
 export const LocationSchema: ObjectSchema = {
@@ -93,6 +95,32 @@ export const HistorySchema = withDefaults({
     { name: 'timestamp', kind: 'field' },
   ],
 });
+
+// The map timeline: one record per station and day of the timeline (see
+// app/utils/timeline.ts), holding that day's readings as the API's compact
+// columns. Plain fields rather than a record per reading: a day is ~150
+// readings for each of ~500 stations, read only by index.
+export const StationTimelineSchema = withDefaults({
+  type: 'station-timeline',
+  fields: [
+    { name: 'stationId', kind: 'field' },
+    { name: 'chunkEnd', kind: 'field' },
+    { name: 'start', kind: 'field' },
+    { name: 'interval', kind: 'field' },
+    { name: 'directions', kind: 'field' },
+    { name: 'speeds', kind: 'field' },
+    { name: 'gusts', kind: 'field' },
+  ],
+});
+
+export type StationTimeline = TimelineSeries & {
+  id: string;
+  stationId: string;
+  // The end of the day these readings cover (epoch ms).
+  chunkEnd: number;
+
+  [Type]: 'station-timeline';
+};
 
 export type Station = {
   id: string;
@@ -180,10 +208,20 @@ composeReadingDerivation[Type] = 'composeReading';
 
 class AppStore extends useRecommendedStore({
   cache: JSONAPICache,
-  schemas: [LocationSchema, StationSchema, HistorySchema],
+  schemas: [
+    LocationSchema,
+    StationSchema,
+    HistorySchema,
+    StationTimelineSchema,
+  ],
   // RefreshTrackingHandler goes first so it sees every request that reaches
   // the network, whichever handler goes on to shape it.
-  handlers: [RefreshTrackingHandler, StationHandler, HistoryHandler],
+  handlers: [
+    RefreshTrackingHandler,
+    StationHandler,
+    TimelineHandler,
+    HistoryHandler,
+  ],
   derivations: [unwrapDerivation, composeReadingDerivation],
 }) {
   // `useRecommendedStore` configures a `DefaultCachePolicy`; the generic

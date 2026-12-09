@@ -5,8 +5,26 @@ import type { Future } from '@warp-drive/core/request';
 import { mapQuery } from 'winds-mobi-client-web/builders/station';
 import type {
   Station,
+  StationTimeline,
   StoreService,
 } from 'winds-mobi-client-web/services/store.js';
+import { timelineQuery } from 'winds-mobi-client-web/builders/timeline';
+import { getRequestState } from '@warp-drive/ember';
+import { Button } from 'frontile/buttons';
+import ClockCounterClockwise from 'ember-phosphor-icons/components/ph-clock-counter-clockwise';
+import MapTimelineBar from 'winds-mobi-client-web/components/map/timeline-bar';
+import {
+  availableRange,
+  clampToRange,
+  dayOf,
+  reachablePart,
+  shiftDays,
+  dayRequest,
+  readingAt,
+  TIMELINE_STEP_MS,
+  type MarkerReading,
+  type TimeRange,
+} from 'winds-mobi-client-web/utils/timeline';
 import { action } from '@ember/object';
 import { cached, tracked } from '@glimmer/tracking';
 import type RouterService from '@ember/routing/router-service';
@@ -162,6 +180,149 @@ export default class Map extends Component<MapSignature> {
   private legendControl: IControl = {
     onAdd: () => this.legendElement,
     onRemove: () => this.legendElement.remove(),
+  };
+
+  // The map timeline's on/off button, a control of MapLibre's own like the
+  // legend, so it sits in the same stack as the zoom and 3D buttons.
+  timelineToggleElement = Object.assign(document.createElement('div'), {
+    className: 'maplibregl-ctrl maplibregl-ctrl-group',
+  });
+  private timelineToggleControl: IControl = {
+    onAdd: () => this.timelineToggleElement,
+    onRemove: () => this.timelineToggleElement.remove(),
+  };
+
+  // The map timeline replays the stations' readings, one calendar day at a
+  // time, over the last week. While it's open, markers show the reading at
+  // `timelineAt` and can't be clicked: no station panel, just the arrows
+  // moving. `timelineAvailable` is what it can show, fixed when it's opened
+  // (up to that moment); undefined while it's closed. The day shown is its own
+  // state, not derived from `timelineAt`: the slider runs from 00:00 to 24:00
+  // of it, and 24:00 is already the next day's midnight.
+  @tracked private timelineAvailable?: TimeRange;
+  @tracked private timelineDayStart = 0;
+  @tracked timelineAt = 0;
+
+  // Opening a station (from search, say) closes the timeline.
+  get isTimelineOpen(): boolean {
+    return this.timelineAvailable !== undefined && !this.isStationPanelOpen;
+  }
+
+  toggleTimeline = () => {
+    if (this.isTimelineOpen) {
+      this.closeTimeline();
+      return;
+    }
+
+    const available = availableRange(Date.now());
+    this.timelineAvailable = available;
+    this.timelineDayStart = dayOf(available.end).start;
+    this.timelineAt = available.end;
+
+    if (this.isStationPanelOpen) {
+      void this.router.transitionTo('map');
+    }
+  };
+
+  closeTimeline = () => {
+    this.timelineAvailable = undefined;
+  };
+
+  // Moves within the day shown, never out of it.
+  moveTimeline = (at: number) => {
+    if (this.timelineAvailable === undefined) {
+      return;
+    }
+
+    const step = Math.round(at / TIMELINE_STEP_MS) * TIMELINE_STEP_MS;
+    this.timelineAt = clampToRange(
+      step,
+      reachablePart(this.timelineDay, this.timelineAvailable)
+    );
+  };
+
+  // Shows the day `days` days later (earlier when negative), at the same time
+  // of day as far as it has data.
+  changeTimelineDay = (days: number) => {
+    if (this.timelineAvailable === undefined) {
+      return;
+    }
+
+    const day = dayOf(shiftDays(this.timelineDay.start, days));
+    this.timelineDayStart = day.start;
+    this.timelineAt = clampToRange(
+      shiftDays(this.timelineAt, days),
+      reachablePart(day, this.timelineAvailable)
+    );
+  };
+
+  // The calendar day the slider shows: the timeline loads one day at a time.
+  @cached
+  get timelineDay(): TimeRange {
+    return dayOf(this.timelineDayStart);
+  }
+
+  // The readings of every station on the map over the slider's day; follows
+  // the stations as the map moves and the slider into another day.
+  @cached
+  get timelineRequest(): Future<{ data: StationTimeline[] }> | undefined {
+    if (!this.isTimelineOpen || this.stations.length === 0) {
+      return undefined;
+    }
+
+    const { beforeMs, durationS } = dayRequest(this.timelineDay);
+
+    return this.store.request(
+      timelineQuery(
+        this.stations.map((station) => station.id),
+        beforeMs,
+        durationS,
+        TIMELINE_STEP_MS / 1000
+      )
+    );
+  }
+
+  get isTimelineLoading(): boolean {
+    return this.timelineRequest
+      ? getRequestState(this.timelineRequest).isPending
+      : false;
+  }
+
+  // The last loaded day, kept on screen while the next request loads after a
+  // pan, like `lastStations`. A day loaded earlier comes back from the
+  // store's request cache when the slider returns to it.
+  @tracked private lastTimeline: StationTimeline[] = [];
+
+  commitTimeline = (timeline: StationTimeline[]) => {
+    this.lastTimeline = timeline;
+  };
+
+  // The latched day's series by station, while the slider is in that day.
+  // In another day (still loading), there are none: the latched readings
+  // would show a different time.
+  @cached
+  get timelineSeries(): ReadonlyMap<string, StationTimeline> | undefined {
+    const [first] = this.lastTimeline;
+
+    if (!first || first.chunkEnd !== this.timelineDay.end) {
+      return undefined;
+    }
+
+    return new globalThis.Map(
+      this.lastTimeline.map((station) => [station.stationId, station])
+    );
+  }
+
+  // What a station's marker shows: its latest reading, or while the timeline
+  // is open, its reading at the timeline's time. No marker when it has none
+  // then (not loaded yet, or no reading that early).
+  readingFor = (station: Station): MarkerReading | undefined => {
+    if (!this.isTimelineOpen) {
+      return station.last;
+    }
+
+    const series = this.timelineSeries?.get(station.id);
+    return series ? readingAt(series, this.timelineAt) : undefined;
   };
 
   // See `TrackedMapView` for why this needs to be more than `currentMapView(this.router)`
@@ -384,7 +545,8 @@ export default class Map extends Component<MapSignature> {
   <template>
     <div
       data-test-map-container
-      class="relative h-full w-full"
+      class="relative h-full w-full
+        {{if this.isTimelineOpen '[&_.maplibregl-marker]:cursor-default'}}"
       {{onRouteChange this.router this.handleRouteChange}}
       {{flyToUserLocation this.isFlyToUserLocationEnabled}}
     >
@@ -392,6 +554,27 @@ export default class Map extends Component<MapSignature> {
         @request={{this.request}}
         @onResolve={{this.commitStations}}
       />
+      <RefreshingRequest
+        @request={{this.timelineRequest}}
+        @onResolve={{this.commitTimeline}}
+      />
+      {{#if this.timelineAvailable}}
+        {{#if this.isTimelineOpen}}
+          <div
+            class="pointer-events-none absolute inset-x-0 bottom-8 z-10 flex justify-center"
+          >
+            <MapTimelineBar
+              @at={{this.timelineAt}}
+              @available={{this.timelineAvailable}}
+              @day={{this.timelineDay}}
+              @isLoading={{this.isTimelineLoading}}
+              @onChange={{this.moveTimeline}}
+              @onChangeDay={{this.changeTimelineDay}}
+              @onClose={{this.closeTimeline}}
+            />
+          </div>
+        {{/if}}
+      {{/if}}
       <MapLibreGL
         data-test-map-canvas
         class="h-full w-full"
@@ -413,6 +596,10 @@ export default class Map extends Component<MapSignature> {
         {{#if this.terrainControl}}
           <map.control @control={{this.terrainControl}} @position="top-right" />
         {{/if}}
+        <map.control
+          @control={{this.timelineToggleControl}}
+          @position="top-right"
+        />
 
         {{#if this.nearbyLocation.coordinates}}
           <map.marker
@@ -427,22 +614,49 @@ export default class Map extends Component<MapSignature> {
         {{/if}}
 
         {{#each this.stations as |station|}}
-          <map.marker
-            @initOptions={{STATION_MARKER_OPTIONS}}
-            @lngLat={{this.markerPosition station}}
-            as |marker|
-          >
-            <MapStationMarker
-              @isSelected={{this.isStationSelected station}}
-              @station={{station}}
-              @zoom={{this.mapView.zoom}}
-            />
-            <marker.on
-              @event="click"
-              @action={{fn this.stationSelected station}}
-            />
-          </map.marker>
+          {{#let (this.readingFor station) as |reading|}}
+            {{#if reading}}
+              <map.marker
+                @initOptions={{STATION_MARKER_OPTIONS}}
+                @lngLat={{this.markerPosition station}}
+                as |marker|
+              >
+                <MapStationMarker
+                  @isSelected={{this.isStationSelected station}}
+                  @now={{if this.isTimelineOpen this.timelineAt}}
+                  @reading={{reading}}
+                  @station={{station}}
+                  @zoom={{this.mapView.zoom}}
+                />
+                {{#unless this.isTimelineOpen}}
+                  <marker.on
+                    @event="click"
+                    @action={{fn this.stationSelected station}}
+                  />
+                {{/unless}}
+              </map.marker>
+            {{/if}}
+          {{/let}}
         {{/each}}
+
+        {{#in-element this.timelineToggleElement insertBefore=null}}
+          <Button
+            aria-label={{t "map.timeline.toggle"}}
+            aria-pressed={{if this.isTimelineOpen "true" "false"}}
+            data-test-map-timeline-toggle
+            title={{t "map.timeline.toggle"}}
+            @variant="custom"
+            @color="neutral"
+            @onPress={{this.toggleTimeline}}
+            class="flex! size-[29px]! rounded-none! p-0!
+              {{if this.isTimelineOpen 'text-primary' 'text-neutral-strong'}}"
+          >
+            <ClockCounterClockwise
+              @weight={{if this.isTimelineOpen "bold"}}
+              class="size-4!"
+            />
+          </Button>
+        {{/in-element}}
 
         {{#in-element this.legendElement insertBefore=null}}
           <MapLegend
