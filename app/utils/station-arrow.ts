@@ -28,12 +28,15 @@ const MARKER_FULLY_SHRUNK_AGE = 30 * 60 * 1000;
 // linearly to MIN_MARKER_SCALE at MARKER_FULLY_SHRUNK_AGE (≈1/2 size at 30 min)
 // and holding the floor for anything older. Future or unknown timestamps are
 // treated as fully fresh.
-export function scaleForReadingAge(timestamp: number): number {
+export function scaleForReadingAge(
+  timestamp: number,
+  now = Date.now()
+): number {
   if (!Number.isFinite(timestamp)) {
     return 1;
   }
 
-  const age = Date.now() - timestamp;
+  const age = now - timestamp;
   if (age <= 0) {
     return 1;
   }
@@ -83,12 +86,17 @@ export const ARROW_SCALE = 2;
 export const BASE_MARKER_SIZE = 56;
 
 // A reading older than a day is drawn grey rather than in its wind-speed colour.
-export function colourForWindReading(speed: number, timestamp: number): string {
+// `now` is the moment the map shows: the present, or the map timeline's time.
+export function colourForWindReading(
+  speed: number,
+  timestamp: number,
+  now = Date.now()
+): string {
   if (!Number.isFinite(timestamp)) {
     return windToColour(speed);
   }
 
-  return Date.now() - timestamp > STALE_READING_THRESHOLD
+  return now - timestamp > STALE_READING_THRESHOLD
     ? STALE_STATION_COLOUR
     : windToColour(speed);
 }
