@@ -9,10 +9,16 @@ import './theme';
 import '@glint/ember-tsc/types';
 import { setBuildURLConfig } from '@warp-drive/utilities/json-api';
 
+// The API's base URL. Defaults to production; for a local winds-mobi-api, put
+// e.g. `VITE_API_URL=http://localhost:8001` in `.env.development.local`.
+const apiUrl = new URL(
+  (import.meta.env['VITE_API_URL'] as string | undefined) ||
+    'https://winds.mobi/api/2.3'
+);
+
 setBuildURLConfig({
-  host: 'https://winds.mobi/api',
-  // host: 'http://localhost:8001/api',
-  namespace: '2.3',
+  host: apiUrl.origin,
+  namespace: apiUrl.pathname.replace(/^\/+|\/+$/g, ''),
 });
 
 export default class App extends Application {

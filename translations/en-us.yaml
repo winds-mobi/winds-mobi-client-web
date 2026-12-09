@@ -327,6 +327,13 @@ map:
     windSpeed: wind [km/h]
   locate:
     ariaLabel: Show my location on the map
+  timeline:
+    toggle: Replay the last 7 days
+    slider: Time shown on the map
+    previousDay: Previous day
+    nextDay: Next day
+    now: now
+    close: Back to live data
   refresh:
     ariaLabel: Refresh map and station data
     sinceLast: '{value} since last refresh'

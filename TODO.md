@@ -2,6 +2,13 @@
 
 ## Exploratory
 
+- **Map timeline: smaller `/stations/historic/` responses.** Where it lives:
+  winds-mobi-api's `get_stations_historic` and this app's `app/handlers/timeline.ts`.
+  Problem: a day of the Switzerland map is ~162 KB gzipped. Proposed fix (measured in
+  winds-mobi-api's `docs/map-timeline.md`): round direction to 10° on the API (−23%) and
+  send gusts only when the "gusts outline" setting is on, via an `include-gusts` query
+  param (−27%); together roughly 90 KB.
+
 - **Render map station markers as native MapLibre GL layers instead of per-station DOM
   markers.** Where it lives: `app/components/map/station-marker.gts` (the marker itself)
   and `app/components/map/index.gts` (the `{{#each this.stations as |station|}}` /
