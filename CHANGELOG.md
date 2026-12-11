@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Fixed
+
+- **Help** now lists burnair among the data providers.
+
 ## v0.38.0 - 2026-12-07
 
 ### Added
