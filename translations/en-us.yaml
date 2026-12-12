@@ -267,6 +267,11 @@ help:
   providers:
     title: Data providers
     description: Station data comes from multiple provider networks. Provider names link back to the source when available.
+    eccc: >-
+      Canadian stations: Data Source: Environment and Climate Change Canada and its partner networks. Each partner is
+      credited by its code at the end of the station name, e.g. "(BC-FOR)". Contains information licenced under the
+      Data Server End-use Licence of Environment and Climate Change Canada.
+    ecccLicence: Read the licence
   compatibility:
     title: Compatibility
     description: Works best in a recent desktop or mobile browser.

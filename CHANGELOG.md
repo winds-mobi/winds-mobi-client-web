@@ -5,6 +5,7 @@
 ### Added
 
 - **Help** links each data provider to its website.
+- **Help** credits Environment and Climate Change Canada and its partner networks, the source of the new Canadian stations, and links to their data licence.
 
 ### Fixed
 
