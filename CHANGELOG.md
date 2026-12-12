@@ -5,6 +5,7 @@
 ### Fixed
 
 - **Help** now lists burnair among the data providers.
+- **Help** now lists every data provider with stations on winds.mobi, by the name shown on station pages. Eight were missing; Born to Fly and ROMMA, which have no stations any more, are gone.
 
 ## v0.38.0 - 2026-12-07
 

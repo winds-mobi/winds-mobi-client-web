@@ -19,19 +19,26 @@ interface HelpTemplateSignature {
   };
 }
 
+// Every provider with stations on winds.mobi, by the name station pages show
 const PROVIDERS = [
-  'Born to Fly',
-  'burnair',
-  'FFVL',
-  'Fluggruppe Aletsch',
-  'Holfuy',
-  'IWeathar',
-  'MeteoSwiss',
-  'NOAA Metar',
-  'OpenWindMap',
-  'ROMMA',
-  'Windline',
-  'Windspots',
+  'aviationweather.gov',
+  'burnair.ch',
+  'ffvl.fr',
+  'fluggruppe-aletsch.ch',
+  'gxaircom.net',
+  'holfuy.com',
+  'iweathar.co.za',
+  'kachelmannwetter.com',
+  'meteoswiss.ch',
+  'openwindmap.org',
+  'pdcs.ch',
+  'pgsonda.cz',
+  'slf.ch',
+  'thunerwetter.ch',
+  'windball.ch',
+  'windline.ch',
+  'windspots.org',
+  'yvbeach.com',
 ];
 
 export default class HelpTemplate extends Component<HelpTemplateSignature> {
