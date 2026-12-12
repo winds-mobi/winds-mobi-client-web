@@ -41,6 +41,7 @@ const PROVIDERS = [
   { name: 'pgsonda.cz', url: 'https://pgsonda.cz' },
   { name: 'slf.ch', url: 'https://www.slf.ch' },
   { name: 'thunerwetter.ch', url: 'http://www.thunerwetter.ch/wind.html' },
+  { name: 'weather.gc.ca', url: 'https://weather.gc.ca' },
   { name: 'windball.ch', url: 'https://www.windball.ch' },
   { name: 'windline.ch', url: 'https://www.windline.ch' },
   { name: 'windspots.org', url: 'https://www.windspots.org' },
@@ -234,6 +235,18 @@ export default class HelpTemplate extends Component<HelpTemplateSignature> {
                       >{{provider.name}}</ExternalLink></Card></li>
                 {{/each}}
               </ul>
+              <p
+                class="text-sm leading-6 text-neutral-firm"
+                data-test-help-eccc-attribution
+              >
+                {{t "help.providers.eccc"}}
+                <ExternalLink
+                  @href="https://eccc-msc.github.io/open-data/licence/readme_en/"
+                  data-test-help-eccc-licence-link
+                >
+                  {{t "help.providers.ecccLicence"}}
+                </ExternalLink>
+              </p>
             </div>
           </StationSectionCard>
         </div>
