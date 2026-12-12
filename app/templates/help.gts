@@ -21,6 +21,7 @@ interface HelpTemplateSignature {
 
 const PROVIDERS = [
   'Born to Fly',
+  'burnair',
   'FFVL',
   'Fluggruppe Aletsch',
   'Holfuy',
