@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Added
+
+- **Help** links each data provider to its website.
+
 ### Fixed
 
 - **Help** now lists burnair among the data providers.

@@ -113,6 +113,10 @@ module('Acceptance | help route', function (hooks) {
     assert
       .dom('[data-test-help-discord-link]')
       .hasAttribute('href', 'https://discord.gg/6VU23xDv5v');
+    assert.dom('[data-test-help-provider-link]').exists({ count: 18 });
+    assert
+      .dom('[data-test-help-provider-link][href="https://holfuy.com"]')
+      .includesText('holfuy.com');
   });
 
   test('it navigates to help from the mobile menu without reloading the app', async function (assert) {
