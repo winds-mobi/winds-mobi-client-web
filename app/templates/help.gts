@@ -19,26 +19,32 @@ interface HelpTemplateSignature {
   };
 }
 
-// Every provider with stations on winds.mobi, by the name station pages show
+// Every provider with stations on winds.mobi, by the name station pages show, linking to its site
 const PROVIDERS = [
-  'aviationweather.gov',
-  'burnair.ch',
-  'ffvl.fr',
-  'fluggruppe-aletsch.ch',
-  'gxaircom.net',
-  'holfuy.com',
-  'iweathar.co.za',
-  'kachelmannwetter.com',
-  'meteoswiss.ch',
-  'openwindmap.org',
-  'pdcs.ch',
-  'pgsonda.cz',
-  'slf.ch',
-  'thunerwetter.ch',
-  'windball.ch',
-  'windline.ch',
-  'windspots.org',
-  'yvbeach.com',
+  { name: 'aviationweather.gov', url: 'https://aviationweather.gov' },
+  { name: 'burnair.ch', url: 'https://www.burnair.ch' },
+  { name: 'ffvl.fr', url: 'https://www.balisemeteo.com' },
+  { name: 'fluggruppe-aletsch.ch', url: 'https://www.fluggruppe-aletsch.ch' },
+  {
+    name: 'gxaircom.net',
+    url: 'http://www.gxaircom.net/gxaircom/stationstable.php',
+  },
+  { name: 'holfuy.com', url: 'https://holfuy.com' },
+  { name: 'iweathar.co.za', url: 'https://iweathar.co.za' },
+  { name: 'kachelmannwetter.com', url: 'https://kachelmannwetter.com' },
+  { name: 'meteoswiss.ch', url: 'https://www.meteoswiss.admin.ch' },
+  { name: 'openwindmap.org', url: 'https://www.openwindmap.org' },
+  {
+    name: 'pdcs.ch',
+    url: 'https://www.pdcs.ch/fluggebiet/gurnigel/wasserscheide/',
+  },
+  { name: 'pgsonda.cz', url: 'https://pgsonda.cz' },
+  { name: 'slf.ch', url: 'https://www.slf.ch' },
+  { name: 'thunerwetter.ch', url: 'http://www.thunerwetter.ch/wind.html' },
+  { name: 'windball.ch', url: 'https://www.windball.ch' },
+  { name: 'windline.ch', url: 'https://www.windline.ch' },
+  { name: 'windspots.org', url: 'https://www.windspots.org' },
+  { name: 'yvbeach.com', url: 'https://www.yvbeach.com/yvmeteo.htm' },
 ];
 
 export default class HelpTemplate extends Component<HelpTemplateSignature> {
@@ -222,10 +228,10 @@ export default class HelpTemplate extends Component<HelpTemplateSignature> {
               </p>
               <ul class="grid gap-2 text-sm text-neutral-strong sm:grid-cols-2">
                 {{#each this.providers as |provider|}}
-                  <li><Card
-                      @variant="soft"
-                      @density="compact"
-                    >{{provider}}</Card></li>
+                  <li><Card @variant="soft" @density="compact"><ExternalLink
+                        @href={{provider.url}}
+                        data-test-help-provider-link
+                      >{{provider.name}}</ExternalLink></Card></li>
                 {{/each}}
               </ul>
             </div>
