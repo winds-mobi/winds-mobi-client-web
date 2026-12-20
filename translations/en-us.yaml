@@ -432,8 +432,7 @@ embed:
     station: Open station
     stationDescription: >-
       Open the station on winds.mobi and copy the end of its address: for
-      winds.mobi/map/holfuy-1804, that's holfuy-1804. Or open it in the
-      preview and press Sync from preview.
+      winds.mobi/map/holfuy-1804, that's holfuy-1804.
     usePreviewView: Sync from preview
   layout:
     title: Layout
