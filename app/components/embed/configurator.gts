@@ -252,10 +252,9 @@ export default class EmbedConfigurator extends Component {
           <Input
             @label={{t "embed.site.label"}}
             @description={{t "embed.site.description"}}
-            @type="url"
             @value={{this.site}}
             @onInput={{this.setSite}}
-            placeholder="https://your-club.example"
+            placeholder="your-club.example"
             data-test-embed-site
           />
         </StationSectionCard>
