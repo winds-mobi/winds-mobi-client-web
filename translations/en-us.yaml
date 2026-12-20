@@ -421,9 +421,9 @@ embed:
     title: Your website
     label: Website address
     description: >-
-      Optional. The address of the page the map goes on. It lets us tell your
-      website's requests apart from everyone else's, so if someone abuses
-      winds.mobi, we can cut them off without cutting off you.
+      The address of the page the map goes on. It lets us tell your website's
+      requests apart from everyone else's, so if someone abuses winds.mobi, we
+      can cut them off without cutting off you.
   map:
     title: Map
     latitude: Latitude
