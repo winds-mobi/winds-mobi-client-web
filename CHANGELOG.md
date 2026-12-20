@@ -4,7 +4,10 @@
 
 ### Added
 
+- **Embed on your website:** a new page, linked from Help, builds an iframe that puts a live winds.mobi map on a club's or school's website. Pick the map view, an optional station, whether the menu shows, the size and any setting, check the live preview and copy the code. Any setting can also be set from a link, e.g. `?arrowStyle=barbs`, and `menu=false` leaves out the menu.
+- **Map:** a "winds.mobi" link beside the map credits opens Help, which credits every data provider, even in an embedded map without the menu.
 - **Help** links each data provider to its website.
+- **Help** links each page it describes (Map, Nearby, Favourites, Settings, Embed), and a new **Terms of use** card links the winds.mobi terms of use.
 
 ### Fixed
 

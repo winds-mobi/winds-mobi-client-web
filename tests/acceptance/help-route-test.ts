@@ -159,4 +159,27 @@ module('Acceptance | help route', function (hooks) {
       .dom('[data-test-help-faq-sosm] a[href="https://sosm.ch/"]')
       .exists('the answer keeps its link');
   });
+
+  test('its overview links to each page it describes, and to the terms', async function (assert) {
+    await visit('/help');
+
+    for (const route of ['map', 'nearby', 'favorites']) {
+      assert
+        .dom(`[data-test-help-section-link="${route}"]`)
+        .hasAttribute('href', `/${route}`);
+    }
+    assert
+      .dom('[data-test-help-terms-link]')
+      .hasAttribute('href', 'https://winds.mobi/api/2.3/doc');
+  });
+
+  test('Help links to the embed page', async function (assert) {
+    await visit('/help');
+    await click('[data-test-help-embed-link]');
+
+    assert.strictEqual(currentURL(), '/embed');
+    assert
+      .dom('[data-test-embed-terms-link]')
+      .hasAttribute('href', 'https://winds.mobi/api/2.3/doc');
+  });
 });
