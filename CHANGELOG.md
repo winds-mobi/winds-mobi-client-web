@@ -5,7 +5,7 @@
 ### Added
 
 - **Help** credits Environment and Climate Change Canada and its partner networks, the source of the new Canadian stations, and links to their data licence.
-- **Embed on your website** asks for the address of the website the map goes on. An embedded map sends it with every request it makes to winds.mobi, so we can tell which websites embed winds.mobi. Without it, the map sends the address the visitor's browser reports. Help's **Privacy** card says so.
+- **Embed on your website** asks for the address of the website the map goes on, so we know which websites use winds.mobi. Help's **Privacy** card mentions it.
 
 ### Changed
 

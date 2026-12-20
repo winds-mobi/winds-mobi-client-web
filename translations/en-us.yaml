@@ -421,10 +421,9 @@ embed:
     title: Your website
     label: Website address
     description: >-
-      The address of the page the map goes on. The embedded map sends it with
-      every request it makes to winds.mobi, so we can tell which website the
-      requests come from. Optional: without it, the map sends the website
-      address your visitors' browser reports, if any.
+      Optional. The address of the page the map goes on. It tells us which
+      websites use winds.mobi, so we know who relies on it when we plan
+      changes.
   map:
     title: Map
     latitude: Latitude
