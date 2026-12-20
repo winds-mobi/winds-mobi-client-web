@@ -11,7 +11,7 @@ export function isFramed(): boolean {
 
 // The header every API request carries, naming who makes the call (#265,
 // rule 1 of the winds.mobi terms of use: identify your calls).
-export const API_CLIENT_HEADER = 'X-Winds-Client';
+export const API_CLIENT_HEADER = 'Winds-Mobi-Client';
 
 const MAX_SITE_LENGTH = 200;
 const PLAIN_HOST = /^(localhost|[a-z0-9-]+(\.[a-z0-9-]+)+)(:\d+)?$/i;

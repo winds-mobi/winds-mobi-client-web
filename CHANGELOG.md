@@ -9,7 +9,7 @@
 
 ### Changed
 
-- Every request the app makes to the winds.mobi API now names its caller in an `X-Winds-Client` header, as the terms of use ask: the embedding website, or **winds.mobi** itself.
+- Every request the app makes to the winds.mobi API now names its caller in a `Winds-Mobi-Client` header, as the terms of use ask: the embedding website, or **winds.mobi** itself.
 - **dev.winds.mobi** follows `main`: every merge to `main` is deployed there automatically. Michal and Yann can also deploy any branch, pull request or commit there by hand, until the next merge.
 
 ## v0.40.0 - 2026-12-24

@@ -197,7 +197,7 @@ module('Acceptance | help route', function (hooks) {
 
     assert.ok(api.headers.length > 0, 'Help made API requests');
     assert.deepEqual(
-      api.headers.map((headers) => headers.get('X-Winds-Client')),
+      api.headers.map((headers) => headers.get('Winds-Mobi-Client')),
       api.headers.map(() => 'https://club-xy.ch')
     );
     assert.strictEqual(currentURL(), '/help?site=club-xy.ch', 'site stays');
@@ -209,7 +209,7 @@ module('Acceptance | help route', function (hooks) {
     assert.ok(api.headers.length > 0, 'Help made API requests');
     assert.true(
       api.headers.every(
-        (headers) => headers.get('X-Winds-Client') === 'localhost'
+        (headers) => headers.get('Winds-Mobi-Client') === 'localhost'
       ),
       'a test build is not production, so it says localhost'
     );

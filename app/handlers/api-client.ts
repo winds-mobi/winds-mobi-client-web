@@ -7,7 +7,7 @@ import {
   apiClientHeaderValue,
 } from 'winds-mobi-client-web/utils/embed';
 
-// Names the caller of every API request in the X-Winds-Client header (#265),
+// Names the caller of every API request in the Winds-Mobi-Client header (#265),
 // so the winds.mobi API can tell calls from an embed on a club's website from
 // winds.mobi's own: the embed's `site` param, else the embedding page's
 // origin, else winds.mobi (localhost outside production). See utils/embed.ts.
