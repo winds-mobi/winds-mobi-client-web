@@ -5,9 +5,11 @@
 ### Added
 
 - **Help** credits Environment and Climate Change Canada and its partner networks, the source of the new Canadian stations, and links to their data licence.
+- **Embed on your website** asks for the address of the website the map goes on. An embedded map sends it with every request it makes to winds.mobi, so we can tell which websites embed winds.mobi. Without it, the map sends the address the visitor's browser reports. Help's **Privacy** card says so.
 
 ### Changed
 
+- Every request the app makes to the winds.mobi API now names its caller in an `X-Winds-Client` header, as the terms of use ask: the embedding website, or **winds.mobi** itself.
 - **dev.winds.mobi** follows `main`: every merge to `main` is deployed there automatically. Michal and Yann can also deploy any branch, pull request or commit there by hand, until the next merge.
 
 ## v0.40.0 - 2026-12-24

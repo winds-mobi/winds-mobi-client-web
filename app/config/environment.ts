@@ -24,6 +24,10 @@ assert(
   'version' in config && typeof config.version === 'string'
 );
 assert(
+  'apiClientName was not detected on your config',
+  'apiClientName' in config && typeof config.apiClientName === 'string'
+);
+assert(
   'APP was not detected on your config',
   'APP' in config && typeof config.APP === 'object'
 );
@@ -35,5 +39,6 @@ export default config as {
   rootURL: string;
   apiUrl: string;
   version: string;
+  apiClientName: string;
   APP: Record<string, unknown>;
 } & Record<string, unknown>;

@@ -29,6 +29,8 @@ export interface StubbedApi {
   // Every API URL requested so far, in order. Only requests that reach the
   // network land here: the real store answers cache hits itself.
   calls: string[];
+  // The headers of each request in `calls`, in the same order.
+  headers: Headers[];
   respond: Responder;
 }
 
@@ -129,6 +131,7 @@ function defaultResponse(url: URL): unknown {
 export function setupStubbedApi(hooks: NestedHooks): StubbedApi {
   const api: StubbedApi = {
     calls: [],
+    headers: [],
     respond: defaultResponse,
   };
   let originalFetch: typeof window.fetch;
@@ -136,6 +139,7 @@ export function setupStubbedApi(hooks: NestedHooks): StubbedApi {
   hooks.beforeEach(function (this: TestContext) {
     this.owner.register('service:refresh', ShortGraceRefreshService);
     api.calls = [];
+    api.headers = [];
     api.respond = defaultResponse;
     originalFetch = window.fetch.bind(window);
 
@@ -147,6 +151,9 @@ export function setupStubbedApi(hooks: NestedHooks): StubbedApi {
       }
 
       api.calls.push(url);
+      api.headers.push(
+        new Headers(input instanceof Request ? input.headers : init?.headers)
+      );
 
       const body = await api.respond(new URL(url));
       const headers = {

@@ -278,7 +278,7 @@ help:
     description: Works best in a recent desktop or mobile browser.
   privacy:
     title: Privacy
-    description: Location is only used when you ask, for the nearby view and distances. Favourites are saved in your browser only — no account or cross-device sync.
+    description: Location is only used when you ask, for the nearby view and distances. Favourites are saved in your browser only — no account or cross-device sync. A winds.mobi map embedded on another website tells winds.mobi which website it is on, never who is looking at it.
   terms:
     title: Terms of use
     description: >-
@@ -417,6 +417,14 @@ embed:
   termsLink: Read the terms of use
   lightTheme: Look in light mode
   darkTheme: Look in dark mode
+  site:
+    title: Your website
+    label: Website address
+    description: >-
+      The address of the page the map goes on. The embedded map sends it with
+      every request it makes to winds.mobi, so we can tell which website the
+      requests come from. Optional: without it, the map sends the website
+      address your visitors' browser reports, if any.
   map:
     title: Map
     latitude: Latitude
