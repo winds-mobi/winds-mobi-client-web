@@ -308,7 +308,6 @@ export default class EmbedConfigurator extends Component {
           <div class="grid gap-3">
             <Switch
               @label={{t "embed.layout.showMenu.label"}}
-              @description={{t "embed.layout.showMenu.description"}}
               @isSelected={{this.showMenu}}
               @onChange={{this.setShowMenu}}
               data-test-embed-show-menu
@@ -345,9 +344,6 @@ export default class EmbedConfigurator extends Component {
 
         <StationSectionCard @title={{t "embed.settings.title"}}>
           <div class="grid gap-3">
-            <p class="text-sm text-neutral-firm">
-              {{t "embed.settings.description"}}
-            </p>
             {{#each this.choiceRows as |row|}}
               <NativeSelect
                 @label={{t row.labelKey}}

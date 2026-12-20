@@ -435,17 +435,11 @@ embed:
     title: Layout
     showMenu:
       label: Show the menu
-      description: >-
-        Off shows only the map and the station panel. On adds the winds.mobi
-        menu bar with search and the other pages.
     width: Width
     widthUnit: Width unit
     height: Height (px)
   settings:
     title: Settings
-    description: >-
-      How the embedded map looks, the same choices as in Settings. Your own
-      settings on winds.mobi stay as they are.
   preview:
     title: Preview
     frameTitle: Preview of the embedded map
