@@ -430,6 +430,10 @@ embed:
     longitude: Longitude
     zoom: Zoom
     station: Open station
+    stationDescription: >-
+      Optional. Open the station on winds.mobi and copy the end of its address:
+      for winds.mobi/map/holfuy-1804, that's holfuy-1804. Or open it in the
+      preview and press Sync from preview.
     usePreviewView: Sync from preview
   layout:
     title: Layout

@@ -286,6 +286,7 @@ export default class EmbedConfigurator extends Component {
             </div>
             <Input
               @label={{t "embed.map.station"}}
+              @description={{t "embed.map.stationDescription"}}
               @value={{this.stationId}}
               @onInput={{this.setStationId}}
               data-test-embed-station
