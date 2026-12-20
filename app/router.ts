@@ -15,5 +15,6 @@ Router.map(function () {
   this.route('hidden');
   this.route('settings');
   this.route('help');
+  this.route('embed');
   this.route('not-found', { path: '/*path' });
 });

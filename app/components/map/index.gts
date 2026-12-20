@@ -10,7 +10,7 @@ import type {
 import { action } from '@ember/object';
 import { cached, tracked } from '@glimmer/tracking';
 import type RouterService from '@ember/routing/router-service';
-import { t } from 'ember-intl';
+import { t, type IntlService } from 'ember-intl';
 import MapLibreGL from 'ember-maplibre-gl/components/maplibre-gl';
 import type { Map as MaplibreMap, MapInitOptions } from 'ember-maplibre-gl';
 import {
@@ -86,6 +86,14 @@ import {
 
 setWorkerUrl(workerUrl);
 
+function escapeHtml(value: string): string {
+  return value
+    .replaceAll('&', '&amp;')
+    .replaceAll('"', '&quot;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;');
+}
+
 const LEGEND_BANDS: WindLegendBand[] = windLegendBands();
 
 const STATION_MARKER_OPTIONS = {
@@ -129,6 +137,7 @@ export default class Map extends Component<MapSignature> {
   @service('hidden-stations') declare hiddenStations: HiddenStationsService;
   @service('panel-placement') declare panelPlacement: PanelPlacementService;
   @service declare settings: SettingsService;
+  @service declare intl: IntlService;
 
   // The buttons and the wind legend live in the top-right corner, the one area
   // neither shape of the station panel covers (a bottom sheet in portrait, a
@@ -268,7 +277,13 @@ export default class Map extends Component<MapSignature> {
   get initOptions(): MapInitOptions & { padding: MapPadding } {
     return {
       padding: this.panelPadding,
-      attributionControl: { compact: true },
+      // Beside the map's own credits, "winds.mobi" linking to Help, which
+      // credits every data provider: the menu that leads there can be hidden in
+      // an embedded map (#263), so the map always carries it.
+      attributionControl: {
+        compact: true,
+        customAttribution: `<a href="${escapeHtml(this.router.urlFor('help'))}">${escapeHtml(this.intl.t('map.attribution'))}</a>`,
+      },
       bearing: 0,
       dragRotate: true,
       maxPitch: 85,
