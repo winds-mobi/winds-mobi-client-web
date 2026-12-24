@@ -1,4 +1,4 @@
-ARG API_HOST
+ARG API_URL
 
 ### Stage 1: base installation
 # Debian, not Alpine: headless Chromium needs working software WebGL
@@ -39,7 +39,7 @@ CMD ["pnpm", "start"]
 
 ### Stage 2: build
 FROM base AS build
-ARG API_HOST
+ARG API_URL
 WORKDIR /app
 COPY . .
 RUN pnpm run build

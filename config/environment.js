@@ -5,6 +5,7 @@ module.exports = function (environment) {
     modulePrefix: 'winds-mobi-client-web',
     environment,
     rootURL: '/',
+    apiUrl: process.env.API_URL || 'https://winds.mobi/api/2.3/',
     locationType: 'history',
     // The release workflow sets APP_VERSION to the pushed git tag (e.g.
     // "v0.19.5"), which is also the CHANGELOG.md heading for that release
