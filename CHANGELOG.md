@@ -5,6 +5,7 @@
 ### Changed
 
 - **Dark look:** the map goes dark too, with dark land, light labels, lakes and forests still in their colours, and mountains shaded from real elevation data. The night sky at the horizon shows when the map is tilted in 3D.
+- **3D map:** mountains are drawn 1.5 times taller than they are, so valleys and ridges stand out when the map is tilted.
 - **80s, Retro and Christmas** repaint the map more smoothly: the night, old-print and frosty maps are now drawn by the map itself, which is lighter on phones while panning. The 80s map has a neon-pink horizon in 3D.
 
 ## v0.39.0 - 2026-12-20

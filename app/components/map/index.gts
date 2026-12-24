@@ -157,7 +157,10 @@ export default class Map extends Component<MapSignature> {
       ? undefined
       : new TerrainControl({
           source: 'terrainSource',
-          exaggeration: 1,
+          // Mountains half as tall again as they are: at true scale, seen
+          // from above, the Alps look surprisingly flat, so 3D barely reads
+          // as 3D. Most 3D maps exaggerate for the same reason.
+          exaggeration: 1.5,
         });
 
   // The wind legend as a control of MapLibre's own, so it stacks under the
