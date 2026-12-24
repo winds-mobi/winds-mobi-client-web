@@ -1,0 +1,40 @@
+name: Build and deploy development dist files
+on:
+  workflow_dispatch:
+
+jobs:
+  build-deploy-development:
+    name: Build and deploy
+    environment: dev.winds.mobi
+    runs-on: ubuntu-26.04
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24.4.1
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build
+        run: pnpm build
+        env:
+          API_URL: https://dev.winds.mobi/api/2.3/
+          CDN_URL: https://dev-winds-mobi.b-cdn.net/
+          # github.ref_name is the branch selected when manually triggering
+          # the workflow (e.g. "development") -- see config/environment.js.
+          APP_VERSION: ${{ github.ref_name }}
+
+      - name: Write ssh keys
+        run: |
+          install -m 600 -D /dev/null ~/.ssh/id_ed25519
+          echo "${{ secrets.SSH_PRIVATE_KEY }}" > ~/.ssh/id_ed25519
+          ssh-keyscan -H winds.mobi > ~/.ssh/known_hosts
+
+      - name: Deploy dist files
+        run: rsync -avz -e "ssh -i ~/.ssh/id_ed25519" --delete dist/ winds@dev.winds.mobi:~/www/dev.winds.mobi/
