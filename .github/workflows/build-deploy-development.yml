@@ -11,7 +11,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      - uses: pnpm/action-setup@v4
+      - uses: pnpm/action-setup@v6
 
       - uses: actions/setup-node@v7
         with:
@@ -37,4 +37,4 @@ jobs:
           ssh-keyscan -H winds.mobi > ~/.ssh/known_hosts
 
       - name: Deploy dist files
-        run: rsync -avz -e "ssh -i ~/.ssh/id_ed25519" --delete dist/ winds@dev.winds.mobi:~/www/dev.winds.mobi/
+        run: rsync -avz -e "ssh -i ~/.ssh/id_ed25519 -o StrictHostKeyChecking=accept-new" --delete dist/ winds@dev.winds.mobi:~/www/dev.winds.mobi/
