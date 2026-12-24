@@ -20,31 +20,23 @@ import type { MapLook } from 'winds-mobi-client-web/utils/map-style';
 // after `light` or `dark` (the unit test checks).
 export const THEMES = {
   light: { mode: 'light' },
-  // The daytime map at night: lightness turned over and hues turned back, so
-  // land goes dark, labels light, and water and forest keep their colours.
-  // Turning it over also turns over the shading baked into the tiles (ridges
-  // glow), so a hillshade on top puts the shadows back where they belong.
+  // The daytime map at dusk: darkened, with colour and contrast pushed back
+  // up so it doesn't go grey, so land stays green, lakes blue and the
+  // relief shading the right way round. Only the map tiles: no elevation
+  // data, which the map loads in 3D only.
   dark: {
     mode: 'dark',
     map: {
       tiles: {
-        'raster-brightness-min': 0.85,
-        'raster-brightness-max': 0.06,
-        'raster-hue-rotate': 180,
-        'raster-saturation': -0.6,
-        'raster-contrast': 0.1,
+        'raster-brightness-max': 0.32,
+        'raster-saturation': 0.5,
+        'raster-contrast': 0.45,
       },
-      ground: '#16181d',
-      hillshade: {
-        'hillshade-shadow-color': 'rgba(0, 0, 0, 0.7)',
-        'hillshade-highlight-color': 'rgba(255, 255, 255, 0.1)',
-        'hillshade-accent-color': 'rgba(0, 0, 0, 0)',
-        'hillshade-exaggeration': 0.55,
-      },
+      ground: '#0e1014',
       sky: {
         'sky-color': '#0b1020',
         'horizon-color': '#27324d',
-        'fog-color': '#16181d',
+        'fog-color': '#0e1014',
       },
     },
   },

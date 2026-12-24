@@ -5,9 +5,6 @@ type RasterPaint = NonNullable<
   Extract<StyleSpecification['layers'][number], { type: 'raster' }>['paint']
 >;
 type Sky = NonNullable<StyleSpecification['sky']>;
-type HillshadePaint = NonNullable<
-  Extract<StyleSpecification['layers'][number], { type: 'hillshade' }>['paint']
->;
 
 // How a look repaints the map (THEMES in utils/color-scheme.ts), in the
 // style's own terms rather than a CSS filter on the canvas: MapLibre applies
@@ -21,21 +18,17 @@ type HillshadePaint = NonNullable<
 //   yet, and through tiles made see-through with `raster-opacity`, which is
 //   how a look tints the whole map one colour.
 // - `sky`: the sky and fog at the horizon, seen with the map tilted (3D).
-// - `hillshade`: shading drawn from the elevation data over the tiles, lit
-//   the right way round whatever the tiles have been turned into.
+//
+// Only the OSM tiles: elevation data is for 3D, and a look mustn't make the
+// map download it in 2D (#272).
 export interface MapLook {
   tiles?: RasterPaint;
   ground?: string;
   sky?: Sky;
-  hillshade?: HillshadePaint;
 }
 
 const TILES_LAYER = 'osmswissstyle';
 const GROUND_LAYER = 'ground';
-const HILLSHADE_LAYER = 'hillshade';
-// Its own source of the same elevation tiles: MapLibre advises against
-// sharing one between 3D terrain and a hillshade.
-const HILLSHADE_SOURCE = 'hillshadeSource';
 
 // Every property a look may set, at the style spec's defaults, so moving to a
 // look that sets fewer puts the rest back.
@@ -71,15 +64,6 @@ const OSM_SWISS_STYLE: StyleSpecification = {
       ],
       tileSize: 256,
     },
-    [HILLSHADE_SOURCE]: {
-      type: 'raster-dem',
-      encoding: 'terrarium',
-      maxzoom: 15,
-      tiles: [
-        'https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png',
-      ],
-      tileSize: 256,
-    },
   },
   layers: [],
 };
@@ -92,17 +76,12 @@ function mapLookOf(theme: Theme) {
     tiles: { ...DEFAULT_TILES, ...look.tiles },
     ground: look.ground ?? DEFAULT_GROUND,
     sky: look.sky ?? {},
-    hillshade: look.hillshade,
   };
 }
 
-// A look without a hillshade leaves the layer out of the drawing.
-const visibility = (paint: object | undefined) =>
-  paint ? ('visible' as const) : ('none' as const);
-
 // The map's style, painted for a look.
 export function osmSwissStyle(theme: Theme): StyleSpecification {
-  const { tiles, ground, sky, hillshade } = mapLookOf(theme);
+  const { tiles, ground, sky } = mapLookOf(theme);
 
   return {
     ...OSM_SWISS_STYLE,
@@ -113,13 +92,6 @@ export function osmSwissStyle(theme: Theme): StyleSpecification {
         paint: { 'background-color': ground },
       },
       { id: TILES_LAYER, source: TILES_LAYER, type: 'raster', paint: tiles },
-      {
-        id: HILLSHADE_LAYER,
-        source: HILLSHADE_SOURCE,
-        type: 'hillshade',
-        layout: { visibility: visibility(hillshade) },
-        paint: hillshade ?? {},
-      },
     ],
     sky,
   };
@@ -134,18 +106,10 @@ export function paintMapForTheme(map: MaplibreMap, theme: Theme) {
     return;
   }
 
-  const { tiles, ground, sky, hillshade } = mapLookOf(theme);
+  const { tiles, ground, sky } = mapLookOf(theme);
 
   for (const [property, value] of Object.entries(tiles)) {
     map.setPaintProperty(TILES_LAYER, property as keyof RasterPaint, value);
-  }
-  map.setLayoutProperty(HILLSHADE_LAYER, 'visibility', visibility(hillshade));
-  for (const [property, value] of Object.entries(hillshade ?? {})) {
-    map.setPaintProperty(
-      HILLSHADE_LAYER,
-      property as keyof HillshadePaint,
-      value
-    );
   }
   map.setPaintProperty(GROUND_LAYER, 'background-color', ground);
   map.setSky(sky);
