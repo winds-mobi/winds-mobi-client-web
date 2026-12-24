@@ -1,7 +1,9 @@
 import { modifier } from 'ember-modifier';
-import { THEMES, type Theme } from 'winds-mobi-client-web/utils/color-scheme';
-
-const PREFERS_DARK = '(prefers-color-scheme: dark)';
+import {
+  THEMES,
+  watchTheme,
+  type Theme,
+} from 'winds-mobi-client-web/utils/color-scheme';
 
 const THEME_CLASS_NAMES = Object.values(THEMES).flatMap((theme) =>
   'className' in theme ? [theme.className] : []
@@ -16,10 +18,9 @@ const THEME_CLASS_NAMES = Object.values(THEMES).flatMap((theme) =>
 const applyColorScheme = modifier(
   (_element: Element, [lightTheme, darkTheme]: [Theme, Theme]) => {
     const html = document.documentElement;
-    const media = window.matchMedia(PREFERS_DARK);
 
-    const apply = () => {
-      const theme = THEMES[media.matches ? darkTheme : lightTheme];
+    return watchTheme(lightTheme, darkTheme, (name) => {
+      const theme = THEMES[name];
       const className = 'className' in theme ? theme.className : undefined;
 
       html.classList.toggle('dark', theme.mode === 'dark');
@@ -27,12 +28,7 @@ const applyColorScheme = modifier(
       for (const name of THEME_CLASS_NAMES) {
         html.classList.toggle(name, name === className);
       }
-    };
-
-    apply();
-
-    media.addEventListener('change', apply);
-    return () => media.removeEventListener('change', apply);
+    });
   }
 );
 
