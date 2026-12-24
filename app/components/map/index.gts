@@ -54,6 +54,7 @@ import MapUserLocationMarker from 'winds-mobi-client-web/components/map/user-loc
 import driveMapCamera from 'winds-mobi-client-web/modifiers/drive-map-camera';
 import flyToUserLocation from 'winds-mobi-client-web/modifiers/fly-to-user-location';
 import onRouteChange from 'winds-mobi-client-web/modifiers/on-route-change';
+import paintMap from 'winds-mobi-client-web/modifiers/paint-map';
 import trackMediaQuery from 'winds-mobi-client-web/modifiers/track-media-query';
 import type HiddenStationsService from 'winds-mobi-client-web/services/hidden-stations';
 import type NearbyLocationService from 'winds-mobi-client-web/services/nearby-location';
@@ -68,9 +69,10 @@ import {
 } from 'winds-mobi-client-web/services/panel-placement';
 import type SettingsService from 'winds-mobi-client-web/services/settings';
 import { openStationId } from 'winds-mobi-client-web/utils/open-station';
+import { currentTheme } from 'winds-mobi-client-web/utils/color-scheme';
 import SettledMap from 'winds-mobi-client-web/utils/settled-map';
 import {
-  OSM_SWISS_STYLE,
+  osmSwissStyle,
   TEST_MAP_STYLE,
 } from 'winds-mobi-client-web/utils/map-style';
 import {
@@ -288,7 +290,13 @@ export default class Map extends Component<MapSignature> {
       dragRotate: true,
       maxPitch: 85,
       pitch: 0,
-      style: config.environment === 'test' ? TEST_MAP_STYLE : OSM_SWISS_STYLE,
+      // Painted for the look worn now; `paintMap` repaints it for another.
+      style:
+        config.environment === 'test'
+          ? TEST_MAP_STYLE
+          : osmSwissStyle(
+              currentTheme(this.settings.lightTheme, this.settings.darkTheme)
+            ),
       touchPitch: true,
       ...mapViewCamera(this.mapView),
     };
@@ -483,6 +491,11 @@ export default class Map extends Component<MapSignature> {
         class="pointer-events-none absolute inset-0 z-20"
         {{trackMediaQuery SIDE_PANEL_QUERY this.panelPlacement.setIsSidePanel}}
         {{driveMapCamera this.mapInstance this.mapView this.panelPadding}}
+        {{paintMap
+          this.mapInstance
+          this.settings.lightTheme
+          this.settings.darkTheme
+        }}
       >
         {{yield}}
       </div>

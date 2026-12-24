@@ -89,13 +89,6 @@
     drop-shadow(0 2px 0 #2a0b4f);
 }
 
-/* The map's daytime tiles turned into a neon night. The arrows are markers
-   above the canvas, so they keep their wind colours. */
-.eighties .maplibregl-canvas {
-  filter: invert(1) brightness(0.75) sepia(0.7) hue-rotate(225deg) saturate(2.2)
-    contrast(1.1);
-}
-
 /* The scenery, behind every page that isn't the map (whose canvas covers
    it): a sun sinking into a laser grid, and old TV lines over everything.
    Pseudo-elements of <body> and <html>, so no markup knows about them; they

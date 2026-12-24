@@ -79,9 +79,4 @@
   --navbar-art-height: 22px;
 }
 
-/* The map like an old print: warmer and a little faded. The arrows are
-   markers above the canvas, so they keep their wind colours. */
-.retro .maplibregl-canvas {
-  filter: sepia(0.35) saturate(0.85) contrast(0.95) brightness(1.02);
-}
 /* stylelint-enable */
