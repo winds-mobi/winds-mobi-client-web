@@ -10,8 +10,8 @@ module.exports = function (environment) {
     // The release workflow sets APP_VERSION to the pushed git tag (e.g.
     // "v0.19.5"), which is also the CHANGELOG.md heading for that release
     // and a real git ref on GitHub. The dev.winds.mobi workflow sets it to
-    // "main-<short commit>". Unset elsewhere -- local builds are not tied
-    // to a release.
+    // what it deployed, e.g. "main-985e71f" or "pr-266-1a2b3c4". Unset
+    // elsewhere -- local builds are not tied to a release.
     version: process.env.APP_VERSION || 'unreleased',
     EmberENV: {
       EXTEND_PROTOTYPES: false,

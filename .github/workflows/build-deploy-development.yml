@@ -1,44 +1,120 @@
-name: Build and deploy development dist files based on main branch
+name: Build and deploy development dist files
 # dev.winds.mobi follows main: every push (merge) to main is deployed there.
-# Deploying other branches is left for later; the manual trigger only
-# redeploys main.
+#
+# Michal and Yann can also deploy something else by hand: Actions -> this
+# workflow -> Run workflow, keep "Use workflow from: main", and fill in
+# "What to deploy" with a branch, a pull request number or a commit SHA.
+# It stays on dev.winds.mobi until the next merge to main replaces it.
+#
+# Security: the workflow itself always runs from main (the dev.winds.mobi
+# environment only allows main). Only the code it builds comes from the
+# branch/PR/commit. Building runs that code (pnpm install, vite config), so
+# the build job has no secrets, and the deploy job, which has the SSH key,
+# runs on a fresh runner and only copies the built files.
 on:
   push:
     branches: [ main ]
   workflow_dispatch:
+    inputs:
+      ref:
+        description: 'What to deploy: a branch, a pull request number (e.g. 266) or a commit SHA. Empty = main.'
+        required: false
+        default: ''
 
 concurrency:
   group: build-deploy-development
   cancel-in-progress: true
 
+permissions:
+  contents: read
+
 jobs:
-  build-deploy-development:
-    name: Build and deploy
-    if: github.ref == 'refs/heads/main'
-    environment: dev.winds.mobi
+  build:
+    name: Build
+    # From main only. Merges to main always deploy; a manual run only for
+    # Michal or Yann.
+    if: >-
+      github.ref == 'refs/heads/main' &&
+      (github.event_name == 'push' || contains(fromJSON('["MichalBryxi", "ysavary"]'), github.actor))
     runs-on: ubuntu-26.04
+    outputs:
+      label: ${{ steps.target.outputs.label }}
 
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Check out what to deploy
+        id: target
+        env:
+          INPUT_REF: ${{ inputs.ref }}
+        run: |
+          ref="${INPUT_REF#\#}"
+          if [[ ! "$ref" =~ ^[A-Za-z0-9._/-]*$ ]]; then
+            echo "::error::Not a branch, pull request number or commit: $INPUT_REF"
+            exit 1
+          fi
+          if [ -z "$ref" ]; then
+            name=main
+          elif [[ "$ref" =~ ^[0-9]{1,6}$ ]]; then
+            git fetch --quiet origin "refs/pull/$ref/head"
+            git checkout --quiet --detach FETCH_HEAD
+            name="pr-$ref"
+          elif git rev-parse --quiet --verify "origin/$ref^{commit}" >/dev/null; then
+            git checkout --quiet --detach "origin/$ref"
+            name="$ref"
+          elif git rev-parse --quiet --verify "$ref^{commit}" >/dev/null; then
+            git checkout --quiet --detach "$ref"
+            name=commit
+          else
+            echo "::error::No branch, pull request or commit called $ref"
+            exit 1
+          fi
+          # e.g. "main-985e71f", "pr-266-1a2b3c4", "poc/map-timeline-1a2b3c4"
+          label="$name-$(git rev-parse --short=7 HEAD)"
+          echo "label=$label" >> "$GITHUB_OUTPUT"
+          echo "Building **$label** ($(git rev-parse HEAD))" >> "$GITHUB_STEP_SUMMARY"
 
       - uses: pnpm/action-setup@v6
 
       - uses: actions/setup-node@v7
         with:
           node-version: 24.4.1
-          cache: pnpm
+          # Only main may fill the dependency cache that later main builds
+          # reuse; other code is built without it.
+          cache: ${{ startsWith(steps.target.outputs.label, 'main-') && 'pnpm' || '' }}
 
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
       - name: Build
-        # APP_VERSION is "main-<short commit>", e.g. "main-985e71f", so the
-        # version shown on dev.winds.mobi says which commit is deployed --
-        # see config/environment.js.
-        run: APP_VERSION="main-${GITHUB_SHA::7}" pnpm build
+        # APP_VERSION is the label above, so the version shown on
+        # dev.winds.mobi says what is deployed -- see config/environment.js.
+        run: pnpm build
         env:
           API_URL: https://dev.winds.mobi/api/2.3/
           CDN_URL: https://dev-winds-mobi.b-cdn.net/
+          APP_VERSION: ${{ steps.target.outputs.label }}
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: dist
+          path: dist/
+          retention-days: 7
+
+  deploy:
+    name: Deploy ${{ needs.build.outputs.label }}
+    needs: build
+    environment: dev.winds.mobi
+    runs-on: ubuntu-26.04
+
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: dist
+          path: dist/
 
       - name: Write ssh keys
         run: |
