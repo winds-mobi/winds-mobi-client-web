@@ -98,4 +98,16 @@ module('Acceptance | embed', function (hooks) {
       .doesNotIncludeText('hiddenStationsFeatureEnabled')
       .doesNotIncludeText('betaFeaturesEnabled');
   });
+
+  test('the website goes into the snippet but not into the preview', async function (assert) {
+    await visit('/embed');
+    await fillIn('[data-test-embed-site]', 'https://club-xy.ch');
+
+    assert
+      .dom('[data-test-embed-snippet]')
+      .includesText('menu=false&amp;site=https%3A%2F%2Fclub-xy.ch"');
+    assert
+      .dom('[data-test-embed-preview]')
+      .hasAttribute('src', /^(?!.*site=).*menu=false$/);
+  });
 });

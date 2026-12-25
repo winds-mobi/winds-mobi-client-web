@@ -13,6 +13,12 @@ module.exports = function (environment) {
     // what it deployed, e.g. "main-985e71f" or "pr-266-1a2b3c4". Unset
     // elsewhere -- local builds are not tied to a release.
     version: process.env.APP_VERSION || 'unreleased',
+    // Who the app says it is in the Winds-Mobi-Client header on every API request
+    // it makes, when it isn't embedded on another website (#265, rule 1 of
+    // the winds.mobi terms of use: identify your calls). The production
+    // build is winds.mobi itself; every other build runs on a developer's
+    // machine.
+    apiClientName: environment === 'production' ? 'winds.mobi' : 'localhost',
     EmberENV: {
       EXTEND_PROTOTYPES: false,
       FEATURES: {

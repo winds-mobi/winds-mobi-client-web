@@ -278,7 +278,7 @@ help:
     description: Works best in a recent desktop or mobile browser.
   privacy:
     title: Privacy
-    description: Location is only used when you ask, for the nearby view and distances. Favourites are saved in your browser only — no account or cross-device sync.
+    description: Location is only used when you ask, for the nearby view and distances. Favourites are saved in your browser only — no account or cross-device sync. A winds.mobi map embedded on another website tells winds.mobi which website it is on, never who is looking at it.
   terms:
     title: Terms of use
     description: >-
@@ -417,28 +417,32 @@ embed:
   termsLink: Read the terms of use
   lightTheme: Look in light mode
   darkTheme: Look in dark mode
+  site:
+    title: Your website
+    label: Website address
+    description: >-
+      The address of the page the map goes on. It lets us tell your website's
+      requests apart from everyone else's, so if someone abuses winds.mobi, we
+      can cut them off without cutting off you.
   map:
     title: Map
     latitude: Latitude
     longitude: Longitude
     zoom: Zoom
     station: Open station
+    stationDescription: >-
+      Open the station on winds.mobi and copy the end of its address: for
+      winds.mobi/map/holfuy-1804, that's holfuy-1804.
     usePreviewView: Sync from preview
   layout:
     title: Layout
     showMenu:
       label: Show the menu
-      description: >-
-        Off shows only the map and the station panel. On adds the winds.mobi
-        menu bar with search and the other pages.
     width: Width
     widthUnit: Width unit
     height: Height (px)
   settings:
     title: Settings
-    description: >-
-      How the embedded map looks, the same choices as in Settings. Your own
-      settings on winds.mobi stay as they are.
   preview:
     title: Preview
     frameTitle: Preview of the embedded map

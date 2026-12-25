@@ -191,4 +191,27 @@ module('Acceptance | help route', function (hooks) {
       .dom('[data-test-embed-terms-link]')
       .hasAttribute('href', 'https://winds.mobi/api/2.3/doc');
   });
+
+  test('every API request names the embedding site from the site param', async function (assert) {
+    await visit('/help?site=club-xy.ch');
+
+    assert.ok(api.headers.length > 0, 'Help made API requests');
+    assert.deepEqual(
+      api.headers.map((headers) => headers.get('Winds-Mobi-Client')),
+      api.headers.map(() => 'https://club-xy.ch')
+    );
+    assert.strictEqual(currentURL(), '/help?site=club-xy.ch', 'site stays');
+  });
+
+  test('without an embed site, every API request names the app itself', async function (assert) {
+    await visit('/help');
+
+    assert.ok(api.headers.length > 0, 'Help made API requests');
+    assert.true(
+      api.headers.every(
+        (headers) => headers.get('Winds-Mobi-Client') === 'localhost'
+      ),
+      'a test build is not production, so it says localhost'
+    );
+  });
 });

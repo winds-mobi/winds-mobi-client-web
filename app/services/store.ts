@@ -2,6 +2,7 @@ import { useRecommendedStore } from '@warp-drive/core';
 import type { DefaultCachePolicy } from '@warp-drive/core/store';
 import { JSONAPICache } from '@warp-drive/json-api';
 import RefreshTrackingHandler from 'winds-mobi-client-web/handlers/refresh-tracking';
+import ApiClientHandler from 'winds-mobi-client-web/handlers/api-client';
 import StationHandler from 'winds-mobi-client-web/handlers/station';
 import HistoryHandler from 'winds-mobi-client-web/handlers/history';
 import { withDefaults } from '@warp-drive/core/reactive';
@@ -182,8 +183,14 @@ class AppStore extends useRecommendedStore({
   cache: JSONAPICache,
   schemas: [LocationSchema, StationSchema, HistorySchema],
   // RefreshTrackingHandler goes first so it sees every request that reaches
-  // the network, whichever handler goes on to shape it.
-  handlers: [RefreshTrackingHandler, StationHandler, HistoryHandler],
+  // the network, whichever handler goes on to shape it. ApiClientHandler
+  // only adds a header, so its place in the chain doesn't matter.
+  handlers: [
+    RefreshTrackingHandler,
+    ApiClientHandler,
+    StationHandler,
+    HistoryHandler,
+  ],
   derivations: [unwrapDerivation, composeReadingDerivation],
 }) {
   // `useRecommendedStore` configures a `DefaultCachePolicy`; the generic

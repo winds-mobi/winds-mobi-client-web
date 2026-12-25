@@ -93,6 +93,7 @@ export default class EmbedConfigurator extends Component {
   @tracked latitude = String(DEFAULT_MAP_LAT);
   @tracked zoom = String(DEFAULT_MAP_ZOOM);
   @tracked stationId = '';
+  @tracked site = '';
   @tracked showMenu = false;
   @tracked width = String(DEFAULT_WIDTH['%']);
   @tracked widthUnit: WidthUnit = '%';
@@ -117,8 +118,19 @@ export default class EmbedConfigurator extends Component {
     return params.toString();
   }
 
+  // The preview leaves `site` out, so trying the configurator never counts
+  // as calls from the club's website.
   get src(): string {
     return `${window.location.origin}${this.path}?${this.queryString}`;
+  }
+
+  get snippetSrc(): string {
+    const site = this.site.trim();
+    if (!site) return this.src;
+
+    const params = new URLSearchParams(this.queryString);
+    params.set('site', site);
+    return `${window.location.origin}${this.path}?${params.toString()}`;
   }
 
   get frameStyle(): string {
@@ -132,7 +144,7 @@ export default class EmbedConfigurator extends Component {
   }
 
   get snippet(): string {
-    return `<iframe src="${escapeAttribute(this.src)}" style="${this.frameStyle}" title="winds.mobi" loading="lazy"></iframe>`;
+    return `<iframe src="${escapeAttribute(this.snippetSrc)}" style="${this.frameStyle}" title="winds.mobi" loading="lazy"></iframe>`;
   }
 
   booleanValue = (key: BooleanSettingKey): boolean => this.settingValues[key];
@@ -174,6 +186,10 @@ export default class EmbedConfigurator extends Component {
 
   setStationId = (value: string): void => {
     this.stationId = value;
+  };
+
+  setSite = (value: string): void => {
+    this.site = value;
   };
 
   setShowMenu = (value: boolean): void => {
@@ -232,6 +248,17 @@ export default class EmbedConfigurator extends Component {
       class="grid gap-4 lg:grid-cols-[minmax(0,26rem)_minmax(0,1fr)] lg:items-start"
     >
       <div class="grid gap-3 sm:gap-4">
+        <StationSectionCard @title={{t "embed.site.title"}}>
+          <Input
+            @label={{t "embed.site.label"}}
+            @description={{t "embed.site.description"}}
+            @value={{this.site}}
+            @onInput={{this.setSite}}
+            placeholder="your-club.example"
+            data-test-embed-site
+          />
+        </StationSectionCard>
+
         <StationSectionCard @title={{t "embed.map.title"}}>
           <div class="grid gap-3">
             <div class="grid grid-cols-3 gap-2">
@@ -259,6 +286,7 @@ export default class EmbedConfigurator extends Component {
             </div>
             <Input
               @label={{t "embed.map.station"}}
+              @description={{t "embed.map.stationDescription"}}
               @value={{this.stationId}}
               @onInput={{this.setStationId}}
               data-test-embed-station
@@ -280,7 +308,6 @@ export default class EmbedConfigurator extends Component {
           <div class="grid gap-3">
             <Switch
               @label={{t "embed.layout.showMenu.label"}}
-              @description={{t "embed.layout.showMenu.description"}}
               @isSelected={{this.showMenu}}
               @onChange={{this.setShowMenu}}
               data-test-embed-show-menu
@@ -317,9 +344,6 @@ export default class EmbedConfigurator extends Component {
 
         <StationSectionCard @title={{t "embed.settings.title"}}>
           <div class="grid gap-3">
-            <p class="text-sm text-neutral-firm">
-              {{t "embed.settings.description"}}
-            </p>
             {{#each this.choiceRows as |row|}}
               <NativeSelect
                 @label={{t row.labelKey}}
