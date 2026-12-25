@@ -6,7 +6,7 @@ on:
 jobs:
   build-deploy-production-docker:
     name: Build and deploy
-    environment: v2.winds.mobi
+    environment: production
     runs-on: ubuntu-22.04
 
     steps:
