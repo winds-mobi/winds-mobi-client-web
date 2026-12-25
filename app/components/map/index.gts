@@ -10,7 +10,7 @@ import type {
 import { action } from '@ember/object';
 import { cached, tracked } from '@glimmer/tracking';
 import type RouterService from '@ember/routing/router-service';
-import { t } from 'ember-intl';
+import { t, type IntlService } from 'ember-intl';
 import MapLibreGL from 'ember-maplibre-gl/components/maplibre-gl';
 import type { Map as MaplibreMap, MapInitOptions } from 'ember-maplibre-gl';
 import {
@@ -54,6 +54,7 @@ import MapUserLocationMarker from 'winds-mobi-client-web/components/map/user-loc
 import driveMapCamera from 'winds-mobi-client-web/modifiers/drive-map-camera';
 import flyToUserLocation from 'winds-mobi-client-web/modifiers/fly-to-user-location';
 import onRouteChange from 'winds-mobi-client-web/modifiers/on-route-change';
+import paintMap from 'winds-mobi-client-web/modifiers/paint-map';
 import trackMediaQuery from 'winds-mobi-client-web/modifiers/track-media-query';
 import type HiddenStationsService from 'winds-mobi-client-web/services/hidden-stations';
 import type NearbyLocationService from 'winds-mobi-client-web/services/nearby-location';
@@ -68,9 +69,10 @@ import {
 } from 'winds-mobi-client-web/services/panel-placement';
 import type SettingsService from 'winds-mobi-client-web/services/settings';
 import { openStationId } from 'winds-mobi-client-web/utils/open-station';
+import { currentTheme } from 'winds-mobi-client-web/utils/color-scheme';
 import SettledMap from 'winds-mobi-client-web/utils/settled-map';
 import {
-  OSM_SWISS_STYLE,
+  osmSwissStyle,
   TEST_MAP_STYLE,
 } from 'winds-mobi-client-web/utils/map-style';
 import {
@@ -85,6 +87,14 @@ import {
 } from 'winds-mobi-client-web/utils/map-view';
 
 setWorkerUrl(workerUrl);
+
+function escapeHtml(value: string): string {
+  return value
+    .replaceAll('&', '&amp;')
+    .replaceAll('"', '&quot;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;');
+}
 
 const LEGEND_BANDS: WindLegendBand[] = windLegendBands();
 
@@ -129,6 +139,7 @@ export default class Map extends Component<MapSignature> {
   @service('hidden-stations') declare hiddenStations: HiddenStationsService;
   @service('panel-placement') declare panelPlacement: PanelPlacementService;
   @service declare settings: SettingsService;
+  @service declare intl: IntlService;
 
   // The buttons and the wind legend live in the top-right corner, the one area
   // neither shape of the station panel covers (a bottom sheet in portrait, a
@@ -146,7 +157,10 @@ export default class Map extends Component<MapSignature> {
       ? undefined
       : new TerrainControl({
           source: 'terrainSource',
-          exaggeration: 1,
+          // Mountains half as tall again as they are: at true scale, seen
+          // from above, the Alps look surprisingly flat, so 3D barely reads
+          // as 3D. Most 3D maps exaggerate for the same reason.
+          exaggeration: 1.5,
         });
 
   // The wind legend as a control of MapLibre's own, so it stacks under the
@@ -268,12 +282,24 @@ export default class Map extends Component<MapSignature> {
   get initOptions(): MapInitOptions & { padding: MapPadding } {
     return {
       padding: this.panelPadding,
-      attributionControl: { compact: true },
+      // Beside the map's own credits, "winds.mobi" linking to Help, which
+      // credits every data provider: the menu that leads there can be hidden in
+      // an embedded map (#263), so the map always carries it.
+      attributionControl: {
+        compact: true,
+        customAttribution: `<a href="${escapeHtml(this.router.urlFor('help'))}">${escapeHtml(this.intl.t('map.attribution'))}</a>`,
+      },
       bearing: 0,
       dragRotate: true,
       maxPitch: 85,
       pitch: 0,
-      style: config.environment === 'test' ? TEST_MAP_STYLE : OSM_SWISS_STYLE,
+      // Painted for the look worn now; `paintMap` repaints it for another.
+      style:
+        config.environment === 'test'
+          ? TEST_MAP_STYLE
+          : osmSwissStyle(
+              currentTheme(this.settings.lightTheme, this.settings.darkTheme)
+            ),
       touchPitch: true,
       ...mapViewCamera(this.mapView),
     };
@@ -468,6 +494,11 @@ export default class Map extends Component<MapSignature> {
         class="pointer-events-none absolute inset-0 z-20"
         {{trackMediaQuery SIDE_PANEL_QUERY this.panelPlacement.setIsSidePanel}}
         {{driveMapCamera this.mapInstance this.mapView this.panelPadding}}
+        {{paintMap
+          this.mapInstance
+          this.settings.lightTheme
+          this.settings.darkTheme
+        }}
       >
         {{yield}}
       </div>

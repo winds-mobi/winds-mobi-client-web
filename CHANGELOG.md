@@ -4,7 +4,28 @@
 
 ### Added
 
+- **Help** credits Environment and Climate Change Canada and its partner networks, the source of the new Canadian stations, and links to their data licence.
+
+### Changed
+
+- **dev.winds.mobi** follows `main`: every merge to `main` is deployed there automatically. Michal and Yann can also deploy any branch, pull request or commit there by hand, until the next merge.
+
+## v0.40.0 - 2026-12-24
+
+### Changed
+
+- **Dark look:** the map goes dark too, like dusk: darker land, with lakes and forests still in their colours and the relief shading the right way round. The night sky at the horizon shows when the map is tilted in 3D.
+- **3D map:** mountains are drawn 1.5 times taller than they are, so valleys and ridges stand out when the map is tilted.
+- **80s, Retro and Christmas** repaint the map more smoothly: the night, old-print and frosty maps are now drawn by the map itself, which is lighter on phones while panning. The 80s map has a neon-pink horizon in 3D.
+
+## v0.39.0 - 2026-12-20
+
+### Added
+
+- **Embed on your website:** a new page, linked from Help, builds an iframe that puts a live winds.mobi map on a club's or school's website. Pick the map view, an optional station, whether the menu shows, the size and any setting, check the live preview and copy the code. Any setting can also be set from a link, e.g. `?arrowStyle=barbs`, and `menu=false` leaves out the menu.
+- **Map:** a "winds.mobi" link beside the map credits opens Help, which credits every data provider, even in an embedded map without the menu.
 - **Help** links each data provider to its website.
+- **Help** links each page it describes (Map, Nearby, Favourites, Settings, Embed), and a new **Terms of use** card links the winds.mobi terms of use.
 
 ### Fixed
 

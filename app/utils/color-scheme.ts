@@ -1,3 +1,5 @@
+import type { MapLook } from 'winds-mobi-client-web/utils/map-style';
+
 // The looks visitors can wear (#223). Appearance picks one for when the
 // device is in light mode and one for when it's in dark mode, any look for
 // either; the same look in both keeps it whatever the device is set to.
@@ -9,18 +11,88 @@
 // in app/styles/themes/ as CSS variables; no component knows any look by
 // name.
 //
+// A look can also repaint the map (`map`, see MapLook in utils/map-style.ts):
+// MapLibre's own paint on the tiles, so the stations' arrows and the panels
+// above keep their colours.
+//
 // Frontile writes the themes in order of their names, and a look's colours
 // only win over its mode's when they come later, so a look's class must sort
 // after `light` or `dark` (the unit test checks).
 export const THEMES = {
   light: { mode: 'light' },
-  dark: { mode: 'dark' },
-  eighties: { mode: 'dark', className: 'eighties' },
-  retro: { mode: 'light', className: 'retro' },
-  xmas: { mode: 'light', className: 'xmas' },
+  // The daytime map at dusk: darkened, with colour and contrast pushed back
+  // up so it doesn't go grey, so land stays green, lakes blue and the
+  // relief shading the right way round. Only the map tiles: no elevation
+  // data, which the map loads in 3D only.
+  dark: {
+    mode: 'dark',
+    map: {
+      tiles: {
+        'raster-brightness-max': 0.32,
+        'raster-saturation': 0.5,
+        'raster-contrast': 0.45,
+      },
+      ground: '#0e1014',
+      sky: {
+        'sky-color': '#0b1020',
+        'horizon-color': '#27324d',
+        'fog-color': '#0e1014',
+      },
+    },
+  },
+  // A neon night: the dark map washed in violet, with a pink horizon.
+  eighties: {
+    mode: 'dark',
+    className: 'eighties',
+    map: {
+      tiles: {
+        'raster-brightness-min': 0.95,
+        'raster-brightness-max': 0.05,
+        'raster-hue-rotate': 180,
+        'raster-saturation': -0.8,
+        'raster-contrast': 0.35,
+        'raster-opacity': 0.62,
+      },
+      ground: '#5c14b0',
+      sky: {
+        'sky-color': '#12022e',
+        'horizon-color': '#ff2bd6',
+        'fog-color': '#2a0b4f',
+      },
+    },
+  },
+  // An old print: sepia, warmer and a little faded.
+  retro: {
+    mode: 'light',
+    className: 'retro',
+    map: {
+      tiles: {
+        'raster-brightness-min': 0.22,
+        'raster-saturation': -0.8,
+        'raster-contrast': -0.05,
+        'raster-opacity': 0.68,
+      },
+      ground: '#f2b33d',
+    },
+  },
+  // A frosty morning: paler, the greens turned to lavender and ice.
+  xmas: {
+    mode: 'light',
+    className: 'xmas',
+    map: {
+      tiles: {
+        'raster-brightness-min': 0.22,
+        'raster-hue-rotate': 170,
+        'raster-saturation': -0.3,
+        'raster-contrast': -0.1,
+        'raster-opacity': 0.85,
+      },
+      ground: '#dcd6ff',
+    },
+  },
 } as const satisfies Record<
   string,
-  { mode: 'light' | 'dark'; className?: string }
+  { mode: 'light' | 'dark'; className?: string; map?: MapLook }
 >;
 
 export type Theme = keyof typeof THEMES;
@@ -36,6 +108,29 @@ export const THEME_NAMES = [
 
 export const DEFAULT_LIGHT_THEME: Theme = 'light';
 export const DEFAULT_DARK_THEME: Theme = 'dark';
+
+const PREFERS_DARK = '(prefers-color-scheme: dark)';
+
+// The look worn now: the one picked for the device's current mode.
+export function currentTheme(lightTheme: Theme, darkTheme: Theme): Theme {
+  return window.matchMedia(PREFERS_DARK).matches ? darkTheme : lightTheme;
+}
+
+// Calls `onChange` with the look worn now, and again whenever the device's
+// mode changes; the returned function stops listening.
+export function watchTheme(
+  lightTheme: Theme,
+  darkTheme: Theme,
+  onChange: (theme: Theme) => void
+): () => void {
+  const media = window.matchMedia(PREFERS_DARK);
+  const apply = () => onChange(currentTheme(lightTheme, darkTheme));
+
+  apply();
+
+  media.addEventListener('change', apply);
+  return () => media.removeEventListener('change', apply);
+}
 
 export function isTheme(value: unknown): value is Theme {
   return THEME_NAMES.includes(value as Theme);

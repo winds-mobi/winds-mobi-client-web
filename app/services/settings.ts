@@ -22,6 +22,29 @@ import {
   type StationPanelSize,
 } from 'winds-mobi-client-web/utils/station-panel-size';
 
+// The boolean preferences and their defaults, named so the settings UI can
+// drive each one through a single generic row (read `settings[key]`, write
+// `settings[key] = value`) and a matching `settings.<key>.{label,description}`
+// translation, and so a URL can set each one (utils/url-settings.ts). Add a
+// boolean preference here and as a field below.
+export const BOOLEAN_SETTING_DEFAULTS = {
+  faviconFollowsStation: true,
+  showGustsOutline: true,
+  shrinkOldData: true,
+  nearbyCompactList: false,
+  favoritesCompactList: false,
+  useIconLabels: false,
+  windDirectionHistoryEnabled: false,
+  hiddenStationsFeatureEnabled: false,
+  betaFeaturesEnabled: false,
+} as const satisfies Record<string, boolean>;
+
+export type BooleanSettingKey = keyof typeof BOOLEAN_SETTING_DEFAULTS;
+
+export const BOOLEAN_SETTING_KEYS = Object.keys(
+  BOOLEAN_SETTING_DEFAULTS
+) as BooleanSettingKey[];
+
 // User-facing display preferences, persisted in the browser so they survive
 // reloads and stay device-local. Each property is reactive (tracked) and
 // mirrored to localStorage by ember-tracked-local-storage's
@@ -38,14 +61,14 @@ export default class SettingsService extends Service {
   // Render the selected station's wind arrow as the browser-tab favicon.
   @trackedInLocalStorage({
     keyName: 'settings.faviconFollowsStation',
-    defaultValue: true,
+    defaultValue: BOOLEAN_SETTING_DEFAULTS.faviconFollowsStation,
   })
   faviconFollowsStation!: boolean;
 
   // Draw the gusts-coloured outline around wind arrows on the map.
   @trackedInLocalStorage({
     keyName: 'settings.showGustsOutline',
-    defaultValue: true,
+    defaultValue: BOOLEAN_SETTING_DEFAULTS.showGustsOutline,
   })
   showGustsOutline!: boolean;
 
@@ -53,7 +76,7 @@ export default class SettingsService extends Service {
   // stale ones recede (never below half size).
   @trackedInLocalStorage({
     keyName: 'settings.shrinkOldData',
-    defaultValue: true,
+    defaultValue: BOOLEAN_SETTING_DEFAULTS.shrinkOldData,
   })
   shrinkOldData!: boolean;
 
@@ -61,7 +84,7 @@ export default class SettingsService extends Service {
   // more stations fit on screen without scrolling (#64).
   @trackedInLocalStorage({
     keyName: 'settings.nearbyCompactList',
-    defaultValue: false,
+    defaultValue: BOOLEAN_SETTING_DEFAULTS.nearbyCompactList,
   })
   nearbyCompactList!: boolean;
 
@@ -69,7 +92,7 @@ export default class SettingsService extends Service {
   // mirroring nearbyCompactList.
   @trackedInLocalStorage({
     keyName: 'settings.favoritesCompactList',
-    defaultValue: false,
+    defaultValue: BOOLEAN_SETTING_DEFAULTS.favoritesCompactList,
   })
   favoritesCompactList!: boolean;
 
@@ -77,7 +100,7 @@ export default class SettingsService extends Service {
   // value shrinks to fit its content instead of stretching full width.
   @trackedInLocalStorage({
     keyName: 'settings.useIconLabels',
-    defaultValue: false,
+    defaultValue: BOOLEAN_SETTING_DEFAULTS.useIconLabels,
   })
   useIconLabels!: boolean;
 
@@ -85,7 +108,7 @@ export default class SettingsService extends Service {
   // (app/components/station/wind/presenter.gts).
   @trackedInLocalStorage({
     keyName: 'settings.windDirectionHistoryEnabled',
-    defaultValue: false,
+    defaultValue: BOOLEAN_SETTING_DEFAULTS.windDirectionHistoryEnabled,
   })
   windDirectionHistoryEnabled!: boolean;
 
@@ -192,7 +215,7 @@ export default class SettingsService extends Service {
   // deliberate steps (betaFeaturesEnabled, then this).
   @trackedInLocalStorage({
     keyName: 'settings.hiddenStationsFeatureEnabled',
-    defaultValue: false,
+    defaultValue: BOOLEAN_SETTING_DEFAULTS.hiddenStationsFeatureEnabled,
   })
   hiddenStationsFeatureEnabled!: boolean;
 
@@ -201,7 +224,7 @@ export default class SettingsService extends Service {
   // app/templates/settings.gts for the warning shown alongside this toggle).
   @trackedInLocalStorage({
     keyName: 'settings.betaFeaturesEnabled',
-    defaultValue: false,
+    defaultValue: BOOLEAN_SETTING_DEFAULTS.betaFeaturesEnabled,
   })
   betaFeaturesEnabled!: boolean;
 
@@ -211,6 +234,19 @@ export default class SettingsService extends Service {
   betaFeatureOn(feature: BetaFeatureKey): boolean {
     return this.betaFeaturesEnabled && this[feature];
   }
+
+  // Every preference back to its default. Each field drops its stored value
+  // while it equals the default, so this leaves no settings in storage.
+  resetToDefaults(): void {
+    for (const key of BOOLEAN_SETTING_KEYS) {
+      this[key] = BOOLEAN_SETTING_DEFAULTS[key];
+    }
+    this.setStationPanelSize(DEFAULT_STATION_PANEL_SIZE);
+    this.setArrowSize(DEFAULT_ARROW_SIZE);
+    this.setArrowStyle(DEFAULT_ARROW_STYLE);
+    this.setLightTheme(DEFAULT_LIGHT_THEME);
+    this.setDarkTheme(DEFAULT_DARK_THEME);
+  }
 }
 
 // Every feature currently in beta, by its own toggle. Settings shows each one's
@@ -219,21 +255,6 @@ export default class SettingsService extends Service {
 export const BETA_FEATURE_KEYS = ['hiddenStationsFeatureEnabled'] as const;
 
 export type BetaFeatureKey = (typeof BETA_FEATURE_KEYS)[number];
-
-// The boolean preferences, named so the settings UI can drive each one through a
-// single generic row (read `settings[key]`, write `settings[key] = value`) and a
-// matching `settings.<key>.{label,description}` translation. Keep this union in
-// step with the fields above when adding a preference.
-export type BooleanSettingKey =
-  | 'faviconFollowsStation'
-  | 'showGustsOutline'
-  | 'shrinkOldData'
-  | 'nearbyCompactList'
-  | 'favoritesCompactList'
-  | 'useIconLabels'
-  | 'windDirectionHistoryEnabled'
-  | 'hiddenStationsFeatureEnabled'
-  | 'betaFeaturesEnabled';
 
 declare module '@ember/service' {
   interface Registry {

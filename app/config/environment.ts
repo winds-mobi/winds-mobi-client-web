@@ -33,6 +33,7 @@ export default config as {
   podModulePrefix?: string;
   locationType: string;
   rootURL: string;
+  apiUrl: string;
   version: string;
   APP: Record<string, unknown>;
 } & Record<string, unknown>;

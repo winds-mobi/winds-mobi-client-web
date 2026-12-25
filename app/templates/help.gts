@@ -41,6 +41,7 @@ const PROVIDERS = [
   { name: 'pgsonda.cz', url: 'https://pgsonda.cz' },
   { name: 'slf.ch', url: 'https://www.slf.ch' },
   { name: 'thunerwetter.ch', url: 'http://www.thunerwetter.ch/wind.html' },
+  { name: 'weather.gc.ca', url: 'https://weather.gc.ca' },
   { name: 'windball.ch', url: 'https://www.windball.ch' },
   { name: 'windline.ch', url: 'https://www.windline.ch' },
   { name: 'windspots.org', url: 'https://www.windspots.org' },
@@ -67,23 +68,37 @@ export default class HelpTemplate extends Component<HelpTemplateSignature> {
             <p class="max-w-3xl text-sm leading-6 text-neutral-firm">
               {{t "help.intro"}}
             </p>
-            <dl class="grid gap-3 text-sm text-neutral-strong sm:grid-cols-2">
+            <dl
+              class="grid gap-3 text-sm text-neutral-strong sm:grid-cols-2 lg:grid-cols-3"
+            >
               <Card @variant="soft" @density="compact">
-                <dt class="font-semibold text-neutral-bolder">{{t
-                    "navigation.map"
-                  }}</dt>
+                <dt class="font-semibold text-neutral-bolder">
+                  <LinkTo
+                    @route="map"
+                    class="underline underline-offset-2"
+                    data-test-help-section-link="map"
+                  >{{t "navigation.map"}}</LinkTo>
+                </dt>
                 <dd class="mt-1">{{t "help.sections.mapDescription"}}</dd>
               </Card>
               <Card @variant="soft" @density="compact">
-                <dt class="font-semibold text-neutral-bolder">{{t
-                    "navigation.nearby"
-                  }}</dt>
+                <dt class="font-semibold text-neutral-bolder">
+                  <LinkTo
+                    @route="nearby"
+                    class="underline underline-offset-2"
+                    data-test-help-section-link="nearby"
+                  >{{t "navigation.nearby"}}</LinkTo>
+                </dt>
                 <dd class="mt-1">{{t "help.sections.nearbyDescription"}}</dd>
               </Card>
               <Card @variant="soft" @density="compact">
-                <dt class="font-semibold text-neutral-bolder">{{t
-                    "navigation.favorites"
-                  }}</dt>
+                <dt class="font-semibold text-neutral-bolder">
+                  <LinkTo
+                    @route="favorites"
+                    class="underline underline-offset-2"
+                    data-test-help-section-link="favorites"
+                  >{{t "navigation.favorites"}}</LinkTo>
+                </dt>
                 <dd class="mt-1">{{t "help.sections.favoritesDescription"}}</dd>
               </Card>
               <Card @variant="soft" @density="compact">
@@ -95,6 +110,18 @@ export default class HelpTemplate extends Component<HelpTemplateSignature> {
                   >{{t "navigation.settings"}}</LinkTo>
                 </dt>
                 <dd class="mt-1">{{t "help.sections.settingsDescription"}}</dd>
+              </Card>
+              {{! Two columns wide: a tool for other websites, not one of the
+                app's own pages, filling the row beside Settings. }}
+              <Card @variant="soft" @density="compact" class="sm:col-span-2">
+                <dt class="font-semibold text-neutral-bolder">
+                  <LinkTo
+                    @route="embed"
+                    class="underline underline-offset-2"
+                    data-test-help-embed-link
+                  >{{t "embed.title"}}</LinkTo>
+                </dt>
+                <dd class="mt-1">{{t "help.sections.embedDescription"}}</dd>
               </Card>
             </dl>
           </div>
@@ -234,11 +261,23 @@ export default class HelpTemplate extends Component<HelpTemplateSignature> {
                       >{{provider.name}}</ExternalLink></Card></li>
                 {{/each}}
               </ul>
+              <p
+                class="text-sm leading-6 text-neutral-firm"
+                data-test-help-eccc-attribution
+              >
+                {{t "help.providers.eccc"}}
+                <ExternalLink
+                  @href="https://eccc-msc.github.io/open-data/licence/readme_en/"
+                  data-test-help-eccc-licence-link
+                >
+                  {{t "help.providers.ecccLicence"}}
+                </ExternalLink>
+              </p>
             </div>
           </StationSectionCard>
         </div>
 
-        <div class="grid gap-6 lg:grid-cols-2">
+        <div class="grid gap-6 lg:grid-cols-3">
           <StationSectionCard @title={{t "help.compatibility.title"}}>
             <p class="text-sm leading-6 text-neutral-firm">
               {{t "help.compatibility.description"}}
@@ -249,6 +288,17 @@ export default class HelpTemplate extends Component<HelpTemplateSignature> {
             <p class="text-sm leading-6 text-neutral-firm">
               {{t "help.privacy.description"}}
             </p>
+          </StationSectionCard>
+
+          <StationSectionCard @title={{t "help.terms.title"}}>
+            <p class="text-sm leading-6 text-neutral-firm">
+              {{t "help.terms.description"}}
+            </p>
+            <ExternalLink
+              class="mt-1 inline-block text-sm"
+              @href="https://winds.mobi/api/2.3/doc"
+              data-test-help-terms-link
+            >{{t "help.terms.link"}}</ExternalLink>
           </StationSectionCard>
         </div>
 

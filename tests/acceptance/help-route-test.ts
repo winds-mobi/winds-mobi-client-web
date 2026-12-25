@@ -113,10 +113,19 @@ module('Acceptance | help route', function (hooks) {
     assert
       .dom('[data-test-help-discord-link]')
       .hasAttribute('href', 'https://discord.gg/6VU23xDv5v');
-    assert.dom('[data-test-help-provider-link]').exists({ count: 18 });
+    assert.dom('[data-test-help-provider-link]').exists({ count: 19 });
     assert
       .dom('[data-test-help-provider-link][href="https://holfuy.com"]')
       .includesText('holfuy.com');
+    assert
+      .dom('[data-test-help-eccc-attribution]')
+      .includesText('Data Source: Environment and Climate Change Canada');
+    assert
+      .dom('[data-test-help-eccc-licence-link]')
+      .hasAttribute(
+        'href',
+        'https://eccc-msc.github.io/open-data/licence/readme_en/'
+      );
   });
 
   test('it navigates to help from the mobile menu without reloading the app', async function (assert) {
@@ -158,5 +167,28 @@ module('Acceptance | help route', function (hooks) {
     assert
       .dom('[data-test-help-faq-sosm] a[href="https://sosm.ch/"]')
       .exists('the answer keeps its link');
+  });
+
+  test('its overview links to each page it describes, and to the terms', async function (assert) {
+    await visit('/help');
+
+    for (const route of ['map', 'nearby', 'favorites']) {
+      assert
+        .dom(`[data-test-help-section-link="${route}"]`)
+        .hasAttribute('href', `/${route}`);
+    }
+    assert
+      .dom('[data-test-help-terms-link]')
+      .hasAttribute('href', 'https://winds.mobi/api/2.3/doc');
+  });
+
+  test('Help links to the embed page', async function (assert) {
+    await visit('/help');
+    await click('[data-test-help-embed-link]');
+
+    assert.strictEqual(currentURL(), '/embed');
+    assert
+      .dom('[data-test-embed-terms-link]')
+      .hasAttribute('href', 'https://winds.mobi/api/2.3/doc');
   });
 });

@@ -149,6 +149,7 @@ help:
     nearbyDescription: Use your location to compare the closest stations side by side.
     favoritesDescription: Save stations for quick access — stored in your browser, no account needed.
     settingsDescription: Turn display preferences on or off, like gusts outline or compact cards.
+    embedDescription: Put a live winds.mobi map on your club's or school's website, with a preview and code to copy.
   liveExample:
     title: Live station example
     description: A live Holfuy 1804 station, so you can see the real widgets in action.
@@ -267,12 +268,23 @@ help:
   providers:
     title: Data providers
     description: Station data comes from multiple provider networks. Provider names link back to the source when available.
+    eccc: >-
+      Canadian stations: Data Source: Environment and Climate Change Canada and its partner networks. Each partner is
+      credited by its code at the end of the station name, e.g. "(BC-FOR)". Contains information licenced under the
+      Data Server End-use Licence of Environment and Climate Change Canada.
+    ecccLicence: Read the licence
   compatibility:
     title: Compatibility
     description: Works best in a recent desktop or mobile browser.
   privacy:
     title: Privacy
     description: Location is only used when you ask, for the nearby view and distances. Favourites are saved in your browser only — no account or cross-device sync.
+  terms:
+    title: Terms of use
+    description: >-
+      winds.mobi is free to use, and anyone is welcome to embed it on their
+      own website, as long as they follow the terms of use.
+    link: Read the terms of use
   faq:
     title: FAQ about v2 of the web app
     items:
@@ -323,6 +335,7 @@ help:
     versionLabel: Version
 
 map:
+  attribution: winds.mobi
   legend:
     windSpeed: wind [km/h]
   locate:
@@ -391,3 +404,46 @@ format:
   relativeHumidity: '{value}% rel'
   pressure: '{value}hPa'
   rain: '{value}l/m²'
+embed:
+  title: Embed on your website
+  intro: >-
+    Put a live winds.mobi map on your club's, school's or take-off's website.
+    Set it up below, check the preview, then copy the code into your page. It
+    is an ordinary iframe, so it works on any website, and its data stays as
+    live as on winds.mobi.
+  terms: >-
+    Anyone is welcome to embed winds.mobi on any website, as long as they
+    follow the winds.mobi terms of use.
+  termsLink: Read the terms of use
+  lightTheme: Look in light mode
+  darkTheme: Look in dark mode
+  map:
+    title: Map
+    latitude: Latitude
+    longitude: Longitude
+    zoom: Zoom
+    station: Open station
+    usePreviewView: Sync from preview
+  layout:
+    title: Layout
+    showMenu:
+      label: Show the menu
+      description: >-
+        Off shows only the map and the station panel. On adds the winds.mobi
+        menu bar with search and the other pages.
+    width: Width
+    widthUnit: Width unit
+    height: Height (px)
+  settings:
+    title: Settings
+    description: >-
+      How the embedded map looks, the same choices as in Settings. Your own
+      settings on winds.mobi stay as they are.
+  preview:
+    title: Preview
+    frameTitle: Preview of the embedded map
+  code:
+    title: Code
+    description: Paste this into your website's HTML where the map should appear.
+    copy: Copy code
+    copied: Copied

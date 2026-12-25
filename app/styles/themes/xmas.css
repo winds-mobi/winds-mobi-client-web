@@ -75,13 +75,6 @@
   --navbar-art-height: 24px;
 }
 
-/* The map on a frosty morning: cooler, paler and a little blue. The arrows
-   are markers above the canvas, so they keep their wind colours. */
-.xmas .maplibregl-canvas {
-  filter: sepia(0.3) hue-rotate(170deg) saturate(0.8) brightness(1.05)
-    contrast(0.92);
-}
-
 /* Snowflakes drifting over everything, the map too: four layers on tiles of
    different prime sizes, so they never line up into a grid; the nearer ones
    are bigger and fall faster. Each flake is white with an icy outline, so it
