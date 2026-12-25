@@ -64,7 +64,9 @@ function renameFields(elm: HistoryApiPayload, stationId?: string) {
 
 const HistoryHandler: Handler = {
   async request<T>(context: RequestContext, next: NextFn<T>) {
-    const regex = /.*\/historic\//;
+    // One station's history: `/stations/<id>/historic/`, not the map
+    // timeline's `/stations/historic/` (see handlers/timeline.ts).
+    const regex = /\/stations\/[^/?]+\/historic\//;
 
     if (!regex.test(context.request.url || '')) {
       return next(context.request);

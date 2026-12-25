@@ -64,6 +64,17 @@ module('Unit | Utility | station-arrow', function () {
         MIN_MARKER_SCALE
       );
     });
+
+    test("ages a reading from the moment given, the map timeline's", function (assert) {
+      const now = 1_800_000_000_000;
+
+      assert.strictEqual(
+        scaleForReadingAge(now - 60 * 60 * 1000, now),
+        MIN_MARKER_SCALE
+      );
+      assert.strictEqual(scaleForReadingAge(now, now), 1);
+      assert.strictEqual(scaleForReadingAge(now + 60_000, now), 1);
+    });
   });
 
   module('colourForWindReading', function () {
@@ -85,6 +96,20 @@ module('Unit | Utility | station-arrow', function () {
       assert.strictEqual(
         colourForWindReading(12, Number.NaN),
         windToColour(12)
+      );
+    });
+
+    test("ages a reading from the moment given, the map timeline's", function (assert) {
+      const now = 1_800_000_000_000;
+      const timestamp = now - 2 * 24 * 60 * 60 * 1000;
+
+      assert.strictEqual(
+        colourForWindReading(10, timestamp, now),
+        STALE_STATION_COLOUR
+      );
+      assert.strictEqual(
+        colourForWindReading(10, timestamp, timestamp + 60_000),
+        windToColour(10)
       );
     });
   });

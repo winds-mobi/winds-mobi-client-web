@@ -78,17 +78,59 @@ export function rawHistory(history: History[]) {
   }));
 }
 
-// A responder serving `stations` and `history` the way the real API would:
+// The map timeline's `/stations/historic/` (see app/handlers/timeline.ts):
+// readings by station, one value per step from `start` (epoch ms), as
+// `[direction, speed, gusts]` or `null` where the station had none.
+export interface TimelineFixture {
+  start: number;
+  interval: number;
+  stations: Record<string, ([number, number, number] | null)[]>;
+}
+
+// The raw, column-wise payload the timeline handler turns back into
+// `station-timeline` records, narrowed to the requested `ids`.
+export function rawTimeline(timeline: TimelineFixture, ids: string[] = []) {
+  const stations: Record<string, (number | null)[][]> = {};
+
+  for (const [id, steps] of Object.entries(timeline.stations)) {
+    if (!ids.length || ids.includes(id)) {
+      stations[id] = [0, 1, 2].map((key) =>
+        steps.map((step) => step?.[key] ?? null)
+      );
+    }
+  }
+
+  return {
+    start: timeline.start / 1000,
+    interval: timeline.interval / 1000,
+    keys: ['w-dir', 'w-avg', 'w-max'],
+    stations,
+  };
+}
+
+const NO_TIMELINE: TimelineFixture = {
+  start: 0,
+  interval: 600_000,
+  stations: {},
+};
+
+// A responder serving `stations`, `history` and `timeline` the way the real API would:
 // a station by id, a list (narrowed to the request's `ids` and `search`),
 // and every station's history. An unknown station id answers 404.
 export function stationsApi({
   stations = [],
   history = [],
+  timeline = NO_TIMELINE,
 }: {
   stations?: Station[];
   history?: History[];
+  timeline?: TimelineFixture;
 }): Responder {
   return (url) => {
+    if (url.pathname.endsWith('/stations/historic/')) {
+      return rawTimeline(timeline, url.searchParams.getAll('ids'));
+    }
+
     if (url.pathname.includes('/historic/')) {
       return rawHistory(history);
     }
@@ -115,6 +157,10 @@ export function stationsApi({
 
 // Minimal raw payloads per endpoint, so a test only overrides what it asserts on.
 function defaultResponse(url: URL): unknown {
+  if (url.pathname.endsWith('/stations/historic/')) {
+    return rawTimeline(NO_TIMELINE);
+  }
+
   if (url.pathname.includes('/historic/')) {
     return [];
   }

@@ -16,10 +16,17 @@ import {
   stationDrawing,
 } from 'winds-mobi-client-web/utils/arrow-style';
 import type { Station } from 'winds-mobi-client-web/services/store';
+import type { MarkerReading } from 'winds-mobi-client-web/utils/timeline';
 
 export interface MapStationMarkerSignature {
   Args: {
     isSelected?: boolean;
+    // The moment the map shows, when the map timeline replays the past (epoch
+    // ms): readings age relative to it. The present when absent.
+    now?: number;
+    // The reading to draw, when the map timeline replays the past. The
+    // station's latest reading when absent.
+    reading?: MarkerReading;
     station: Station;
     zoom: number;
   };
@@ -41,14 +48,18 @@ export interface MapStationMarkerSignature {
 export default class MapStationMarker extends Component<MapStationMarkerSignature> {
   @service declare settings: SettingsService;
 
+  get reading(): MarkerReading {
+    return this.args.reading ?? this.args.station.last;
+  }
+
   get markerColor() {
-    const { speed, timestamp } = this.args.station.last;
-    return colourForWindReading(speed, timestamp);
+    const { speed, timestamp } = this.reading;
+    return colourForWindReading(speed, timestamp, this.args.now);
   }
 
   get gustsColor() {
-    const { gusts, timestamp } = this.args.station.last;
-    return colourForWindReading(gusts, timestamp);
+    const { gusts, timestamp } = this.reading;
+    return colourForWindReading(gusts, timestamp, this.args.now);
   }
 
   // Fill the hub with the gusts colour only when the preference is on and the
@@ -67,7 +78,7 @@ export default class MapStationMarker extends Component<MapStationMarkerSignatur
     return stationDrawing({
       style: this.settings.arrowStyle,
       isPeak: station.isPeak,
-      speed: station.last.speed,
+      speed: this.reading.speed,
       colour: this.markerColor,
       gustsColour: this.showGustsHub ? this.gustsColor : undefined,
     });
@@ -85,7 +96,7 @@ export default class MapStationMarker extends Component<MapStationMarkerSignatur
   // gesture) changes.
   get markerScale() {
     const ageScale = this.settings.shrinkOldData
-      ? scaleForReadingAge(this.args.station.last.timestamp)
+      ? scaleForReadingAge(this.reading.timestamp, this.args.now)
       : 1;
 
     return (
@@ -105,7 +116,7 @@ export default class MapStationMarker extends Component<MapStationMarkerSignatur
 
   // Rotate to the wind direction about the station's point.
   get markerTransform() {
-    return drawingTransform(this.drawing, this.args.station.last.direction);
+    return drawingTransform(this.drawing, this.reading.direction);
   }
 
   // Sets the div's real `width`/`height` (`markerSizePx` above) rather than
