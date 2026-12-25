@@ -14,17 +14,12 @@ import { Button } from 'frontile/buttons';
 import ClockCounterClockwise from 'ember-phosphor-icons/components/ph-clock-counter-clockwise';
 import MapTimelineBar from 'winds-mobi-client-web/components/map/timeline-bar';
 import {
-  availableRange,
-  clampToRange,
-  dayOf,
-  reachablePart,
-  shiftDays,
   dayRequest,
   readingAt,
   TIMELINE_STEP_MS,
   type MarkerReading,
-  type TimeRange,
 } from 'winds-mobi-client-web/utils/timeline';
+import { MapTimeline } from 'winds-mobi-client-web/utils/map-timeline';
 import { action } from '@ember/object';
 import { cached, tracked } from '@glimmer/tracking';
 import type RouterService from '@ember/routing/router-service';
@@ -206,75 +201,32 @@ export default class Map extends Component<MapSignature> {
     onRemove: () => this.timelineToggleElement.remove(),
   };
 
-  // The map timeline replays the stations' readings, one calendar day at a
-  // time, over the last week. While it's open, markers show the reading at
-  // `timelineAt` and can't be clicked: no station panel, just the arrows
-  // moving. `timelineAvailable` is what it can show, fixed when it's opened
-  // (up to that moment); undefined while it's closed. The day shown is its own
-  // state, not derived from `timelineAt`: the slider runs from 00:00 to 24:00
-  // of it, and 24:00 is already the next day's midnight.
-  @tracked private timelineAvailable?: TimeRange;
-  @tracked private timelineDayStart = 0;
-  @tracked timelineAt = 0;
+  // The map timeline (see utils/map-timeline.ts). While it's open, markers
+  // show the reading at its moment and can't be clicked: no station panel,
+  // just the arrows moving.
+  timeline = new MapTimeline();
 
   // Opening a station (from search, say) closes the timeline.
   get isTimelineOpen(): boolean {
-    return this.timelineAvailable !== undefined && !this.isStationPanelOpen;
+    return this.timeline.isOpen && !this.isStationPanelOpen;
   }
 
   toggleTimeline = () => {
     if (this.isTimelineOpen) {
-      this.closeTimeline();
+      this.timeline.close();
       return;
     }
 
-    const available = availableRange(Date.now());
-    this.timelineAvailable = available;
-    this.timelineDayStart = dayOf(available.end).start;
-    this.timelineAt = available.end;
+    this.timeline.open(Date.now());
 
     if (this.isStationPanelOpen) {
       void this.router.transitionTo('map');
     }
   };
 
-  closeTimeline = () => {
-    this.timelineAvailable = undefined;
-  };
-
-  // Moves within the day shown, never out of it.
-  moveTimeline = (at: number) => {
-    if (this.timelineAvailable === undefined) {
-      return;
-    }
-
-    const step = Math.round(at / TIMELINE_STEP_MS) * TIMELINE_STEP_MS;
-    this.timelineAt = clampToRange(
-      step,
-      reachablePart(this.timelineDay, this.timelineAvailable)
-    );
-  };
-
-  // Shows the day `days` days later (earlier when negative), at the same time
-  // of day as far as it has data.
-  changeTimelineDay = (days: number) => {
-    if (this.timelineAvailable === undefined) {
-      return;
-    }
-
-    const day = dayOf(shiftDays(this.timelineDay.start, days));
-    this.timelineDayStart = day.start;
-    this.timelineAt = clampToRange(
-      shiftDays(this.timelineAt, days),
-      reachablePart(day, this.timelineAvailable)
-    );
-  };
-
-  // The calendar day the slider shows: the timeline loads one day at a time.
-  @cached
-  get timelineDay(): TimeRange {
-    return dayOf(this.timelineDayStart);
-  }
+  closeTimeline = () => this.timeline.close();
+  moveTimeline = (at: number) => this.timeline.move(at);
+  changeTimelineDay = (days: number) => this.timeline.changeDay(days);
 
   // The readings of every station on the map over the slider's day; follows
   // the stations as the map moves and the slider into another day.
@@ -284,7 +236,7 @@ export default class Map extends Component<MapSignature> {
       return undefined;
     }
 
-    const { beforeMs, durationS } = dayRequest(this.timelineDay);
+    const { beforeMs, durationS } = dayRequest(this.timeline.day);
 
     return this.store.request(
       timelineQuery(
@@ -318,7 +270,7 @@ export default class Map extends Component<MapSignature> {
   get timelineSeries(): ReadonlyMap<string, StationTimeline> | undefined {
     const [first] = this.lastTimeline;
 
-    if (!first || first.chunkEnd !== this.timelineDay.end) {
+    if (!first || first.chunkEnd !== this.timeline.day.end) {
       return undefined;
     }
 
@@ -336,7 +288,7 @@ export default class Map extends Component<MapSignature> {
     }
 
     const series = this.timelineSeries?.get(station.id);
-    return series ? readingAt(series, this.timelineAt) : undefined;
+    return series ? readingAt(series, this.timeline.at) : undefined;
   };
 
   // See `TrackedMapView` for why this needs to be more than `currentMapView(this.router)`
@@ -584,15 +536,15 @@ export default class Map extends Component<MapSignature> {
         @request={{this.timelineRequest}}
         @onResolve={{this.commitTimeline}}
       />
-      {{#if this.timelineAvailable}}
-        {{#if this.isTimelineOpen}}
+      {{#if this.isTimelineOpen}}
+        {{#if this.timeline.available}}
           <div
             class="pointer-events-none absolute inset-x-0 bottom-8 z-10 flex justify-center"
           >
             <MapTimelineBar
-              @at={{this.timelineAt}}
-              @available={{this.timelineAvailable}}
-              @day={{this.timelineDay}}
+              @at={{this.timeline.at}}
+              @available={{this.timeline.available}}
+              @day={{this.timeline.day}}
               @isLoading={{this.isTimelineLoading}}
               @onChange={{this.moveTimeline}}
               @onChangeDay={{this.changeTimelineDay}}
@@ -649,7 +601,7 @@ export default class Map extends Component<MapSignature> {
               >
                 <MapStationMarker
                   @isSelected={{this.isStationSelected station}}
-                  @now={{if this.isTimelineOpen this.timelineAt}}
+                  @now={{if this.isTimelineOpen this.timeline.at}}
                   @reading={{reading}}
                   @station={{station}}
                   @zoom={{this.mapView.zoom}}

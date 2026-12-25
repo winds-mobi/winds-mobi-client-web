@@ -28,8 +28,10 @@ const TimelineHandler: Handler = {
       content: TimelineApiPayload;
     };
     const before = new URL(url).searchParams.get('before');
-    const column = (key: string) => content.keys.indexOf(key);
-    const [direction, speed, gusts] = ['w-dir', 'w-avg', 'w-max'].map(column);
+    // Each column by the name the API gives it in `keys`, so their order
+    // doesn't matter; a key the API leaves out reads as no readings.
+    const column = (columns: (number | null)[][], key: string) =>
+      columns[content.keys.indexOf(key)] ?? [];
 
     const data = Object.entries(content.stations).map(
       ([stationId, columns]) => ({
@@ -40,9 +42,9 @@ const TimelineHandler: Handler = {
           chunkEnd: Number(before) * 1000,
           start: content.start * 1000,
           interval: content.interval * 1000,
-          directions: columns[direction!],
-          speeds: columns[speed!],
-          gusts: columns[gusts!],
+          directions: column(columns, 'w-dir'),
+          speeds: column(columns, 'w-avg'),
+          gusts: column(columns, 'w-max'),
         },
       })
     );

@@ -4,6 +4,7 @@
 
 ### Added
 
+- **Map timeline:** replay the last 7 days on the map. The clock button under the map controls opens a slider over one calendar day; drag it, or use ← and → (Shift: an hour), and every station's arrow shows its wind at that time. ‹ › go to the day before or after, and × or Escape goes back to live data. While it's open, stations can't be opened. ([#256](https://github.com/winds-mobi/winds-mobi-client-web/issues/256))
 - **Help** credits Environment and Climate Change Canada and its partner networks, the source of the new Canadian stations, and links to their data licence.
 - **Embed on your website** asks for the address of the website the map goes on, so requests from each website can be told apart and abuse cut off without affecting the others. Help's **Privacy** card mentions it.
 

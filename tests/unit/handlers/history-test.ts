@@ -133,4 +133,19 @@ module('Unit | Handler | history', function () {
     assert.false('speed' in (response[0]?.attributes ?? {}));
     assert.false('gusts' in (response[0]?.attributes ?? {}));
   });
+
+  test("it leaves the map timeline's /stations/historic/ alone", async function (assert) {
+    const passedThrough = {
+      content: { start: 0, interval: 600, keys: [], stations: {} },
+    };
+
+    const result = await HistoryHandler.request(
+      fakeContext(
+        'https://winds.mobi/api/2.3/stations/historic/?ids=holfuy-1804&duration=3600'
+      ),
+      fakeNext(passedThrough)
+    );
+
+    assert.strictEqual(result, passedThrough);
+  });
 });
