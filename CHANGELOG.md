@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Added
+
+- **Help** credits Environment and Climate Change Canada and its partner networks, the source of the new Canadian stations, and links to their data licence.
+
 ### Changed
 
 - **dev.winds.mobi** follows `main`: every merge to `main` is deployed there automatically. Michal and Yann can also deploy any branch, pull request or commit there by hand, until the next merge.
