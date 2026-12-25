@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Changed
+
+- **dev.winds.mobi** follows `main`: every merge to `main` is deployed there automatically, instead of a branch picked by hand.
+
 ## v0.40.0 - 2026-12-24
 
 ### Changed
